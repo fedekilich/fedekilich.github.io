@@ -1,0 +1,472 @@
+/* ============================================================
+   Fede Kilich — Lab
+   Mutación de paleta: mismos componentes, otros tokens.
+   ============================================================ */
+
+.theme-lab {
+  --bg: #0a0a14;
+  --surface: #12121f;
+  --line: #23233a;
+  --line-track: #23233a;
+  --text-soft: #cfcfe8;
+  --muted: #7c7ca0;
+  --muted-dim: #565676;
+  --accent: #5555ff;
+  --header-bg: rgba(10, 10, 20, 0.82);
+  --ph-bg: linear-gradient(140deg, #161629 0%, #0c0c18 100%);
+
+  /* Acentos propios del Lab */
+  --lab-eyebrow: #b565ff;
+  --lab-caret: #4dff88;
+
+  background-image: radial-gradient(90% 55% at 50% 0%, rgba(85, 85, 255, 0.12) 0%, transparent 70%);
+  background-repeat: no-repeat;
+}
+
+/* El eyebrow del Lab se separa del acento azul */
+.theme-lab .eyebrow { color: var(--lab-eyebrow); }
+
+.theme-lab .wordmark { font-size: 1.05rem; }
+
+/* Ya estamos en la sección: el subrayado queda dibujado, no espera al hover */
+.theme-lab .site-nav__link--lab {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+}
+
+.media-ph__icon {
+  display: block;
+  color: var(--accent);
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.theme-lab .media-ph__name {
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* --- Entrada al Lab: un corte de color, después el título parpadea --- */
+.lab-cut {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  background: var(--accent);
+  animation: labCut 340ms linear forwards;
+}
+
+@keyframes labCut {
+  0%, 50% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+@keyframes labFlicker {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  30%  { opacity: 0.1; }
+  46%  { opacity: 1; }
+  58%  { opacity: 0.35; }
+  74%  { opacity: 1; }
+  84%  { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.lab-flicker {
+  animation: labFlicker 300ms steps(1, end) both;
+  animation-delay: 340ms;
+}
+.lab-flicker--late { animation-delay: 360ms; }
+
+.lab-caret {
+  color: var(--lab-caret);
+  animation: caret 1.1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* ─── Glitch de transición (lo monta assets/js/lab-glitch.js) ─────────────
+   Arranca al terminar el corte de color y dura 320ms. Tres capas simultáneas
+   sobre un clon de la pantalla: bandas desplazadas, RGB split y scanlines.
+   Todo con steps() — nada interpolado, nada suave.
+   ---------------------------------------------------------------------- */
+
+/* .lab-stage envuelve header + main + footer: asume la columna flex del body
+   para que el footer siga quedando abajo. */
+.lab-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+.lab-stage.is-glitching { visibility: hidden; }
+
+.glitch {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  overflow: hidden;
+  pointer-events: none;
+  animation: glitch-cortes 320ms steps(1, end) forwards;
+}
+
+.glitch__layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* El clon se despega de la columna flex y se ancla arriba; el JS lo corre
+   según el scroll para que coincida con lo que está en pantalla. */
+.glitch__layer > .lab-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  visibility: visible;
+}
+
+/* El texto del clon parpadea junto con el glitch, sin esperar su delay */
+.glitch .lab-flicker { animation-delay: 0ms !important; }
+
+/* 1. Block displacement — cada banda salta y vuelve */
+.glitch__band {
+  animation: glitch-banda 320ms steps(1, end) forwards;
+}
+@keyframes glitch-banda {
+  0%   { transform: translateX(0); }
+  10%  { transform: translateX(calc(var(--dx) * var(--dir))); }
+  20%  { transform: translateX(0); }
+  34%  { transform: translateX(calc(var(--dx) * var(--dir) * -0.55)); }
+  44%  { transform: translateX(0); }
+  62%  { transform: translateX(calc(var(--dx) * var(--dir) * 0.35)); }
+  72%, 100% { transform: translateX(0); }
+}
+
+/* 2. RGB split — rojo a la izquierda, cian a la derecha.
+   Opacidad y brillo contenidos: el split tiene que leerse como franja de color
+   en los bordes y el texto, no lavar los bloques grandes de imagen. */
+.glitch__rgb { mix-blend-mode: screen; opacity: 0.5; }
+.glitch__rgb--red {
+  filter: grayscale(1) sepia(1) saturate(7) hue-rotate(-30deg) brightness(0.85);
+  animation: glitch-rgb-rojo 320ms steps(1, end) forwards;
+}
+.glitch__rgb--cyan {
+  filter: grayscale(1) sepia(1) saturate(7) hue-rotate(140deg) brightness(0.85);
+  animation: glitch-rgb-cian 320ms steps(1, end) forwards;
+}
+@keyframes glitch-rgb-rojo {
+  0%   { transform: translateX(-4px); }
+  20%  { transform: translateX(-3px); }
+  44%  { transform: translateX(-4px); }
+  62%  { transform: translateX(-2px); }
+  80%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes glitch-rgb-cian {
+  0%   { transform: translateX(4px); }
+  20%  { transform: translateX(3px); }
+  44%  { transform: translateX(4px); }
+  62%  { transform: translateX(2px); }
+  80%, 100% { transform: translateX(0); opacity: 0; }
+}
+
+/* 3. Scanlines de alto contraste barriendo la pantalla */
+.glitch__scan { position: absolute; inset: 0; }
+.glitch__scan span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 90%, transparent);
+  animation: glitch-scan 320ms steps(7, end) infinite;
+}
+.glitch__scan span:nth-child(1) { animation-delay: 0ms; }
+.glitch__scan span:nth-child(2) { animation-delay: 90ms; opacity: 0.55; }
+.glitch__scan span:nth-child(3) { animation-delay: 170ms; opacity: 0.75; }
+@keyframes glitch-scan {
+  from { transform: translateY(-4vh); }
+  to   { transform: translateY(104vh); }
+}
+
+/* Cortes secos de opacidad de toda la vista */
+@keyframes glitch-cortes {
+  0%   { opacity: 1; }
+  16%  { opacity: 0.2; }
+  22%  { opacity: 1; }
+  52%  { opacity: 0.35; }
+  58%  { opacity: 1; }
+  84%  { opacity: 0.55; }
+  90%, 100% { opacity: 1; }
+}
+
+/* --- Grilla de experimentos ----------------------------------- */
+.lab-list { padding-block: clamp(4rem, 10vw, 9rem); }
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.lab-card {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-content: start;
+  text-decoration: none;
+  color: inherit;
+}
+.lab-card .media-ph { aspect-ratio: 16 / 9; }
+.lab-card:hover .media-ph { border-color: var(--accent); }
+.lab-card:hover .lab-card__title { color: var(--accent); }
+
+.lab-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 60ch;
+}
+
+.lab-card__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  margin: 0;
+  transition: color 0.25s ease;
+}
+
+.lab-card__text p {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* El detalle del Lab lleva video, no una portada panorámica */
+/* --- Próximamente: el video es el fondo de toda la página -------------
+   Nada de recuadro: el video ocupa la ventana entera detrás de todo y
+   encima va un vidrio esmerilado.
+
+   Un desenfoque solo no alcanza: eso simula una lente fuera de foco, donde
+   la superficie es lisa e invisible. El esmerilado es una superficie rugosa,
+   y se arma con cuatro capas:
+     1. grano quieto, que es lo que hace que se lea una superficie;
+     2. pérdida de transmisión (menos saturación y contraste, velo claro),
+        porque el vidrio no transmite perfecto;
+     3. un reflejo especular amplio y suave, la luz del ambiente en la cara;
+     4. el desenfoque, que pasa a ser un ingrediente más.
+
+   Los cuatro se gradúan juntos con las variables de abajo.
+
+   El desenfoque va en el video y no en backdrop-filter: como el vidrio cubre
+   el 100% y no queda nada sin esmerilar con qué comparar, se ve igual y
+   cuesta muchísimo menos que filtrar un video a pantalla completa en cada
+   cuadro. */
+.lab-bg {
+  /* Nivel del esmerilado: más alto, menos se ve el video */
+  /* La difusión la hace el filtro SVG: ruido grueso que ondula + ruido fino
+     encima + desenfoque. Un blur solo esparce parejo y se lee como lente
+     fuera de foco, no como superficie rugosa. */
+  --frost-difusion: url(#esmerilado-dos-escalas);
+  --frost-blur: 11px; /* solo el respaldo, si se saca el filtro */
+  --frost-sat: 0.96;
+  --frost-contrast: 0.98;
+  --frost-film: 0.045;
+  --frost-dim: 0.42;
+  --frost-grain: 0.18;
+  --frost-escala: 1.15;
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Al achicar el video deja de llegar a los bordes: atrás queda el fondo
+     del Lab, que la viñeta termina de disimular */
+  background: var(--bg);
+}
+
+.lab-bg__video {
+  width: 100%;
+  height: 100%;
+  /* contain y no cover: con cover el cuadrado se escala hasta tapar la
+     ventana y pierde más de un tercio arriba y abajo. Con contain entra
+     entero y el scale decide cuánto se recorta. */
+  object-fit: contain;
+  transform: scale(var(--frost-escala));
+  /* El fondo del video es negro puro: con screen ese negro se vuelve
+     transparente y el canto del cuadrado deja de verse contra la página.
+     Es lo que hace el hero de la Home, y acá pasó a hacer falta cuando el
+     video dejó de cubrir la ventana entera. */
+  mix-blend-mode: screen;
+  /* --frost-difusion es el desenfoque o el filtro SVG completo, según la
+     variante; el resto de la cadena no cambia */
+  filter:
+    var(--frost-difusion, blur(var(--frost-blur)))
+    saturate(var(--frost-sat))
+    contrast(var(--frost-contrast));
+}
+
+.lab-bg__glass {
+  position: absolute;
+  inset: 0;
+  background:
+    /* Reflejo especular: una zona apenas más clara cruzando la superficie,
+       no un brillo marcado */
+    linear-gradient(118deg,
+      rgba(255, 255, 255, calc(var(--frost-film) * 1.5)) 0%,
+      rgba(255, 255, 255, 0) 45%),
+    /* Velo de transmisión */
+    linear-gradient(180deg,
+      rgba(255, 255, 255, var(--frost-film)) 0%,
+      rgba(255, 255, 255, calc(var(--frost-film) * 0.4)) 100%),
+    /* Oscurecido arriba, fijo en todos los niveles: ahí van el header y la
+       bajada, y tienen que leerse igual */
+    linear-gradient(180deg, rgba(10, 10, 20, 0.6) 0%, rgba(10, 10, 20, 0.1) 42%, rgba(10, 10, 20, 0) 60%),
+    /* Viñeta */
+    radial-gradient(120% 85% at 50% 45%,
+      rgba(10, 10, 20, calc(var(--frost-dim) * 0.78)) 0%,
+      rgba(10, 10, 20, calc(var(--frost-dim) * 1.52)) 100%);
+}
+
+/* Ruido irregular, no un patrón regular: un patrón con periodo fijo se
+   remuestrea desigual en pantallas con escalado fraccionario y genera
+   bandas que parecen moverse, que es lo que pasaba con las scanlines. */
+.lab-filtros {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.lab-bg__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+  opacity: var(--frost-grain);
+}
+
+/* El contenido va por encima del fondo */
+.theme-lab .site-header,
+.theme-lab #main,
+.theme-lab .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.lab-soon {
+  min-height: clamp(260px, 44vh, 440px);
+  display: grid;
+  place-items: center;
+  padding-block: clamp(2rem, 8vw, 5rem) clamp(4rem, 10vw, 8rem);
+}
+
+.lab-soon__label {
+  position: relative;
+  margin: 0;
+  padding-inline: 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.1rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  /* Sombra oscura pegada para que el azul se despegue del fondo, más un halo
+     del mismo acento que lo hace leer como encendido */
+  text-shadow:
+    0 2px 18px rgba(10, 10, 20, 0.85),
+    0 0 42px rgba(85, 85, 255, 0.45);
+}
+
+/* El Próximamente hace glitch cada tanto, con el mismo vocabulario que el
+   link del nav: dos copias recortadas en franjas, una roja y una cian, que
+   se corren para lados opuestos. La diferencia es que acá no espera un hover
+   sino que corre en loop, con dos ráfagas cortas por ciclo y largos tramos
+   quieto en el medio, para que no se vuelva un metrónomo. */
+@media (prefers-reduced-motion: no-preference) {
+  .lab-soon__word {
+    display: inline-block;
+    animation: lab-soon-shift 7s steps(1, end) infinite;
+  }
+
+  .lab-soon__glitch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .lab-soon__glitch::before,
+  .lab-soon__glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    text-shadow: none;
+    opacity: 0;
+  }
+
+  /* Canales fijos: el split se lee rojo/cian, no sigue al acento */
+  .lab-soon__glitch::before {
+    color: #fa4659;
+    animation: lab-soon-rojo 7s steps(1, end) infinite;
+  }
+  .lab-soon__glitch::after {
+    color: #4dffff;
+    animation: lab-soon-cian 7s steps(1, end) infinite;
+  }
+
+  @keyframes lab-soon-shift {
+    0%   { transform: translateX(0); }
+    1%   { transform: translateX(4px); }
+    2%   { transform: translateX(-3px); }
+    3%   { transform: translateX(2px); }
+    4%   { transform: translateX(0); }
+    52%  { transform: translateX(-3px); }
+    53%  { transform: translateX(2px); }
+    54%  { transform: translateX(0); }
+    100% { transform: translateX(0); }
+  }
+
+  @keyframes lab-soon-rojo {
+    0%   { opacity: 0; transform: translateX(0); clip-path: inset(0 0 55% 0); }
+    1%   { opacity: 0.9; transform: translateX(-5px); clip-path: inset(0 0 55% 0); }
+    2%   { opacity: 0.9; transform: translateX(-9px); clip-path: inset(38% 0 22% 0); }
+    3%   { opacity: 0.7; transform: translateX(-3px); clip-path: inset(0 0 62% 0); }
+    4%   { opacity: 0; transform: translateX(0); }
+    52%  { opacity: 0.85; transform: translateX(-6px); clip-path: inset(24% 0 40% 0); }
+    53%  { opacity: 0.55; transform: translateX(-2px); clip-path: inset(0 0 70% 0); }
+    54%, 100% { opacity: 0; transform: translateX(0); }
+  }
+
+  /* Medio paso corrida respecto de la roja: por eso se ven alternarse */
+  @keyframes lab-soon-cian {
+    0%   { opacity: 0; transform: translateX(0); clip-path: inset(52% 0 0 0); }
+    1.5% { opacity: 0.9; transform: translateX(5px); clip-path: inset(52% 0 0 0); }
+    2.5% { opacity: 0.9; transform: translateX(9px); clip-path: inset(20% 0 45% 0); }
+    3.5% { opacity: 0.7; transform: translateX(3px); clip-path: inset(60% 0 0 0); }
+    4.5% { opacity: 0; transform: translateX(0); }
+    52.5% { opacity: 0.85; transform: translateX(6px); clip-path: inset(55% 0 0 0); }
+    53.5% { opacity: 0.55; transform: translateX(2px); clip-path: inset(30% 0 35% 0); }
+    54.5%, 100% { opacity: 0; transform: translateX(0); }
+  }
+}
+
+.theme-lab .detail__cover .media-ph { aspect-ratio: 16 / 9; }
+
+/* El corte y el parpadeo son decorativos */
+@media (prefers-reduced-motion: reduce) {
+  .lab-cut { display: none; }
+  .glitch { display: none; }
+  .lab-stage.is-glitching { visibility: visible; }
+  .lab-flicker { animation: none; opacity: 1; }
+  .lab-caret { animation: none; }
+}

@@ -1,0 +1,406 @@
+/* ============================================================
+   Fede Kilich — About
+   ============================================================ */
+
+/* --- Intro: foto + titular ----------------------------------- */
+.about-intro {
+  padding-top: clamp(1.8rem, 5.4vw, 4.2rem);   /* 40% menos que el 3/9/7 original */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+/* Sin filete y sin --surface: la foto se funde con la pagina en vez de vivir
+   dentro de un recuadro. El negro del archivo ya viene igualado al --bg, asi
+   que no hace falta mezclar nada: el fondo es solo el color de espera
+   mientras la imagen carga. */
+.about-photo {
+  aspect-ratio: 4 / 5;
+  width: 89.25%;              /* 85% + 5%; la proporcion la mantiene el aspect-ratio */
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* La foto ya viene recortada en 4:5, igual que el recuadro: object-fit la deja
+   entrar sin deformarse si algún día se cambia una de las dos proporciones. */
+.about-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.about-intro__eyebrow { margin-bottom: 1.25rem; }
+
+.about-intro__title {
+  font-size: var(--fs-display);
+  max-width: 16ch;
+}
+
+.about-intro__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+/* El rol creció a «Design Lead · Brand, Motion & IA» y en el teléfono empujaba
+   al nombre a cortarse en dos líneas. El nombre no se parte. */
+.about-intro__name {
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* El rol va siempre en un renglón: si no entra al lado del nombre, baja
+   entero debajo y se mantiene alineado a la derecha. */
+.about-intro__role {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: var(--fs-nav);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* --- Narrativa ------------------------------------------------ */
+.about-story { padding-block: clamp(4rem, 10vw, 9rem); }
+
+.about-story p { color: var(--text-soft); }
+
+/* El texto va corrido, en una sola columna de medida de lectura: salió la
+   frase destacada que ocupaba la columna de al lado. */
+.about-story__lead { max-width: 62ch; }
+.about-story__lead p { margin: 0 0 1.4em; }
+.about-story__lead p:last-child { margin-bottom: 0; }
+
+/* El borde del revelado del texto. Registrarlo como <percentage> es lo que
+   permite animarlo: una custom property sin tipo no interpola, salta. */
+@property --revelado {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* --- Recorrido (timeline) ------------------------------------- */
+.about-path { padding-block: clamp(4rem, 10vw, 9rem); }
+
+.about-path__title {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  font-size: var(--fs-section);
+  line-height: 1;
+  color: var(--text);
+}
+
+.timeline {
+  position: relative;
+  /* Progreso de la línea de acento, actualizado por about.js al scrollear */
+  --fill: 0%;
+}
+
+.timeline__track,
+.timeline__fill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  z-index: 1;
+}
+.timeline__track { top: 0; bottom: 0; background: var(--line-track); }
+.timeline__fill { top: 0; height: var(--fill); background: var(--accent); }
+
+/* --- Año gigante de fondo ------------------------------------- */
+/* Queda pegado a media altura mientras la sección pasa por delante. Vive en
+   una caja de alto 0 para no empujar ni un pixel del layout, y el número
+   desborda hacia arriba y abajo centrado sobre esa línea. */
+.timeline__year {
+  position: sticky;
+  top: 42vh;
+  z-index: 0;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.timeline__year.is-on { opacity: 0.075; }
+
+.timeline__year-num {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(7rem, 22vw, 18rem);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  /* Sin tabular-nums los dígitos cambian de ancho y el número bailotea
+     mientras incrementa */
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+/* Cuando en vez de un año muestra la palabra de un período abierto. Es más
+   chica que el número porque tiene el doble de caracteres, pero no tanto: el
+   salto de tamaño al llegar a "presente" se notaba de más. */
+.timeline__year-num.is-word {
+  font-size: clamp(4.4rem, 16vw, 13rem);
+  letter-spacing: -0.01em;
+}
+
+.timeline__rows { position: relative; z-index: 2; }
+
+.tl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+  opacity: 0;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.tl-row--left { transform: translateX(-28px); }
+.tl-row--right { transform: translateX(28px); }
+.tl-row.is-visible { opacity: 1; transform: translateX(0); }
+
+.tl-row__period,
+.tl-row__heading,
+.tl-row__body { grid-column: 3; text-align: left; }
+
+.tl-row--left .tl-row__period,
+.tl-row--left .tl-row__heading,
+.tl-row--left .tl-row__body { grid-column: 1; text-align: right; }
+
+.tl-row__period {
+  grid-row: 1;
+  display: block;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.6rem;
+}
+
+.tl-row__heading {
+  grid-row: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  transition: color 0.4s var(--ease-out);
+}
+/* El hito que se está leyendo se tiñe de acento, igual que su punto */
+.tl-row.is-active .tl-row__heading { color: var(--accent); }
+
+/* Ya no hay botón: el título es texto y la descripción la abre el scroll */
+.tl-row__static {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  color: inherit;
+  justify-content: flex-start;
+}
+.tl-row--left .tl-row__static { justify-content: flex-end; }
+
+.tl-row__body { grid-row: 3; }
+
+/* Cargo del hito: va enfrentado al nombre, del otro lado de la línea, y
+   aparece y se va con el detalle. Así el zigzag usa los dos lados sin que el
+   hito apagado muestre más que período, nombre y teaser. */
+.tl-row__role {
+  grid-row: 2;
+  grid-column: 1;
+  text-align: right;
+  align-self: center;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.9s var(--ease-texto),
+    transform 0.9s var(--ease-texto);
+}
+.tl-row--left .tl-row__role { grid-column: 3; text-align: left; }
+.tl-row.is-active .tl-row__role { opacity: 1; transform: none; }
+
+.tl-row__teaser {
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* El panel nunca se saca del flujo: ocupa siempre su lugar y lo único que
+   cruza es la opacidad con un desplazamiento corto. Animar la altura movería
+   la página debajo del dedo justo mientras se lee. */
+/* El --ease-out del sitio (0.22, 1, 0.36, 1) mete el 95% del recorrido en los
+   primeros 100ms: perfecto para que un control responda, pero deja la entrada
+   de un párrafo en seco y no da tiempo a que el barrido se lea. Para el texto
+   va una curva que reparte el movimiento a lo largo de toda la duración. */
+.tl-row__panel {
+  --ease-texto: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-top: 1.1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  /* El desenfoque hace que el texto entre como enfocando, en vez de
+     simplemente aclararse */
+  filter: blur(6px);
+  /* Y la máscara lo revela de arriba hacia abajo con un borde blando, que
+     es lo que le da el orden de lectura a la entrada */
+  --revelado: 0%;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--revelado) - 28%),
+    transparent var(--revelado)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--revelado) - 28%),
+    transparent var(--revelado)
+  );
+  transition:
+    opacity 1.2s var(--ease-texto),
+    transform 1.4s var(--ease-texto),
+    filter 1.2s var(--ease-texto),
+    --revelado 1.7s var(--ease-texto);
+}
+.tl-row.is-active .tl-row__panel {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  /* 128 y no 100: el borde blando de la máscara termina de salir por abajo */
+  --revelado: 128%;
+}
+
+.tl-row__panel p {
+  font-size: 0.92rem;
+  margin: 0 0 1em;
+  color: var(--text-soft);
+}
+.tl-row__panel p:last-child { margin-bottom: 0; }
+
+.tl-row__dot {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: center;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--muted);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+.tl-row__dot.is-lit { background: var(--accent); border-color: var(--accent); }
+
+.about-path__cta { margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+/* --- Timeline en una sola columna ----------------------------- */
+@media (max-width: 680px) {
+  /* En el teléfono se aprieta la firma para que nombre y rol entren juntos */
+  .about-intro__meta { column-gap: 1rem; }
+  .about-intro__role {
+    font-size: clamp(0.65rem, 3.2vw, var(--fs-nav));
+    letter-spacing: 0.06em;
+  }
+
+  .timeline__track,
+  .timeline__fill { left: 18px; transform: none; }
+
+  .tl-row { grid-template-columns: 36px 1fr; }
+
+  .tl-row--left,
+  .tl-row--right { transform: translateX(16px); }
+  .tl-row.is-visible { transform: translateX(0); }
+
+  .tl-row__period,
+  .tl-row__heading,
+  .tl-row__body,
+  .tl-row--left .tl-row__period,
+  .tl-row--left .tl-row__heading,
+  .tl-row--left .tl-row__body { grid-column: 2; text-align: left; }
+
+  .tl-row--left .tl-row__static { justify-content: flex-start; }
+
+  /* Sin otro lado donde ponerlo, el cargo baja debajo del nombre y queda
+     siempre visible, como el detalle */
+  .tl-row__role,
+  .tl-row--left .tl-row__role {
+    grid-column: 2;
+    grid-row: 3;
+    text-align: left;
+    margin-top: 0.45rem;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tl-row__body { grid-row: 4; }
+
+  .tl-row__dot { grid-column: 1; }
+
+  /* En el teléfono entra un hito por pantalla, así que el cruce no se llega
+     a percibir y en cambio deja huecos grandes donde está el texto apagado.
+     Acá las descripciones quedan todas a la vista: la coreografía del scroll
+     la sostienen el punto encendido, el título en acento y el año. */
+  .tl-row__panel {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: none;
+  }
+
+  /* El año pasa a ser textura: más grande y más tenue, para que no compita
+     con el texto que ahora le cruza por encima a todo lo ancho */
+  .timeline__year.is-on { opacity: 0.05; }
+  .timeline__year-num { font-size: clamp(8rem, 44vw, 14rem); }
+  .timeline__year-num.is-word { font-size: clamp(3.8rem, 26vw, 8.5rem); }
+}
+
+/* Sin animación si el usuario pidió menos movimiento: todas las
+   descripciones quedan abiertas y el año no interpola */
+.timeline--estatico .tl-row__panel {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-row,
+  .tl-row--left,
+  .tl-row--right { opacity: 1; transform: none; }
+
+  .tl-row__panel {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: none;
+  }
+
+  .tl-row__heading { transition: none; }
+  .timeline__year { transition: none; }
+}
