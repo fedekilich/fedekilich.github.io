@@ -1,0 +1,5279 @@
+{
+  "cases": [
+    {
+      "id": "gcba",
+      "featured": true,
+      "order": 1,
+      "client": {
+        "es": "Gobierno de la Ciudad de Buenos Aires",
+        "en": "Buenos Aires City Government"
+      },
+      "url": "",
+      "title": {
+        "es": "Gobierno de la Ciudad · COVID-19",
+        "en": "Buenos Aires City Government"
+      },
+      "titleLines": {
+        "es": [
+          "Gobierno de la Ciudad",
+          "COVID-19"
+        ],
+        "en": [
+          "Buenos Aires City Government",
+          "COVID-19"
+        ]
+      },
+      "eyebrow": {
+        "es": "Caso",
+        "en": "Case study"
+      },
+      "oneLiner": {
+        "es": "Comunicación de crisis, de la prevención a la vacunación",
+        "en": "Crisis communication, from prevention to vaccination"
+      },
+      "role": {
+        "es": "Líder de diseño · Secretaría de Comunicaciones",
+        "en": "Design Lead · Secretariat of Communications"
+      },
+      "period": {
+        "es": "Marzo 2020 – Agosto 2021",
+        "en": "March 2020 – August 2021"
+      },
+      "tags": [
+        "crisis-communication",
+        "visual-system",
+        "team-leadership",
+        "social-media"
+      ],
+      "coverImage": "assets/img/cases/gcba/portada.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "Marzo 2020 – Agosto 2021",
+            "en": "March 2020 – August 2021"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Buenos Aires, Argentina",
+            "en": "Buenos Aires, Argentina"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Líder de diseño · Secretaría de Comunicaciones",
+            "en": "Design Lead · Secretariat of Communications"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Redes, vía pública, televisión, señalética, folletería, web, mailings",
+            "en": "Social media, out-of-home, television, signage, print collateral, web, email"
+          }
+        }
+      ],
+      "disclaimer": {
+        "es": "Más allá de la mirada que cada uno tenga sobre cómo se manejó la pandemia en Argentina, este caso no busca defender ni evaluar esas decisiones. Quiero mostrar lo que hizo un equipo que, en plena emergencia, tuvo que cambiar de un día para el otro su forma de trabajar para seguir comunicando.",
+        "en": "Whatever your view of how the pandemic was handled in Argentina, this case study doesn't set out to defend or assess those decisions. I want to show what a team did when, in the middle of an emergency, it had to change the way it worked overnight to keep communicating."
+      },
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/gcba/testeate-via-publica.webp",
+        "alt": {
+          "es": "Vía pública Testeate: hay 4 formas de testearte, con o sin síntomas",
+          "en": "Out-of-home Get Tested campaign: there are 4 ways to get tested, with or without symptoms"
+        },
+        "bleed": true
+      },
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Durante la pandemia, la Ciudad de Buenos Aires tuvo que informar sobre temas críticos, como las medidas de prevención, las restricciones, los protocolos para comercios y escuelas, y dónde testearse y vacunarse. Esa información cambiaba constantemente, en un contexto que ya era delicado. El desafío: comunicar con velocidad, claridad y sensibilidad.",
+              "en": "During the pandemic, the City of Buenos Aires had to keep people informed on critical issues such as prevention measures, restrictions, protocols for shops and schools, and where to get tested and vaccinated. That information changed constantly, in an already delicate context. The challenge: to communicate with speed, clarity and sensitivity."
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Reorganicé el equipo para responder en el momento, con trabajo a distancia, guardias rotativas y grupos divididos por temas y por soportes. Con ese esquema adaptamos la estética institucional que ya existía para que cada tipo de audiencia, desde el ciudadano común hasta las instituciones, tuviera su propio sistema y recibiera la información ordenada.",
+              "en": "I reorganized the team to respond in real time, with remote work, rotating on-call shifts and groups split by topic and by format. With that setup we adapted the existing institutional look so that each type of audience, from ordinary citizens to institutions, had its own system and received information in an organized way."
+            }
+          ]
+        },
+        {
+          "kind": "credit",
+          "text": {
+            "es": "Piezas del equipo de diseño que coordinaba en la Secretaría de Comunicaciones.",
+            "en": "Work by the design team I coordinated at the Secretariat of Communications."
+          }
+        },
+        {
+          "kind": "section",
+          "band": "light",
+          "number": "01",
+          "title": {
+            "es": "Iconografía",
+            "en": "Iconography"
+          },
+          "content": [
+            {
+              "type": "iconGrid",
+              "label": {
+                "es": "Prevención y salud",
+                "en": "Prevention and health"
+              },
+              "columns": 6,
+              "mobileColumns": 3,
+              "tile": "none",
+              "items": [
+                {
+                  "src": "assets/img/cases/gcba/prevencion-01-toser-codo.svg",
+                  "alt": {
+                    "es": "Ícono toser en el codo",
+                    "en": "Cough into your elbow icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-02-barbijo.svg",
+                  "alt": {
+                    "es": "Ícono barbijo",
+                    "en": "Face mask icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-03-lavado-manos.svg",
+                  "alt": {
+                    "es": "Ícono lavado de manos",
+                    "en": "Handwashing icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-04-quedarse-en-casa.svg",
+                  "alt": {
+                    "es": "Ícono quedarse en casa",
+                    "en": "Stay home icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-05-consultas.svg",
+                  "alt": {
+                    "es": "Ícono consultas",
+                    "en": "Inquiries icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-06-medicamentos.svg",
+                  "alt": {
+                    "es": "Ícono medicamentos",
+                    "en": "Medication icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-07-medico.svg",
+                  "alt": {
+                    "es": "Ícono médico",
+                    "en": "Doctor icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-08-hospital.svg",
+                  "alt": {
+                    "es": "Ícono hospital",
+                    "en": "Hospital icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-09-cronometro.svg",
+                  "alt": {
+                    "es": "Ícono cronómetro",
+                    "en": "Stopwatch icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-10-checklist.svg",
+                  "alt": {
+                    "es": "Ícono checklist",
+                    "en": "Checklist icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-11-receta.svg",
+                  "alt": {
+                    "es": "Ícono receta médica",
+                    "en": "Prescription icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/prevencion-12-perro-guia.svg",
+                  "alt": {
+                    "es": "Ícono perro guía",
+                    "en": "Guide dog icon"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "iconGrid",
+              "label": {
+                "es": "Actividades y nuevas medidas",
+                "en": "Activities and new measures"
+              },
+              "columns": 6,
+              "mobileColumns": 3,
+              "tile": "none",
+              "panel": "#FFD500",
+              "items": [
+                {
+                  "src": "assets/img/cases/gcba/actividades-01-calesita.svg",
+                  "alt": {
+                    "es": "Ícono calesita",
+                    "en": "Carousel icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-02-gastronomia.svg",
+                  "alt": {
+                    "es": "Ícono gastronomía",
+                    "en": "Dining icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-03-musica.svg",
+                  "alt": {
+                    "es": "Ícono música",
+                    "en": "Music icon"
+                  },
+                  "scale": 1.27
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-04-bicicleta.svg",
+                  "alt": {
+                    "es": "Ícono bicicleta",
+                    "en": "Bicycle icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-05-running.svg",
+                  "alt": {
+                    "es": "Ícono running",
+                    "en": "Running icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-06-rollers.svg",
+                  "alt": {
+                    "es": "Ícono rollers",
+                    "en": "Roller skating icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-07-tren.svg",
+                  "alt": {
+                    "es": "Ícono tren",
+                    "en": "Train icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-08-peluqueria.svg",
+                  "alt": {
+                    "es": "Ícono peluquería",
+                    "en": "Hair salon icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-09-farmacia.svg",
+                  "alt": {
+                    "es": "Ícono farmacia",
+                    "en": "Pharmacy icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-10-iglesia.svg",
+                  "alt": {
+                    "es": "Ícono iglesia",
+                    "en": "Church icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-11-mezquita.svg",
+                  "alt": {
+                    "es": "Ícono mezquita",
+                    "en": "Mosque icon"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/gcba/actividades-12-sinagoga.svg",
+                  "alt": {
+                    "es": "Ícono sinagoga",
+                    "en": "Synagogue icon"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "band": "light",
+          "number": "02",
+          "title": {
+            "es": "Prevención",
+            "en": "Prevention"
+          },
+          "content": [
+            {
+              "type": "row",
+              "equalHeight": true,
+              "columns": "1fr 0.5626fr 0.5626fr",
+              "align": "start",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/montaje-folleto.webp",
+                  "alt": {
+                    "es": "Folleto de lavado de manos en la mano",
+                    "en": "Hand-held handwashing leaflet"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/placa-lavado-manos.webp",
+                  "alt": {
+                    "es": "Placa de WhatsApp con los pasos del lavado de manos",
+                    "en": "WhatsApp graphic with the handwashing steps"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/placa-institucional.webp",
+                  "alt": {
+                    "es": "Placa de WhatsApp institucional con prevención y síntomas",
+                    "en": "Official WhatsApp graphic on prevention and symptoms"
+                  },
+                  "shadow": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "band": "dark",
+          "number": "03",
+          "title": {
+            "es": "Vía pública",
+            "en": "Out-of-home"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/gcba/montaje-cartel.webp",
+              "alt": {
+                "es": "Cartel #CuidarteEsCuidarnos en la calle",
+                "en": "#CuidarteEsCuidarnos street billboard"
+              }
+            },
+            {
+              "type": "image",
+              "src": "assets/img/cases/gcba/sextuple-ayudemos.webp",
+              "alt": {
+                "es": "Séxtuple Ayudemos entre todos a prevenir el coronavirus",
+                "en": "Six-panel poster: Let's all help prevent coronavirus"
+              }
+            },
+            {
+              "type": "row",
+              "equalHeight": true,
+              "columns": "1.5686fr 1.444fr",
+              "align": "start",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/kiosco-107.webp",
+                  "alt": {
+                    "es": "Kiosco: si tenés fiebre, tos o dificultad para respirar, llamá gratis al 107",
+                    "en": "Kiosk: if you have a fever, a cough or trouble breathing, call 107 for free"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/via-publica-cuidarnos.webp",
+                  "alt": {
+                    "es": "Vía pública No dejemos de cuidarnos",
+                    "en": "Out-of-home campaign Let's keep taking care of ourselves"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "band": "light",
+          "number": "04",
+          "title": {
+            "es": "Redes",
+            "en": "Social media"
+          },
+          "content": [
+            {
+              "type": "duo",
+              "left": {
+                "type": "image",
+                "src": "assets/img/cases/gcba/celular-cuarentena-responsable.webp",
+                "alt": {
+                  "es": "Placa Cuarentena Responsable en un celular",
+                  "en": "Responsible Quarantine post on a phone"
+                },
+                "phoneShadow": true,
+                "ratio": 0.4899
+              },
+              "right": [
+                {
+                  "type": "row",
+                  "equalHeight": true,
+                  "columns": "0.5625fr 0.5622fr 0.5625fr",
+                  "align": "start",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-calesitas.webp",
+                      "alt": {
+                        "es": "Placa calesitas",
+                        "en": "Carousels post"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-transporte.webp",
+                      "alt": {
+                        "es": "Placa transporte y movilidad",
+                        "en": "Transport and mobility post"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-culto.webp",
+                      "alt": {
+                        "es": "Placa culto",
+                        "en": "Worship post"
+                      },
+                      "shadow": true
+                    }
+                  ]
+                },
+                {
+                  "type": "row",
+                  "equalHeight": true,
+                  "columns": "1.0fr 0.7994fr 0.8fr",
+                  "align": "start",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-gastronomia.webp",
+                      "alt": {
+                        "es": "Placa gastronomía",
+                        "en": "Dining post"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-domestico.webp",
+                      "alt": {
+                        "es": "Placa servicio doméstico",
+                        "en": "Domestic work post"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/gcba/placa-comercio-avellaneda.webp",
+                      "alt": {
+                        "es": "Placa actividad comercial Av. Avellaneda",
+                        "en": "Avellaneda Avenue retail activity post"
+                      },
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "band": "dark",
+          "number": "05",
+          "title": {
+            "es": "Testeos",
+            "en": "Testing"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/gcba/montaje-tele-detectar.webp",
+              "alt": {
+                "es": "Pantalla del dispositivo DetectAr en un televisor",
+                "en": "DetectAr device screen on a television"
+              }
+            },
+            {
+              "type": "row",
+              "equalHeight": true,
+              "columns": "0.8fr 0.4256fr 0.4256fr 1.7778fr",
+              "align": "start",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/placa-testeos.webp",
+                  "alt": {
+                    "es": "Placa de testeos de coronavirus",
+                    "en": "Coronavirus testing post"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/banner-detectar-colon.webp",
+                  "alt": {
+                    "es": "Banner DetectAr, Centro de Testeo Teatro Colón",
+                    "en": "DetectAr banner, Teatro Colón testing center"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/banner-postesteo.webp",
+                  "alt": {
+                    "es": "Banner recomendaciones postesteo",
+                    "en": "Post-test recommendations banner"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/pantalla-hisopados.webp",
+                  "alt": {
+                    "es": "Pantalla con la cantidad de vecinos hisopados",
+                    "en": "Screen showing the number of residents swabbed"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "equalHeight": true,
+              "columns": "1.8605fr 1.3333fr",
+              "align": "start",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/foto-centro-testeo.webp",
+                  "alt": {
+                    "es": "Foto de una unidad de testeo",
+                    "en": "Photo of a testing unit"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/foto-testeo-cartel.webp",
+                  "alt": {
+                    "es": "Foto de un centro de testeo con cartelería",
+                    "en": "Photo of a testing center with signage"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "band": "light",
+          "number": "06",
+          "title": {
+            "es": "Vacunación",
+            "en": "Vaccination"
+          },
+          "content": [
+            {
+              "type": "duo",
+              "left": {
+                "type": "image",
+                "src": "assets/img/cases/gcba/vacunacion-mayores-80.webp",
+                "alt": {
+                  "es": "Plan de vacunación: si vos o un familiar son mayores de 80 años, reservá un turno",
+                  "en": "Vaccination plan: if you or a relative are over 80, book an appointment"
+                },
+                "shadow": true,
+                "ratio": 2.0
+              },
+              "right": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/senaletica-puesto.webp",
+                  "alt": {
+                    "es": "Señalética Puesto 1 Vacunación",
+                    "en": "Vaccination Station 1 signage"
+                  },
+                  "shadow": true,
+                  "ratio": 2.4961
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/senaletica-espera.webp",
+                  "alt": {
+                    "es": "Señalética Sector de espera",
+                    "en": "Waiting area signage"
+                  },
+                  "shadow": true,
+                  "ratio": 2.0
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "equalHeight": true,
+              "columns": "0.7484fr 1.7778fr",
+              "align": "start",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/foto-acreditacion.webp",
+                  "alt": {
+                    "es": "Foto de la señalética de acreditación en el vacunatorio",
+                    "en": "Photo of the check-in signage at the vaccination center"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/gcba/foto-sala-espera.webp",
+                  "alt": {
+                    "es": "Foto del sector de espera del vacunatorio",
+                    "en": "Photo of the vaccination center waiting area"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "kind": "numbers",
+        "label": {
+          "es": "La campaña en números",
+          "en": "The campaign in numbers"
+        },
+        "items": [
+          {
+            "value": "+10",
+            "label": {
+              "es": "diseñadores y diseñadoras",
+              "en": "designers"
+            },
+            "source": {
+              "es": "Secretaría de Comunicaciones",
+              "en": "Secretariat of Communications"
+            }
+          },
+          {
+            "value": "+500",
+            "label": {
+              "es": "piezas producidas",
+              "en": "pieces produced"
+            },
+            "source": {
+              "es": "Archivo propio",
+              "en": "In-house records"
+            }
+          },
+          {
+            "value": "52",
+            "label": {
+              "es": "centros de testeo",
+              "en": "testing centers"
+            },
+            "source": {
+              "es": "Enero 2022 · Gobierno de la Ciudad de Buenos Aires",
+              "en": "January 2022 · Buenos Aires City Government"
+            }
+          },
+          {
+            "value": "15",
+            "label": {
+              "es": "unidades móviles",
+              "en": "mobile units"
+            },
+            "source": {
+              "es": "Enero 2022 · Gobierno de la Ciudad de Buenos Aires",
+              "en": "January 2022 · Buenos Aires City Government"
+            }
+          },
+          {
+            "value": "44",
+            "label": {
+              "es": "centros de vacunación",
+              "en": "vaccination centers"
+            },
+            "source": {
+              "es": "2021 · Gobierno de la Ciudad de Buenos Aires",
+              "en": "2021 · Buenos Aires City Government"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mammina-fit",
+      "featured": true,
+      "order": 2,
+      "client": {
+        "es": "Mammina Fit",
+        "en": "Mammina Fit"
+      },
+      "url": "https://mamminafit.com",
+      "title": {
+        "es": "Mammina Fit",
+        "en": "Mammina Fit"
+      },
+      "eyebrow": {
+        "es": "Caso · Bretzel Brand Lab",
+        "en": "Case study · Bretzel Brand Lab"
+      },
+      "oneLiner": {
+        "es": "Rebranding y web de un proyecto de fitness para mamás en Merano",
+        "en": "Rebrand and website for a fitness project for moms in Merano"
+      },
+      "role": {
+        "es": "Brand Designer",
+        "en": "Brand Designer"
+      },
+      "period": {
+        "es": "2025",
+        "en": "2025"
+      },
+      "tags": [
+        "brand-design",
+        "web-design"
+      ],
+      "coverImage": "assets/img/cases/mammina/portada.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Merano, Italia",
+            "en": "Merano, Italy"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer",
+            "en": "Brand Designer"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Identidad visual, brand guidelines, diseño web, retoque fotográfico, merchandising",
+            "en": "Visual identity, brand guidelines, web design, photo retouching, merchandise"
+          }
+        },
+        {
+          "label": {
+            "es": "Sitio",
+            "en": "Site"
+          },
+          "wide": true,
+          "links": [
+            "https://mamminafit.com"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Liudmila Sivila arrancó Mammina Fit para entrenar a mamás, online y en persona. Tenía la idea clara, pero la marca, la manera de organizar las clases y su presencia en internet todavía estaban por resolverse. El pedido: una actualización sutil de su logo.",
+              "en": "Liudmila Sivila started Mammina Fit to train moms, both online and in person. She had a clear idea, but the brand, the way classes were organized and her online presence were still to be worked out. The brief: a subtle update of her logo."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "El logo anterior",
+            "en": "The previous logo"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "1fr 1fr 1fr",
+              "items": [
+                {
+                  "type": "figure",
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/mammina/logo-anterior.png",
+                    "alt": {
+                      "es": "Logo anterior de Mammina Fit: círculo amarillo con zapatilla, mancuerna y el nombre en arco",
+                      "en": "Previous Mammina Fit logo: yellow circle with a sneaker, a dumbbell and the name in an arc"
+                    }
+                  },
+                  "imageWidth": "72%",
+                  "ratio": "1/1",
+                  "title": {
+                    "es": "Logo anterior",
+                    "en": "Previous logo"
+                  },
+                  "text": {
+                    "es": "El nombre en arco, chico y descentrado, con mucho espacio vacío.",
+                    "en": "The name set in an arc, small and off-center, with a lot of empty space."
+                  }
+                },
+                {
+                  "type": "figure",
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/mammina/logo-actualizacion.png",
+                    "alt": {
+                      "es": "Actualización sutil del logo: el nombre centrado y con más cuerpo, enmarcado en un anillo",
+                      "en": "Subtle logo update: the name centered and bolder, framed by a ring"
+                    }
+                  },
+                  "imageWidth": "72%",
+                  "ratio": "1/1",
+                  "title": {
+                    "es": "Actualización sutil",
+                    "en": "Subtle update"
+                  },
+                  "text": {
+                    "es": "La versión que se pidió, sobre la misma idea.",
+                    "en": "The version that was requested, built on the same idea."
+                  }
+                },
+                {
+                  "type": "notes",
+                  "items": [
+                    {
+                      "title": {
+                        "es": "Darle más cuerpo al nombre y centrarlo",
+                        "en": "Make the name bolder and center it"
+                      },
+                      "text": {
+                        "es": "Mejora la lectura.",
+                        "en": "Improves readability."
+                      }
+                    },
+                    {
+                      "title": {
+                        "es": "Maximizar el espacio",
+                        "en": "Make the most of the space"
+                      },
+                      "text": {
+                        "es": "Evita grandes vacíos y le da más protagonismo al logo.",
+                        "en": "Avoids large gaps and gives the logo more presence."
+                      }
+                    },
+                    {
+                      "title": {
+                        "es": "Enmarcar el contenido",
+                        "en": "Frame the content"
+                      },
+                      "text": {
+                        "es": "Orienta la vista y completa la forma.",
+                        "en": "Guides the eye and completes the shape."
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "diagnosis",
+              "src": "assets/img/cases/mammina/logo-actualizacion.png",
+              "columns": "2.2fr 1.6fr 1fr",
+              "items": [
+                {
+                  "variant": "big",
+                  "ok": true,
+                  "caption": {
+                    "es": "Espacios grandes: funciona.",
+                    "en": "Large spaces: it works."
+                  }
+                },
+                {
+                  "variant": "wide",
+                  "ok": false,
+                  "caption": {
+                    "es": "Espacios horizontales: pierde proporción.",
+                    "en": "Horizontal spaces: it loses proportion."
+                  }
+                },
+                {
+                  "variant": "small",
+                  "ok": false,
+                  "caption": {
+                    "es": "Espacios pequeños: no se lee.",
+                    "en": "Small spaces: it can't be read."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Junto a Bretzel hicimos esa actualización, pero al trabajarla vi que un ajuste no iba a resolver lo que fallaba: el logo perdía proporción en espacios horizontales y no se leía en los chicos. Por eso desarrollamos también una marca nueva, le pedimos permiso a Liudmila para mostrársela sin compromiso en una llamada, y fue la que eligió.",
+              "en": "Together with Bretzel we made that update, but while working on it I saw that a tweak wasn't going to fix what was failing: the logo lost proportion in horizontal spaces and couldn't be read in small ones. So we also developed a new brand, asked Liudmila if we could show it to her on a call with no commitment, and it was the one she chose."
+            },
+            {
+              "es": "Para el concepto partí de la mujer, en la que conviven su ternura como madre y toda su fortaleza, y desde ahí construimos la identidad.",
+              "en": "For the concept I started from the woman, who holds both a mother's tenderness and all her strength, and we built the identity from there."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Racional",
+            "en": "Rationale"
+          },
+          "content": [
+            {
+              "type": "rationale",
+              "left": [
+                {
+                  "es": "Amor",
+                  "en": "Love"
+                },
+                {
+                  "es": "Ternura",
+                  "en": "Tenderness"
+                },
+                {
+                  "es": "Delicadeza",
+                  "en": "Delicacy",
+                  "hideIn": [
+                    "en"
+                  ]
+                }
+              ],
+              "right": [
+                {
+                  "es": "Energía",
+                  "en": "Energy"
+                },
+                {
+                  "es": "Fortaleza",
+                  "en": "Strength"
+                },
+                {
+                  "es": "Templanza",
+                  "en": "Composure",
+                  "hideIn": [
+                    "en"
+                  ]
+                }
+              ],
+              "result": {
+                "es": "Mujer",
+                "en": "Woman"
+              }
+            },
+            {
+              "type": "logoAnatomy",
+              "src": "assets/img/cases/mammina/logo-color.svg",
+              "alt": {
+                "es": "Logo de Mammina Fit: Mammina en bold amarillo y fit en cursiva lavanda",
+                "en": "Mammina Fit logo: Mammina in yellow bold and fit in lavender script"
+              },
+              "background": "#150129",
+              "parts": [
+                {
+                  "label": {
+                    "es": "Mammina",
+                    "en": "Mammina"
+                  },
+                  "text": {
+                    "es": "Bold, trazo firme y ángulos fuertes: energía, fortaleza y templanza.",
+                    "en": "Bold, firm strokes and strong angles: energy and strength."
+                  }
+                },
+                {
+                  "label": {
+                    "es": "Fit",
+                    "en": "Fit"
+                  },
+                  "text": {
+                    "es": "Trazo a mano, curvas suaves y bordes redondeados: amor, ternura y delicadeza.",
+                    "en": "Hand-drawn strokes, soft curves and rounded edges: love and tenderness."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Identidad",
+            "en": "Identity"
+          },
+          "content": [
+            {
+              "type": "tiles",
+              "ratio": "16/10",
+              "padding": "10%",
+              "items": [
+                {
+                  "src": "assets/img/cases/mammina/logo-color.svg",
+                  "bg": "#150129",
+                  "alt": {
+                    "es": "Logo en color sobre fondo oscuro",
+                    "en": "Color logo on a dark background"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/logo-oscuro.svg",
+                  "bg": "#ffcf52",
+                  "alt": {
+                    "es": "Logo en violeta oscuro sobre amarillo",
+                    "en": "Dark purple logo on yellow"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/logo-blanco.svg",
+                  "bg": "#000000",
+                  "alt": {
+                    "es": "Logo en blanco sobre negro",
+                    "en": "White logo on black"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/logo-oscuro.svg",
+                  "bg": "#fcfcfc",
+                  "alt": {
+                    "es": "Logo en violeta oscuro sobre blanco",
+                    "en": "Dark purple logo on white"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "tiles",
+              "ratio": "1/1",
+              "padding": "24%",
+              "items": [
+                {
+                  "src": "assets/img/cases/mammina/isotipo-color.svg",
+                  "bg": "#fcfcfc",
+                  "alt": {
+                    "es": "Isotipo MF en color sobre blanco",
+                    "en": "Color MF mark on white"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/isotipo-oscuro.svg",
+                  "bg": "#ffcf52",
+                  "alt": {
+                    "es": "Isotipo MF en violeta oscuro sobre amarillo",
+                    "en": "Dark purple MF mark on yellow"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/isotipo-color.svg",
+                  "bg": "#150129",
+                  "alt": {
+                    "es": "Isotipo MF en color sobre fondo oscuro",
+                    "en": "Color MF mark on a dark background"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/mammina/isotipo-blanco.svg",
+                  "bg": "#000000",
+                  "alt": {
+                    "es": "Isotipo MF en blanco sobre negro",
+                    "en": "White MF mark on black"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Color",
+            "en": "Color"
+          },
+          "content": [
+            {
+              "type": "palette",
+              "typography": {
+                "family": "Lexend",
+                "weights": {
+                  "es": "Light, Regular y Bold",
+                  "en": "Light, Regular and Bold"
+                }
+              },
+              "main": {
+                "name": {
+                  "es": "Amarillo · principal",
+                  "en": "Yellow · primary"
+                },
+                "hex": "#FFCF52"
+              },
+              "accents": [
+                {
+                  "name": {
+                    "es": "Lavanda · acento",
+                    "en": "Lavender · accent"
+                  },
+                  "hex": "#CB9DF1"
+                },
+                {
+                  "name": {
+                    "es": "Celeste · acento",
+                    "en": "Light blue · accent"
+                  },
+                  "hex": "#11BBEF"
+                }
+              ],
+              "base": [
+                {
+                  "name": {
+                    "es": "Claro",
+                    "en": "Light"
+                  },
+                  "hex": "#FCFCFC"
+                },
+                {
+                  "name": {
+                    "es": "Oscuro",
+                    "en": "Dark"
+                  },
+                  "hex": "#150129",
+                  "light": true
+                }
+              ],
+              "proportions": {
+                "label": {
+                  "es": "Proporciones",
+                  "en": "Proportions"
+                },
+                "text": {
+                  "es": "El amarillo domina, los fondos claros dan aire y los acentos aparecen en detalles.",
+                  "en": "Yellow dominates, light backgrounds give it room to breathe and the accents show up in details."
+                },
+                "bar": [
+                  {
+                    "hex": "#FFCF52",
+                    "flex": 5
+                  },
+                  {
+                    "hex": "#FCFCFC",
+                    "flex": 2.5
+                  },
+                  {
+                    "hex": "#CB9DF1",
+                    "flex": 1.2
+                  },
+                  {
+                    "hex": "#11BBEF",
+                    "flex": 1.2
+                  },
+                  {
+                    "hex": "#150129",
+                    "flex": 1
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Elementos gráficos",
+            "en": "Graphic elements"
+          },
+          "content": [
+            {
+              "type": "graphicElements",
+              "groups": [
+                {
+                  "images": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-circulo.svg",
+                      "alt": {
+                        "es": "Círculo amarillo",
+                        "en": "Yellow circle"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-triangulo.svg",
+                      "alt": {
+                        "es": "Triángulo amarillo",
+                        "en": "Yellow triangle"
+                      }
+                    }
+                  ],
+                  "label": {
+                    "es": "Figuras geométricas",
+                    "en": "Geometric shapes"
+                  },
+                  "text": {
+                    "es": "Estructura, disciplina y fuerza.",
+                    "en": "Structure, discipline and strength."
+                  }
+                },
+                {
+                  "images": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-ondas.svg",
+                      "alt": {
+                        "es": "Ondas lavanda",
+                        "en": "Lavender waves"
+                      },
+                      "width": "42%"
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-espiral.svg",
+                      "alt": {
+                        "es": "Espiral celeste",
+                        "en": "Light blue spiral"
+                      }
+                    }
+                  ],
+                  "label": {
+                    "es": "Líneas curvas",
+                    "en": "Curved lines"
+                  },
+                  "text": {
+                    "es": "Fluidez, movimiento, energía y alegría.",
+                    "en": "Flow, movement, energy and joy."
+                  }
+                },
+                {
+                  "images": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-chevrons.svg",
+                      "alt": {
+                        "es": "Chevrons ascendentes lavanda",
+                        "en": "Lavender ascending chevrons"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/forma-flechas.svg",
+                      "alt": {
+                        "es": "Triángulos ascendentes celestes",
+                        "en": "Light blue ascending triangles"
+                      }
+                    }
+                  ],
+                  "label": {
+                    "es": "Composiciones ascendentes",
+                    "en": "Ascending compositions"
+                  },
+                  "text": {
+                    "es": "Motivación, crecimiento y transformación.",
+                    "en": "Motivation, growth and transformation."
+                  }
+                },
+                {
+                  "band": true,
+                  "images": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/mammina/transicion-encastre.png",
+                      "alt": {
+                        "es": "Transición de encastre en lavanda",
+                        "en": "Lavender interlocking transition"
+                      }
+                    }
+                  ],
+                  "label": {
+                    "es": "Transiciones",
+                    "en": "Transitions"
+                  },
+                  "text": {
+                    "es": "Un borde de encastre, como el de un rompecabezas, que habla de unidad, conexión y cuidado.",
+                    "en": "An interlocking edge, like a jigsaw piece, that speaks of unity, connection and care."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "numbered": false,
+          "title": null,
+          "content": [
+            {
+              "type": "textRow",
+              "label": {
+                "es": "Todo junto",
+                "en": "All together"
+              },
+              "text": {
+                "es": "La tipografía, la paleta y las formas acompañan a Liudmila en cada pieza.",
+                "en": "The typography, palette and shapes support Liudmila in every piece."
+              }
+            },
+            {
+              "type": "compositions",
+              "items": [
+                {
+                  "layers": [
+                    {
+                      "src": "assets/img/cases/mammina/forma-circulo.svg",
+                      "alt": {
+                        "es": "",
+                        "en": ""
+                      },
+                      "left": "-4%",
+                      "top": "4%",
+                      "width": "46%",
+                      "z": 0,
+                      "absolute": true
+                    },
+                    {
+                      "src": "assets/img/cases/mammina/compo-laptop.webp",
+                      "alt": {
+                        "es": "Liudmila sale de la pantalla de una laptop con la web de Mammina Fit",
+                        "en": "Liudmila stepping out of a laptop screen showing the Mammina Fit website"
+                      },
+                      "width": "84%",
+                      "marginLeft": "6%",
+                      "z": 1
+                    },
+                    {
+                      "src": "assets/img/cases/mammina/forma-chevrons-celeste.svg",
+                      "alt": {
+                        "es": "",
+                        "en": ""
+                      },
+                      "right": "3%",
+                      "top": "24%",
+                      "width": "9%",
+                      "z": 1,
+                      "absolute": true,
+                      "delay": 3
+                    }
+                  ]
+                },
+                {
+                  "center": true,
+                  "layers": [
+                    {
+                      "src": "assets/img/cases/mammina/forma-flechas-lavanda.svg",
+                      "alt": {
+                        "es": "",
+                        "en": ""
+                      },
+                      "left": "6%",
+                      "top": "12%",
+                      "width": "6%",
+                      "absolute": true,
+                      "delay": 3
+                    },
+                    {
+                      "src": "assets/img/cases/mammina/compo-hero.webp",
+                      "alt": {
+                        "es": "Liudmila con mancuernas sobre el triángulo amarillo de la marca",
+                        "en": "Liudmila holding dumbbells over the brand's yellow triangle"
+                      },
+                      "width": "76%",
+                      "z": 1,
+                      "delay": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "paragraphs": [
+            {
+              "es": "Con la marca definida, diseñamos el sitio y le sumamos reservas y pagos online.",
+              "en": "With the brand defined, we designed the website and added online booking and payments."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "content": [
+            {
+              "type": "webShowcase",
+              "laptop": {
+                "type": "image",
+                "src": "assets/img/cases/mammina/web-laptop.webp",
+                "alt": {
+                  "es": "Home de mamminafit.com en una laptop",
+                  "en": "mamminafit.com home page on a laptop"
+                }
+              },
+              "cards": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-home-room.webp",
+                  "alt": {
+                    "es": "Sección The Room en la home",
+                    "en": "The Room section on the home page"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-home-method.webp",
+                  "alt": {
+                    "es": "Sección MF Method en la home",
+                    "en": "MF Method section on the home page"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-method-recorrido.webp",
+                  "alt": {
+                    "es": "Página MF Method: un recorrido exclusivo con plazas limitadas",
+                    "en": "MF Method page: an exclusive program with limited spots"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-room-hero.webp",
+                  "alt": {
+                    "es": "Página The Room: clases grupales en vivo online",
+                    "en": "The Room page: live online group classes"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-room-clases.webp",
+                  "alt": {
+                    "es": "Página The Room: elección de clase y galería de fotos",
+                    "en": "The Room page: class selection and photo gallery"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/web-room-fitness-yoga.webp",
+                  "alt": {
+                    "es": "Página The Room: tarjetas de Fitness y Yoga",
+                    "en": "The Room page: Fitness and Yoga cards"
+                  }
+                }
+              ],
+              "phone": {
+                "type": "image",
+                "src": "assets/img/cases/mammina/web-celular.webp",
+                "alt": {
+                  "es": "Página The Room en un celular",
+                  "en": "The Room page on a phone"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "content": [
+            {
+              "type": "stack",
+              "align": "center",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/app-botellas.webp",
+                  "alt": {
+                    "es": "Botellas deportivas de Mammina Fit en violeta oscuro y amarillo",
+                    "en": "Mammina Fit sports bottles in dark purple and yellow"
+                  },
+                  "width": "72%"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/mammina/app-mochila.webp",
+                  "alt": {
+                    "es": "Mochila amarilla de Mammina Fit con el borde de encastre en lavanda",
+                    "en": "Yellow Mammina Fit backpack with the lavender interlocking edge"
+                  },
+                  "width": "100%"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "La idea de Liudmila se convirtió en un negocio en marcha, con una marca que ahora funciona en cualquier espacio.",
+          "en": "Liudmila's idea became a business up and running, with a brand that now works in any space."
+        },
+        "quote": {
+          "text": {
+            "es": "Ellos han sido los creadores, los que le han dado prácticamente vida, han materializado mi proyecto de fitness online y en presencia.",
+            "en": "They were the creators, the ones who practically brought it to life; they turned my online and in-person fitness project into something real."
+          },
+          "author": "Liudmila Sivila",
+          "source": "Mammina Fit"
+        }
+      }
+    },
+    {
+      "id": "driving-team",
+      "featured": true,
+      "order": 3,
+      "client": {
+        "es": "Driving Team Schobloch",
+        "en": "Driving Team Schobloch"
+      },
+      "url": "https://drivingteam-schobloch.de",
+      "title": {
+        "es": "Driving Team Schobloch",
+        "en": "Driving Team Schobloch"
+      },
+      "eyebrow": {
+        "es": "Caso · Bretzel Brand Lab",
+        "en": "Case study · Bretzel Brand Lab"
+      },
+      "oneLiner": {
+        "es": "Rebranding, web y aplicaciones de una escuela de manejo en Weingarten",
+        "en": "Rebrand, website and brand applications for a driving school in Weingarten"
+      },
+      "role": {
+        "es": "Brand Designer",
+        "en": "Brand Designer"
+      },
+      "period": {
+        "es": "2026",
+        "en": "2026"
+      },
+      "tags": [
+        "brand-design",
+        "web-design",
+        "social-media",
+        "generative-ai"
+      ],
+      "coverImage": "assets/img/cases/driving-team/flota-auto-frente.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2026",
+            "en": "2026"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Weingarten, Alemania",
+            "en": "Weingarten, Germany"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer",
+            "en": "Brand Designer"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Identidad visual, brand guidelines, diseño web, flota, señalética, merchandising, redes",
+            "en": "Visual identity, brand guidelines, web design, fleet, signage, merchandise, social media"
+          }
+        },
+        {
+          "label": {
+            "es": "Sitio",
+            "en": "Site"
+          },
+          "wide": true,
+          "links": [
+            "https://drivingteam-schobloch.de"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Driving Team Schobloch forma conductores desde 1978. Con los años quedó funcionando con dos marcas, Driving Team y Schobloch, herencia de una sociedad que nunca se había resuelto en lo visual, con dos logos y dos estéticas sin relación que se usaban en paralelo. El desafío: unir las dos historias en una sola marca, que le hable a un público joven sin perder la confianza que dan tantos años en la calle, y que funcione igual en la pantalla de un celular que en el costado de un camión.",
+              "en": "Driving Team Schobloch has been training drivers since 1978. Over the years it ended up operating with two brands, Driving Team and Schobloch, the legacy of a partnership that had never been resolved visually, with two unrelated logos and looks used side by side. The challenge: to bring both stories together in a single brand that speaks to a young audience without losing the trust earned over so many years on the road, and that works just as well on a phone screen as on the side of a truck."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Dos marcas",
+            "en": "Two brands"
+          },
+          "content": [
+            {
+              "type": "logoBoxes",
+              "columns": 2,
+              "ratio": "16/10",
+              "padding": "10%",
+              "bg": "#fbfbf9",
+              "items": [
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/logo-anterior-driving-team.png",
+                    "alt": {
+                      "es": "Logo anterior de Driving Team: círculo rojo con una D y el texto DRIVING-TEAM.de, Fahrer-Campus, Fahrschule",
+                      "en": "Previous Driving Team logo: red circle with a D and the text DRIVING-TEAM.de, Fahrer-Campus, Fahrschule"
+                    }
+                  },
+                  "title": {
+                    "es": "Driving Team",
+                    "en": "Driving Team"
+                  },
+                  "text": {
+                    "es": "Logo anterior",
+                    "en": "Previous logo"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/logo-anterior-schobloch.png",
+                    "alt": {
+                      "es": "Logo anterior de Schobloch 2.0 en rojo",
+                      "en": "Previous Schobloch 2.0 logo in red"
+                    }
+                  },
+                  "title": {
+                    "es": "Schobloch 2.0",
+                    "en": "Schobloch 2.0"
+                  },
+                  "text": {
+                    "es": "Logo anterior",
+                    "en": "Previous logo"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Junto a Bretzel hicimos el rebranding. Diseñé una identidad nueva que integra los dos nombres, con su manual de marca, y después el sitio, al que sumamos inscripción y reservas online.",
+              "en": "Together with Bretzel we did the rebrand. I designed a new identity that brings the two names together, with its brand manual, and then the website, where we added online enrollment and booking."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Propuesta",
+            "en": "Proposal"
+          },
+          "intro": {
+            "es": "Para unir Driving Team y Schobloch exploramos varios caminos, y la identidad final parte de la opción 1.",
+            "en": "To unite Driving Team and Schobloch we explored several routes, and the final identity grew out of option 1."
+          },
+          "content": [
+            {
+              "type": "logoBoxes",
+              "columns": 3,
+              "ratio": "4/3",
+              "padding": "14%",
+              "bg": "#ffffff",
+              "items": [
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-1.png",
+                    "alt": {
+                      "es": "Opción 1: DS dentro de un círculo con Driving Team Schobloch debajo",
+                      "en": "Option 1: DS inside a circle with Driving Team Schobloch below"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 1",
+                    "en": "Option 1"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-1-2.png",
+                    "alt": {
+                      "es": "Opción 1.2: DS con una línea de velocidad que atraviesa el círculo",
+                      "en": "Option 1.2: DS with a speed line cutting through the circle"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 1.2",
+                    "en": "Option 1.2"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-2.png",
+                    "alt": {
+                      "es": "Opción 2: escudo circular con una banda y el nombre",
+                      "en": "Option 2: circular crest with a band and the name"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 2",
+                    "en": "Option 2"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-2-2.png",
+                    "alt": {
+                      "es": "Opción 2.2: DS en un sello circular con Seit 1978",
+                      "en": "Option 2.2: DS in a round seal with Seit 1978"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 2.2",
+                    "en": "Option 2.2"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-3.png",
+                    "alt": {
+                      "es": "Opción 3: siglas DTS entre dos líneas",
+                      "en": "Option 3: DTS initials between two lines"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 3",
+                    "en": "Option 3"
+                  }
+                },
+                {
+                  "image": {
+                    "type": "image",
+                    "src": "assets/img/cases/driving-team/propuesta-opcion-4.png",
+                    "alt": {
+                      "es": "Opción 4: DS en bloque con el nombre debajo",
+                      "en": "Option 4: block DS with the name below"
+                    }
+                  },
+                  "text": {
+                    "es": "Opción 4",
+                    "en": "Option 4"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Identidad",
+            "en": "Identity"
+          },
+          "content": [
+            {
+              "type": "logoHero",
+              "src": "assets/img/cases/driving-team/logo-principal-blanco.svg",
+              "alt": {
+                "es": "Logo principal de Driving Team Schobloch en blanco sobre rojo",
+                "en": "Main Driving Team Schobloch logo in white on red"
+              },
+              "background": "#c02222"
+            },
+            {
+              "type": "tiles",
+              "ratio": "16/9",
+              "padding": "0 12%",
+              "items": [
+                {
+                  "src": "assets/img/cases/driving-team/logo-horizontal-blanco.svg",
+                  "bg": "#282828",
+                  "alt": {
+                    "es": "Logo horizontal en blanco sobre negro",
+                    "en": "Horizontal logo in white on black"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/driving-team/logo-horizontal-rojo.svg",
+                  "bg": "#ffffff",
+                  "alt": {
+                    "es": "Logo horizontal en rojo sobre blanco",
+                    "en": "Horizontal logo in red on white"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/driving-team/logo-horizontal-blanco.svg",
+                  "bg": "#c02222",
+                  "alt": {
+                    "es": "Logo horizontal en blanco sobre rojo",
+                    "en": "Horizontal logo in white on red"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "tiles",
+              "ratio": "1/1",
+              "padding": "24%",
+              "items": [
+                {
+                  "src": "assets/img/cases/driving-team/isotipo-rojo.svg",
+                  "bg": "#ffffff",
+                  "alt": {
+                    "es": "Isotipo DS en rojo sobre blanco",
+                    "en": "DS mark in red on white"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/driving-team/isotipo-blanco.svg",
+                  "bg": "#c02222",
+                  "alt": {
+                    "es": "Isotipo DS en blanco sobre rojo",
+                    "en": "DS mark in white on red"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/driving-team/isotipo-blanco.svg",
+                  "bg": "#282828",
+                  "alt": {
+                    "es": "Isotipo DS en blanco sobre negro",
+                    "en": "DS mark in white on black"
+                  }
+                },
+                {
+                  "src": "assets/img/cases/driving-team/isotipo-negro.svg",
+                  "bg": "#ffffff",
+                  "alt": {
+                    "es": "Isotipo DS en negro sobre blanco",
+                    "en": "DS mark in black on white"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Color y tipografía",
+            "en": "Color and typography"
+          },
+          "content": [
+            {
+              "type": "palette",
+              "columns": "2fr 1fr",
+              "swatches": [
+                {
+                  "name": {
+                    "es": "DTS Red",
+                    "en": "DTS Red"
+                  },
+                  "hex": "#C02222"
+                },
+                {
+                  "name": {
+                    "es": "DTS Black",
+                    "en": "DTS Black"
+                  },
+                  "hex": "#282828"
+                }
+              ]
+            },
+            {
+              "type": "typeSpecimen",
+              "columns": "3fr 2fr",
+              "items": [
+                {
+                  "label": {
+                    "es": "Títulos · Barlow Condensed",
+                    "en": "Headlines · Barlow Condensed"
+                  },
+                  "family": "Barlow Condensed",
+                  "weight": 700,
+                  "uppercase": true,
+                  "color": "#c02222",
+                  "sample": {
+                    "es": "Driving Team\nSchobloch",
+                    "en": "Driving Team\nSchobloch"
+                  },
+                  "glyphs": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ · 1234567890"
+                },
+                {
+                  "label": {
+                    "es": "Texto · Barlow",
+                    "en": "Text · Barlow"
+                  },
+                  "family": "Barlow",
+                  "weight": 400,
+                  "sample": {
+                    "es": "Bold, Regular y Light",
+                    "en": "Bold, Regular and Light"
+                  },
+                  "glyphs": "abcdefghijklmnñopqrstuvwxyz · 1234567890"
+                }
+              ]
+            },
+            {
+              "type": "pattern",
+              "label": {
+                "es": "Trama",
+                "en": "Pattern"
+              },
+              "text": {
+                "es": "Un degradé de puntos en rojo y en negro que acompaña a la marca en la marquesina y en la web.",
+                "en": "A dot gradient in red and black that accompanies the brand on the storefront sign and on the website."
+              },
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/trama-roja.png",
+                  "alt": {
+                    "es": "Trama de puntos en rojo",
+                    "en": "Red dot pattern"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/trama-negra.png",
+                  "alt": {
+                    "es": "Trama de puntos en negro",
+                    "en": "Black dot pattern"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "content": [
+            {
+              "type": "webStrip",
+              "laptop": {
+                "type": "image",
+                "src": "assets/img/cases/driving-team/web-laptop.webp",
+                "alt": {
+                  "es": "Home de drivingteam-schobloch.de en una laptop, con la flota ploteada de fondo",
+                  "en": "drivingteam-schobloch.de home page on a laptop, with the wrapped fleet in the background"
+                }
+              },
+              "background": "#282828",
+              "sections": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-tira-1-clases.webp",
+                  "alt": {
+                    "es": "Sección de clases de licencia con tarjetas para motos, autos, camiones, buses, tractores y autoelevadores, y la sección de calificación para choferes profesionales",
+                    "en": "License categories section with cards for motorcycles, cars, trucks, buses, tractors and forklifts, and the qualification section for professional drivers"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-tira-2-escuela.webp",
+                  "alt": {
+                    "es": "Sección sobre la escuela: desde 1978, más de 5000 alumnos formados y 98 % de aprobación",
+                    "en": "About the school section: since 1978, more than 5,000 students trained and a 98% pass rate"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-tira-3-equipo.webp",
+                  "alt": {
+                    "es": "Sección del equipo con las tarjetas de los siete instructores y el personal",
+                    "en": "Team section with cards for the seven instructors and the staff"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-celular-1.webp",
+                  "alt": {
+                    "es": "La web en un celular, en la mano frente a un auto de la escuela",
+                    "en": "The website on a phone, held in front of one of the school's cars"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-celular-2.webp",
+                  "alt": {
+                    "es": "La web en un celular, en la calle",
+                    "en": "The website on a phone, out on the street"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/web-inscripcion.webp",
+                  "alt": {
+                    "es": "Página de inscripción online en una laptop sobre un escritorio",
+                    "en": "Online enrollment page on a laptop on a desk"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "paragraphs": [
+            {
+              "es": "A partir de ahí llevamos la marca a la flota de autos, motos y camiones, a la marquesina del local, a los vinilos de las oficinas y a una línea de merchandising. También diseñé las piezas para redes, donde armamos el concepto y gestionamos el contenido durante seis meses.",
+              "en": "From there we took the brand to the fleet of cars, motorcycles and trucks, the storefront sign, the office window decals and a merchandise line. I also designed the social media pieces, where we developed the concept and managed the content for six months."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Flota",
+            "en": "Fleet"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/driving-team/flota-auto-frente.webp",
+              "alt": {
+                "es": "Golf negro con el isotipo DS en el capó y Driving Team Schobloch en el frente",
+                "en": "Black Golf with the DS mark on the hood and Driving Team Schobloch on the front"
+              }
+            },
+            {
+              "type": "stack",
+              "align": "center",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/flota-auto-atardecer.webp",
+                  "alt": {
+                    "es": "El Golf ploteado en un camino rural al atardecer",
+                    "en": "The wrapped Golf on a country road at sunset"
+                  },
+                  "maxWidth": "640px"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "src": "assets/img/cases/driving-team/flota-camion.webp",
+              "alt": {
+                "es": "Camión con acoplado negro con el logo Driving Team Schobloch",
+                "en": "Black truck and trailer with the Driving Team Schobloch logo"
+              }
+            },
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/flota-moto.webp",
+                  "alt": {
+                    "es": "Parabrisas de una moto negra con el isotipo DS",
+                    "en": "Windscreen of a black motorcycle with the DS mark"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/flota-casco.webp",
+                  "alt": {
+                    "es": "Casco negro con el isotipo DS en rojo",
+                    "en": "Black helmet with the DS mark in red"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Local",
+            "en": "Premises"
+          },
+          "content": [
+            {
+              "type": "panel",
+              "background": "#dcdad4",
+              "image": {
+                "type": "image",
+                "src": "assets/img/cases/driving-team/local-marquesina-diseno.webp",
+                "alt": {
+                  "es": "Diseño de la marquesina: Fahrschule a la izquierda, el logo al centro y el teléfono a la derecha, sobre negro con trama roja",
+                  "en": "Storefront sign design: Fahrschule on the left, the logo in the center and the phone number on the right, on black with a red pattern"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/local-marquesina-esquina.webp",
+                  "alt": {
+                    "es": "La marquesina en la esquina del local, con Fahrschule seit 1978 en rojo",
+                    "en": "The storefront sign on the corner of the building, with Fahrschule seit 1978 in red"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/local-marquesina-frente.webp",
+                  "alt": {
+                    "es": "La marquesina a lo largo del frente del local",
+                    "en": "The storefront sign running along the front of the building"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "columns": "1.875fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/local-vinilo-puerta.webp",
+                  "alt": {
+                    "es": "Vinilo con el logo en la puerta de vidrio de la oficina",
+                    "en": "Logo decal on the office glass door"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/local-alfombra.webp",
+                  "alt": {
+                    "es": "Alfombra de entrada con el logo",
+                    "en": "Entrance mat with the logo"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Objetos",
+            "en": "Merchandise"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-gorra.webp",
+                  "alt": {
+                    "es": "Gorra negra con el isotipo DS en rojo",
+                    "en": "Black cap with the DS mark in red"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-bolso.webp",
+                  "alt": {
+                    "es": "Bolso negro con el logo Driving Team Schobloch en rojo",
+                    "en": "Black bag with the Driving Team Schobloch logo in red"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-estuche.webp",
+                  "alt": {
+                    "es": "Estuche de cuero negro con el isotipo",
+                    "en": "Black leather case with the mark"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-remera.webp",
+                  "alt": {
+                    "es": "Remera negra con el logo en la espalda",
+                    "en": "Black T-shirt with the logo on the back"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-llavero.webp",
+                  "alt": {
+                    "es": "Llavero de cuero con el isotipo",
+                    "en": "Leather keychain with the mark"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-lapicera.webp",
+                  "alt": {
+                    "es": "Lapicera negra con el logo",
+                    "en": "Black pen with the logo"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-botella.webp",
+                  "alt": {
+                    "es": "Botella térmica negra con el logo",
+                    "en": "Black thermal bottle with the logo"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/objetos-carpeta.webp",
+                  "alt": {
+                    "es": "Carpeta negra con el logo",
+                    "en": "Black folder with the logo"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Redes",
+            "en": "Social media"
+          },
+          "intro": {
+            "es": "Para el feed hicimos una serie de preguntas sobre situaciones de manejo.",
+            "en": "For the feed we created a series of questions about driving situations."
+          },
+          "content": [
+            {
+              "type": "feed",
+              "columns": 3,
+              "maxWidth": "960px",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-01.webp",
+                  "alt": {
+                    "es": "Post sobre qué chequear antes de cambiar de carril",
+                    "en": "Post about what to check before changing lanes"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-02.webp",
+                  "alt": {
+                    "es": "Post sobre arrancar en subida sin que el auto vaya para atrás",
+                    "en": "Post about starting on a hill without rolling backward"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-03.webp",
+                  "alt": {
+                    "es": "Post sobre qué cambia al manejar de noche",
+                    "en": "Post about what changes when driving at night"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-04.webp",
+                  "alt": {
+                    "es": "Post sobre qué hacer si entra una llamada mientras se maneja",
+                    "en": "Post about what to do if a call comes in while driving"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-05.webp",
+                  "alt": {
+                    "es": "Post sobre qué hacer si empieza a llover mientras se maneja",
+                    "en": "Post about what to do if it starts raining while driving"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-06.webp",
+                  "alt": {
+                    "es": "Post sobre doblar cuando viene una bicicleta",
+                    "en": "Post about turning when a bicycle is coming"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-07.webp",
+                  "alt": {
+                    "es": "Post sobre frenar en el pare y seguir",
+                    "en": "Post about stopping at a stop sign before moving on"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-08.webp",
+                  "alt": {
+                    "es": "Post sobre cuándo poner el giro",
+                    "en": "Post about when to use your turn signal"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-post-09.webp",
+                  "alt": {
+                    "es": "Post sobre quedarse en el carril izquierdo de la autopista",
+                    "en": "Post about staying in the left lane on the highway"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "stories",
+              "label": {
+                "es": "Stories · Entrenamiento para emergencias",
+                "en": "Stories · Emergency training"
+              },
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-story-01.webp",
+                  "alt": {
+                    "es": "Story: cuando hay una emergencia, cada segundo cuenta",
+                    "en": "Story: in an emergency, every second counts"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-story-02.webp",
+                  "alt": {
+                    "es": "Story: no alcanza con llegar rápido, también hay que llegar seguro",
+                    "en": "Story: getting there fast isn't enough, you also have to get there safely"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-story-03.webp",
+                  "alt": {
+                    "es": "Story: en Driving Team entrenamos para eso",
+                    "en": "Story: at Driving Team we train for that"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/driving-team/redes-story-04.webp",
+                  "alt": {
+                    "es": "Story: cómo entrenamos para la emergencia",
+                    "en": "Story: how we train for emergencies"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "Las dos marcas pasaron a ser una sola, que se reconoce igual en la flota, en el local, en la web y en redes.",
+          "en": "The two brands became one, recognized the same way on the fleet, at the premises, on the website and on social media."
+        }
+      }
+    },
+    {
+      "id": "ama-studio",
+      "featured": true,
+      "order": 4,
+      "client": {
+        "es": "AMA Studio",
+        "en": "AMA Studio"
+      },
+      "url": "https://alexandermartinez.com",
+      "title": {
+        "es": "AMA Studio",
+        "en": "AMA Studio"
+      },
+      "eyebrow": {
+        "es": "Caso · Bretzel Brand Lab",
+        "en": "Case study · Bretzel Brand Lab"
+      },
+      "oneLiner": {
+        "es": "Identidad, web y redes de un estudio de entrenamiento funcional en Zúrich",
+        "en": "Identity, website and social media for a functional training studio in Zurich"
+      },
+      "role": {
+        "es": "Brand Designer",
+        "en": "Brand Designer"
+      },
+      "period": {
+        "es": "2025",
+        "en": "2025"
+      },
+      "tags": [
+        "brand-design",
+        "web-design",
+        "social-media"
+      ],
+      "coverImage": "assets/img/cases/ama-studio/portada.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2025",
+            "en": "2025"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Zúrich, Suiza",
+            "en": "Zurich, Switzerland"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer",
+            "en": "Brand Designer"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Identidad visual, brand guidelines, diseño web, Instagram, YouTube, templates audiovisuales, merchandising",
+            "en": "Visual identity, brand guidelines, web design, Instagram, YouTube, video templates, merchandise"
+          }
+        },
+        {
+          "label": {
+            "es": "Sitio",
+            "en": "Site"
+          },
+          "wide": true,
+          "links": [
+            "https://alexandermartinez.com"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Alexander Martinez, récord suizo de salto triple, llegó con un logo que quería mantener, pero la marca no iba más allá de eso. La web estaba desactualizada y las redes no tenían un sistema detrás. Había que construir alrededor del logo una marca completa, que transmitiera la energía y la determinación de un atleta de su nivel.",
+              "en": "Alexander Martinez, Swiss triple jump record holder, came with an existing logo to keep, but the brand didn't go any further than that. The website was outdated and the social media had no system behind it. A complete brand had to be built around the logo, one that conveyed the energy and determination of an athlete of that caliber."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Logo",
+            "en": "Logo"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/ama-studio/logo-isologo-negro.webp",
+              "alt": {
+                "es": "Isologo de AMA: las letras A, M y A entre dos líneas cruzadas, con una pantera saltando, en blanco sobre negro",
+                "en": "AMA logo: the letters A, M and A between two crossed lines, with a leaping panther, in white on black"
+              },
+              "shadow": true
+            },
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/logo-horizontal-blanco-fondo.webp",
+                  "alt": {
+                    "es": "Versión horizontal: pantera y AMA con Alexander Martinez Studio debajo, en negro sobre blanco",
+                    "en": "Horizontal version: panther and AMA with Alexander Martinez Studio below, in black on white"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/logo-horizontal-negro-fondo.webp",
+                  "alt": {
+                    "es": "Versión horizontal en blanco sobre negro",
+                    "en": "Horizontal version in white on black"
+                  },
+                  "shadow": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Color",
+            "en": "Color"
+          },
+          "content": [
+            {
+              "type": "palette",
+              "columns": "2fr 1fr 1fr 1fr",
+              "swatches": [
+                {
+                  "name": {
+                    "es": "Negro · principal",
+                    "en": "Black · primary"
+                  },
+                  "hex": "#0D0D08"
+                },
+                {
+                  "name": {
+                    "es": "Amarillo · acento",
+                    "en": "Yellow · accent"
+                  },
+                  "hex": "#F4EB6F",
+                  "textColor": "#141414"
+                },
+                {
+                  "name": {
+                    "es": "Gris",
+                    "en": "Gray"
+                  },
+                  "hex": "#606060"
+                },
+                {
+                  "name": {
+                    "es": "Textura",
+                    "en": "Texture"
+                  },
+                  "caption": {
+                    "es": "Concreto oscuro",
+                    "en": "Dark concrete"
+                  },
+                  "image": "assets/img/cases/ama-studio/color-textura-concreto.webp"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Junto a Bretzel ajustamos el logo para que quedara bien construido, sin cambiar lo que significa, y armamos sus variantes para cada aplicación. Sobre esa base diseñé el sistema de marca, que después bajamos a la web, a Instagram, a YouTube y a los templates de video.",
+              "en": "Together with Bretzel we refined the logo so it was properly built, without changing what it means, and put together its variations for each application. On that foundation I designed the brand system, which we then rolled out to the website, Instagram, YouTube and the video templates."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "3.4fr 1fr",
+              "align": "end",
+              "mobileColumns": "2.4fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-laptop-home.webp",
+                  "alt": {
+                    "es": "Home de la web en una laptop: Anytime, Anyplace, No Excuses sobre una foto de entrenamiento, con el isologo a la derecha",
+                    "en": "Website home page on a laptop: Anytime, Anyplace, No Excuses over a training photo, with the logo on the right"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-shop-celular.webp",
+                  "alt": {
+                    "es": "Página de la shop de suplementos en un celular",
+                    "en": "Supplement shop page on a phone"
+                  },
+                  "transparent": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "spacingTop": "large",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-who-we-are.webp",
+                  "alt": {
+                    "es": "Sección Who we are, con la presentación de Alexander Martinez",
+                    "en": "Who we are section, introducing Alexander Martinez"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-services.webp",
+                  "alt": {
+                    "es": "Sección Services sobre amarillo: clases grupales, personal training y nutrition coaching",
+                    "en": "Services section on yellow: group classes, personal training and nutrition coaching"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-memberships.webp",
+                  "alt": {
+                    "es": "Sección Memberships con las tarjetas de precios de clases grupales y personal training",
+                    "en": "Memberships section with price cards for group classes and personal training"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-personal-training.webp",
+                  "alt": {
+                    "es": "Página de Personal Training con los paquetes por hora",
+                    "en": "Personal Training page with hourly packages"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-rent-studio.webp",
+                  "alt": {
+                    "es": "Sección Rent our studio con las características del espacio",
+                    "en": "Rent our studio section with the features of the space"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/web-shop.webp",
+                  "alt": {
+                    "es": "Página Shop en desktop, con una entrenadora junto a los suplementos",
+                    "en": "Shop page on desktop, with a trainer next to the supplements"
+                  },
+                  "shadow": true
+                }
+              ],
+              "mobileColumns": 1
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Instagram",
+            "en": "Instagram"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": ".94fr 1fr .89fr",
+              "mobileColumns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/instagram-perfil-celular.webp",
+                  "alt": {
+                    "es": "Perfil de AMA Studio en Instagram en un celular, con el feed armado con la identidad",
+                    "en": "AMA Studio's Instagram profile on a phone, with the feed built on the identity"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/instagram-story.webp",
+                  "alt": {
+                    "es": "Story: Get Fit, Get Strong, Get Healthy sobre la textura oscura, con el logo horizontal",
+                    "en": "Story: Get Fit, Get Strong, Get Healthy on the dark texture, with the horizontal logo"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "stack",
+                  "mobileDirection": "row",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ama-studio/instagram-post-1.webp",
+                      "alt": {
+                        "es": "Post con una pareja entrenando al aire libre y el isologo",
+                        "en": "Post with a couple training outdoors and the logo"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ama-studio/instagram-post-2.webp",
+                      "alt": {
+                        "es": "Post: Get Fit, Get Strong, Get Healthy sobre concreto claro",
+                        "en": "Post: Get Fit, Get Strong, Get Healthy on light concrete"
+                      },
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "YouTube",
+            "en": "YouTube"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/youtube-banner-1.webp",
+                  "alt": {
+                    "es": "Banner del canal: It only takes one person to change your life, you",
+                    "en": "Channel banner: It only takes one person to change your life, you"
+                  },
+                  "shadow": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/youtube-banner-2.webp",
+                  "alt": {
+                    "es": "Banner del canal: Anytime anyplace, no excuses",
+                    "en": "Channel banner: Anytime anyplace, no excuses"
+                  },
+                  "shadow": true
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "columns": "1.2fr 1fr",
+              "align": "center",
+              "spacingTop": "large",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/youtube-canal-imac.webp",
+                  "alt": {
+                    "es": "Canal AMA Studio by Alexander Martinez en un iMac, con la grilla de videos",
+                    "en": "AMA Studio by Alexander Martinez channel on an iMac, with the video grid"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ama-studio/youtube-miniatura-fullbody.webp",
+                      "alt": {
+                        "es": "Miniatura: 30 min Fullbody with Alexander Martinez",
+                        "en": "Thumbnail: 30 min Fullbody with Alexander Martinez"
+                      },
+                      "shadow": true
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ama-studio/youtube-miniatura-insane-gap.webp",
+                      "alt": {
+                        "es": "Miniatura: 20 min Insane Gap with Ana",
+                        "en": "Thumbnail: 20 min Insane Gap with Ana"
+                      },
+                      "shadow": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Merchandising",
+            "en": "Merchandise"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "1.78fr 1fr",
+              "align": "end",
+              "keepOnMobile": true,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/indumentaria-remera.webp",
+                  "alt": {
+                    "es": "Remera negra con detalles amarillos y el isologo en la espalda, en el gimnasio",
+                    "en": "Black T-shirt with yellow details and the logo on the back, at the gym"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ama-studio/indumentaria-pesa-rusa.webp",
+                  "alt": {
+                    "es": "Pesa rusa negra con el isologo",
+                    "en": "Black kettlebell with the logo"
+                  },
+                  "transparent": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "El logo que Alexander quería mantener hoy tiene detrás una marca completa y el sistema que la sostiene.",
+          "en": "The logo Alexander wanted to keep now has a complete brand behind it, and the system that holds it up."
+        },
+        "quote": {
+          "text": {
+            "es": "Ustedes lo que han hecho es magia.",
+            "en": "What you've done is magic."
+          },
+          "author": "Alexander Martinez",
+          "source": "AMA Studio"
+        }
+      },
+      "closingQuote": {
+        "text": {
+          "es": "Es más de lo que esperaba.",
+          "en": "It's more than I expected."
+        },
+        "author": "Alexander Martinez",
+        "source": "AMA Studio"
+      }
+    },
+    {
+      "id": "carol-wilson",
+      "featured": true,
+      "order": 5,
+      "client": {
+        "es": "Dr. Caroline Wilson",
+        "en": "Dr. Caroline Wilson"
+      },
+      "url": "https://www.zahnarztpraxis-wilson.de",
+      "title": {
+        "es": "Dr. Caroline Wilson",
+        "en": "Dr. Caroline Wilson"
+      },
+      "titleLines": [
+        "Dr. Caroline",
+        "Wilson"
+      ],
+      "eyebrow": {
+        "es": "Caso · Bretzel Brand Lab",
+        "en": "Case study · Bretzel Brand Lab"
+      },
+      "oneLiner": {
+        "es": "Rebranding, web y redes de un consultorio odontológico en Ravensburg",
+        "en": "Rebrand, website and social media for a dental practice in Ravensburg"
+      },
+      "role": {
+        "es": "Brand Designer",
+        "en": "Brand Designer"
+      },
+      "period": {
+        "es": "2024 – 2026",
+        "en": "2024 – 2026"
+      },
+      "tags": [
+        "brand-design",
+        "web-design",
+        "social-media",
+        "generative-ai"
+      ],
+      "coverImage": "assets/img/cases/carol-wilson/portada.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2024 – 2026",
+            "en": "2024 – 2026"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Ravensburg, Alemania",
+            "en": "Ravensburg, Germany"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer",
+            "en": "Brand Designer"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Identidad visual, brand guidelines, papelería, diseño web, redes",
+            "en": "Visual identity, brand guidelines, stationery, web design, social media"
+          }
+        },
+        {
+          "label": {
+            "es": "Sitio",
+            "en": "Site"
+          },
+          "wide": true,
+          "links": [
+            "https://www.zahnarztpraxis-wilson.de"
+          ]
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Caroline Wilson heredó de su madre el consultorio y, con él, un logo que lo acompañaba desde hacía veinte años. Quería renovar la marca sin borrar lo que ese logo ya significaba para los pacientes.",
+              "en": "Caroline Wilson inherited the practice from her mother and, with it, a logo that had been part of it for twenty years. She wanted to refresh the brand without erasing what that logo already meant to patients."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Logo original",
+            "en": "Original logo"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "7fr 1fr 4fr",
+              "align": "end",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/logo-original.webp",
+                  "alt": {
+                    "es": "Logo original: diente de trazo gris con el texto Zahnarztpraxis Dr. Susanne Cernovsky",
+                    "en": "Original logo: a tooth drawn in a gray line with the text Zahnarztpraxis Dr. Susanne Cernovsky"
+                  },
+                  "box": "white",
+                  "boxRatio": "16/10",
+                  "maxWidth": 462
+                },
+                {
+                  "type": "spacer"
+                },
+                {
+                  "type": "note",
+                  "title": {
+                    "es": "Zahnarztpraxis Dr. Susanne Cernovsky",
+                    "en": "Zahnarztpraxis Dr. Susanne Cernovsky"
+                  },
+                  "text": {
+                    "es": "La marca con la que funcionó el consultorio hasta entonces.",
+                    "en": "The brand the practice had operated under until then."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Junto a Bretzel exploramos seis caminos y elegimos el que conservaba la forma del diente original, con un trazo más fino y el nombre de la doctora por delante.",
+              "en": "Together with Bretzel we explored six routes and chose the one that kept the shape of the original tooth, with a finer line and the doctor's name up front."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Propuesta",
+            "en": "Proposal"
+          },
+          "intro": {
+            "es": "Los seis caminos que presentamos. La identidad final parte de la opción 1.",
+            "en": "The six routes we presented. The final identity grew out of option 1."
+          },
+          "content": [
+            {
+              "type": "grid",
+              "columns": 3,
+              "mobileColumns": 2,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-1.webp",
+                  "alt": {
+                    "es": "Opción 1: diente de línea fina en turquesa con Dr. Caroline Wilson, Zahnarztpraxis",
+                    "en": "Option 1: fine-line tooth in turquoise with Dr. Caroline Wilson, Zahnarztpraxis"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 1 · elegida",
+                    "en": "Option 1 · chosen"
+                  },
+                  "highlight": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-2.webp",
+                  "alt": {
+                    "es": "Opción 2: diente de contorno en azul con Caroline Wilson",
+                    "en": "Option 2: outline tooth in blue with Caroline Wilson"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 2",
+                    "en": "Option 2"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-3.webp",
+                  "alt": {
+                    "es": "Opción 3: las letras C y W forman un diente, en violeta",
+                    "en": "Option 3: the letters C and W form a tooth, in purple"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 3",
+                    "en": "Option 3"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-4.webp",
+                  "alt": {
+                    "es": "Opción 4: la parte superior del diente sobre el nombre en letra manuscrita",
+                    "en": "Option 4: the top of the tooth above the name in handwritten lettering"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 4",
+                    "en": "Option 4"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-5.webp",
+                  "alt": {
+                    "es": "Opción 5: diente lleno con formas superpuestas en azul y verde",
+                    "en": "Option 5: solid tooth with overlapping shapes in blue and green"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 5",
+                    "en": "Option 5"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-opcion-6.webp",
+                  "alt": {
+                    "es": "Opción 6: diente lleno en turquesa con el nombre en violeta",
+                    "en": "Option 6: solid turquoise tooth with the name in purple"
+                  },
+                  "box": "white",
+                  "boxRatio": "4/3",
+                  "caption": {
+                    "es": "Opción 6",
+                    "en": "Option 6"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": {
+                "es": "Aplicaciones presentadas en la propuesta",
+                "en": "Applications presented in the proposal"
+              }
+            },
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-ambo.webp",
+                  "alt": {
+                    "es": "Ambo turquesa con el logo bordado en el bolsillo",
+                    "en": "Turquoise scrubs with the logo embroidered on the pocket"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/propuesta-vinilo-puerta.webp",
+                  "alt": {
+                    "es": "Vinilo con el logo en la puerta de vidrio del consultorio",
+                    "en": "Logo decal on the practice's glass door"
+                  },
+                  "transparent": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Identidad",
+            "en": "Identity"
+          },
+          "content": [
+            {
+              "type": "stack",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/logo-blanco-sobre-turquesa.svg",
+                  "alt": {
+                    "es": "Logo de Dr. Caroline Wilson Zahnarztpraxis en blanco sobre turquesa",
+                    "en": "Dr. Caroline Wilson Zahnarztpraxis logo in white on turquoise"
+                  }
+                },
+                {
+                  "type": "grid",
+                  "columns": 3,
+                  "mobileColumns": 1,
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/carol-wilson/logo-color.svg",
+                      "alt": {
+                        "es": "Logo en turquesa y gris sobre blanco",
+                        "en": "Logo in turquoise and gray on white"
+                      },
+                      "background": "#ffffff"
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/carol-wilson/logo-verde-sobre-turquesa.svg",
+                      "alt": {
+                        "es": "Logo en verde oscuro sobre turquesa",
+                        "en": "Logo in dark green on turquoise"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/carol-wilson/logo-blanco-sobre-negro.svg",
+                      "alt": {
+                        "es": "Logo en blanco sobre negro",
+                        "en": "Logo in white on black"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Color y tipografía",
+            "en": "Color and typography"
+          },
+          "content": [
+            {
+              "type": "palette",
+              "columns": "2fr 1fr 1fr",
+              "swatches": [
+                {
+                  "name": {
+                    "es": "Turquesa · principal",
+                    "en": "Turquoise · primary"
+                  },
+                  "hex": "#009F97"
+                },
+                {
+                  "name": {
+                    "es": "Verde oscuro · secundario",
+                    "en": "Dark green · secondary"
+                  },
+                  "hex": "#005952"
+                },
+                {
+                  "name": {
+                    "es": "Gris",
+                    "en": "Gray"
+                  },
+                  "hex": "#606060"
+                }
+              ]
+            },
+            {
+              "type": "note",
+              "text": {
+                "es": "Las paletas de la propuesta salieron de los colores más usados en los uniformes médicos. La marca se quedó con el turquesa.",
+                "en": "The palettes in the proposal came from the most common colors in medical uniforms. The brand stuck with turquoise."
+              }
+            },
+            {
+              "type": "typeSpecimen",
+              "columns": "3fr 2fr",
+              "fontFamily": "Poppins",
+              "googleFont": "Poppins:wght@300;400;700",
+              "cards": [
+                {
+                  "label": {
+                    "es": "Poppins Bold",
+                    "en": "Poppins Bold"
+                  },
+                  "samples": [
+                    {
+                      "text": "Dr. Caroline\nWilson",
+                      "weight": 700,
+                      "color": "#009F97",
+                      "size": "display"
+                    }
+                  ],
+                  "chars": "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ · 1234567890"
+                },
+                {
+                  "label": {
+                    "es": "Poppins Regular y Light",
+                    "en": "Poppins Regular and Light"
+                  },
+                  "samples": [
+                    {
+                      "text": "Zahnarztpraxis",
+                      "weight": 400
+                    },
+                    {
+                      "text": "Zahnarztpraxis",
+                      "weight": 300
+                    }
+                  ],
+                  "chars": "abcdefghijklmnñopqrstuvwxyz · 1234567890"
+                }
+              ],
+              "spacingTop": "medium"
+            },
+            {
+              "type": "subheading",
+              "text": {
+                "es": "Íconos de servicios",
+                "en": "Service icons"
+              }
+            },
+            {
+              "type": "iconGrid",
+              "columns": 9,
+              "mobileColumns": 3,
+              "tile": "#ffffff",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-profilaxis.svg",
+                  "alt": {
+                    "es": "Ícono de profilaxis",
+                    "en": "Prophylaxis icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-conservacion.svg",
+                  "alt": {
+                    "es": "Ícono de conservación dental",
+                    "en": "Tooth preservation icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-funcional.svg",
+                  "alt": {
+                    "es": "Ícono de terapia funcional",
+                    "en": "Functional therapy icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-estetica.svg",
+                  "alt": {
+                    "es": "Ícono de odontología estética",
+                    "en": "Cosmetic dentistry icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-protesis.svg",
+                  "alt": {
+                    "es": "Ícono de prótesis dental",
+                    "en": "Dental prosthetics icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-implantologia.svg",
+                  "alt": {
+                    "es": "Ícono de implantología",
+                    "en": "Implantology icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-cirugia.svg",
+                  "alt": {
+                    "es": "Ícono de cirugía",
+                    "en": "Surgery icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-odontopediatria.svg",
+                  "alt": {
+                    "es": "Ícono de odontopediatría",
+                    "en": "Pediatric dentistry icon"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/icono-ansiedad.svg",
+                  "alt": {
+                    "es": "Ícono de tratamiento para pacientes con ansiedad",
+                    "en": "Anxious patient treatment icon"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "paragraphs": [
+            {
+              "es": "A partir de ahí armamos el manual de marca, la papelería y una web nueva. Más adelante la marca llegó a las redes, donde diseñé un sistema de contenido para tips, datos y servicios.",
+              "en": "From there we put together the brand manual, the stationery and a new website. Later the brand moved into social media, where I designed a content system for tips, facts and services."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Papelería",
+            "en": "Stationery"
+          },
+          "content": [
+            {
+              "type": "stack",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/papeleria.webp",
+                  "alt": {
+                    "es": "Papelería: carpeta, hoja membretada, sobre, cuaderno, libreta y tarjetas con la marca",
+                    "en": "Stationery: folder, letterhead, envelope, notebook, notepad and cards with the brand"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/papeleria-tarjetas.webp",
+                  "alt": {
+                    "es": "Tarjetas personales, frente turquesa y dorso blanco con los datos del consultorio",
+                    "en": "Business cards, turquoise front and white back with the practice details"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/carol-wilson/web-laptop-home.webp",
+              "alt": {
+                "es": "Home de la web en una laptop: Liebe Patientinnen, liebe Patienten",
+                "en": "Website home page on a laptop: Liebe Patientinnen, liebe Patienten"
+              },
+              "maxWidth": 1100,
+              "align": "center"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "mobileColumns": 1,
+              "spacingTop": "large",
+              "style": "screen",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/web-home.webp",
+                  "alt": {
+                    "es": "Home con la foto de la recepción y el saludo a los pacientes",
+                    "en": "Home page with the reception photo and the greeting to patients"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/web-servicios.webp",
+                  "alt": {
+                    "es": "Sección Unsere Dienstleistungen con tarjetas de servicios e íconos",
+                    "en": "Unsere Dienstleistungen section with service cards and icons"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/web-team.webp",
+                  "alt": {
+                    "es": "Sección Team con los retratos del equipo",
+                    "en": "Team section with the team portraits"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/web-galeria.webp",
+                  "alt": {
+                    "es": "Galería de fotos del consultorio y del equipo",
+                    "en": "Photo gallery of the practice and the team"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Redes",
+            "en": "Social media"
+          },
+          "intro": {
+            "es": "Para el verano armamos una serie de tips con dientes como personajes, generados con IA y retrabajados, sobre un amarillo que rompe con el turquesa sin salirse de la marca.",
+            "en": "For summer we created a series of tips with teeth as characters, generated with AI and reworked, on a yellow that breaks away from the turquoise while staying on brand."
+          },
+          "content": [
+            {
+              "type": "band",
+              "background": "#FFD775",
+              "columns": 2,
+              "mobileColumns": 1,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-personaje-helado.webp",
+                  "alt": {
+                    "es": "Personaje: un diente con un helado y gesto de dolor por sensibilidad",
+                    "en": "Character: a tooth holding an ice cream and wincing from sensitivity"
+                  },
+                  "maxWidth": 512,
+                  "rounded": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-personaje-cuidados.webp",
+                  "alt": {
+                    "es": "Personaje: un diente pensativo rodeado de cepillo, hilo dental, manzana y calendario",
+                    "en": "Character: a thoughtful tooth surrounded by a toothbrush, dental floss, an apple and a calendar"
+                  },
+                  "maxWidth": 512,
+                  "rounded": true
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 4,
+              "mobileColumns": 2,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-sommer-tipp-1.webp",
+                  "alt": {
+                    "es": "Sommer-Tipp: tomar suficiente agua también es bueno para los dientes",
+                    "en": "Sommer-Tipp: drinking enough water is good for your teeth too"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-sommer-tipp-2.webp",
+                  "alt": {
+                    "es": "Sommer-Tipp: después de bebidas ácidas, esperar 30 minutos para cepillarse",
+                    "en": "Sommer-Tipp: after acidic drinks, wait 30 minutes before brushing"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-sommer-tipp-3.webp",
+                  "alt": {
+                    "es": "Sommer-Tipp: dientes sensibles con el helado, no hay que ignorarlo",
+                    "en": "Sommer-Tipp: don't ignore teeth that are sensitive to ice cream"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-sommer-tipp-4.webp",
+                  "alt": {
+                    "es": "Sommer-Tipp: un comienzo fresco después del verano, también para la sonrisa",
+                    "en": "Sommer-Tipp: a fresh start after summer, for your smile too"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": {
+                "es": "Datos y servicios",
+                "en": "Facts and services"
+              }
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "style": "feed",
+              "maxWidth": 960,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-dato-limpieza.webp",
+                  "alt": {
+                    "es": "Post: una limpieza profesional al año, menos caries y más salud dental",
+                    "en": "Post: one professional cleaning a year, fewer cavities and better dental health"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-dato-caries.webp",
+                  "alt": {
+                    "es": "Post: las caries sin tratar son una de las enfermedades más comunes del mundo",
+                    "en": "Post: untreated cavities are among the most common diseases in the world"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-dato-periodontitis.webp",
+                  "alt": {
+                    "es": "Post: la periodontitis puede avanzar sin que se note",
+                    "en": "Post: periodontitis can progress without being noticed"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-servicio-blanqueamiento.webp",
+                  "alt": {
+                    "es": "Post: así funciona nuestro blanqueamiento, en cinco pasos",
+                    "en": "Post: how our whitening works, in five steps"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-servicio-airflow.webp",
+                  "alt": {
+                    "es": "Post: limpieza profesional con Airflow, suave, efectiva y segura",
+                    "en": "Post: professional cleaning with Airflow, gentle, effective and safe"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-tip-fluor.webp",
+                  "alt": {
+                    "es": "Post: flúor, realmente necesario",
+                    "en": "Post: fluoride, is it really necessary?"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "subheading",
+              "text": {
+                "es": "Perfil y equipo",
+                "en": "Profile and team"
+              }
+            },
+            {
+              "type": "grid",
+              "columns": 4,
+              "mobileColumns": 2,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-perfil-tradition.webp",
+                  "alt": {
+                    "es": "Post de presentación: Fürsorge mit Tradition, neu gedacht",
+                    "en": "Introduction post: Fürsorge mit Tradition, neu gedacht"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-perfil-neues-kapitel.webp",
+                  "alt": {
+                    "es": "Post de la cuenta anterior: ein neues Kapitel beginnt",
+                    "en": "Post from the previous account: ein neues Kapitel beginnt"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-team-caroline.webp",
+                  "alt": {
+                    "es": "Post del equipo: retrato de Caroline Wilson",
+                    "en": "Team post: portrait of Caroline Wilson"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/carol-wilson/redes-team-marion.webp",
+                  "alt": {
+                    "es": "Post del equipo: retrato de Marion",
+                    "en": "Team post: portrait of Marion"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "El consultorio tiene una marca renovada, que conserva el espíritu con el que nació.",
+          "en": "The practice has a refreshed brand that keeps the spirit it was born with."
+        }
+      },
+      "brandColor": "#009F97"
+    },
+    {
+      "id": "arm",
+      "featured": true,
+      "order": 6,
+      "client": {
+        "es": "Arm",
+        "en": "Arm"
+      },
+      "url": "",
+      "title": {
+        "es": "Arm",
+        "en": "Arm"
+      },
+      "eyebrow": {
+        "es": "Caso",
+        "en": "Case study"
+      },
+      "oneLiner": {
+        "es": "Motion graphics para videos de producto sobre servidores",
+        "en": "Motion graphics for product videos about servers"
+      },
+      "role": {
+        "es": "Motion Designer · Equipo freelance",
+        "en": "Motion Designer · Freelance team"
+      },
+      "period": {
+        "es": "2026",
+        "en": "2026"
+      },
+      "tags": [
+        "motion-design"
+      ],
+      "coverImage": "assets/img/cases/arm/arm-mockup-auditorio.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2026",
+            "en": "2026"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Londres, Reino Unido",
+            "en": "London, United Kingdom"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Motion Designer · Equipo freelance",
+            "en": "Motion Designer · Freelance team"
+          }
+        },
+        {
+          "label": {
+            "es": "Animación",
+            "en": "Animation"
+          },
+          "wide": true,
+          "value": {
+            "es": "Junto a Martín Motta",
+            "en": "With Martín Motta"
+          },
+          "link": {
+            "text": "Martín Motta",
+            "href": "https://www.instagram.com/martin___motta/"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Motion graphics",
+            "en": "Motion graphics"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Arm diseña la arquitectura de procesadores que usa buena parte de la industria. Necesitaba piezas audiovisuales que mostraran qué cambia con su tecnología en dos casos concretos con IA, la codificación de video y la gestión de una empresa. Los datos eran técnicos y densos, y tenían que entenderse de un vistazo.",
+              "en": "Arm designs the processor architecture used by much of the industry. It needed video pieces showing what changes with its technology in two specific AI use cases, video encoding and business management. The data was technical and dense, and had to be understood at a glance."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "numbered": false,
+          "title": null,
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/arm/arm-mockup-auditorio.webp",
+              "alt": {
+                "es": "Auditorio con la comparativa x86 contra Arm AGI en la pantalla del escenario",
+                "en": "Auditorium with the x86 vs. Arm AGI comparison on the stage screen"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Partimos de escenas ya diseñadas y las llevamos al movimiento: diagramas, flujos de datos y comparativas, con un ritmo pensado para que cada dato se lea a tiempo. El trabajo pasó por varias rondas con el cliente, que tenía criterios muy precisos sobre cómo debía comportarse cada animación.",
+              "en": "We started from scenes that had already been designed and set them in motion: diagrams, data flows and comparisons, paced so that each figure can be read in time. The work went through several rounds with the client, who had very precise criteria about how each animation should behave."
+            }
+          ]
+        },
+        {
+          "kind": "credit",
+          "text": {
+            "es": "El sistema visual y la base de las escenas son de otro diseñador del equipo.",
+            "en": "The visual system and the base of the scenes are the work of another designer on the team."
+          }
+        },
+        {
+          "kind": "section",
+          "number": "01",
+          "title": {
+            "es": "Video encoding",
+            "en": "Video encoding"
+          },
+          "intro": {
+            "es": "La misma carga de codificación de video con inferencia de IA, corriendo en servidores x86 y en Arm AGI.",
+            "en": "The same video encoding workload with AI inference, running on x86 servers and on Arm AGI."
+          },
+          "content": [
+            {
+              "type": "youtube",
+              "id": "UPR7_BNeMjg",
+              "title": {
+                "es": "Video encoding",
+                "en": "Video encoding"
+              },
+              "duration": "1:39",
+              "poster": "assets/img/cases/arm/arm-enc-poster.webp",
+              "ratio": "28/11"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "mobileColumns": 1,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-enc-global.webp",
+                  "alt": {
+                    "es": "El video ocupa el 80 % del ancho de banda global de internet",
+                    "en": "Video takes up 80% of global internet bandwidth"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-enc-pipeline.webp",
+                  "alt": {
+                    "es": "Pipeline de codificación con detección de objetos, etiquetado y traducción",
+                    "en": "Encoding pipeline with object detection, tagging and translation"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-enc-servidores.webp",
+                  "alt": {
+                    "es": "Rack Arm AGI: 30 servidores 1U y 8160 núcleos",
+                    "en": "Arm AGI rack: 30 1U servers and 8,160 cores"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-enc-racks.webp",
+                  "alt": {
+                    "es": "Pared de racks de servidores",
+                    "en": "Wall of server racks"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "number": "02",
+          "title": {
+            "es": "ERP agéntico",
+            "en": "Agentic ERP"
+          },
+          "intro": {
+            "es": "Un ERP con agentes de IA que baja cada factura de 3,2 horas a 4 minutos, frente al circuito manual.",
+            "en": "An ERP with AI agents that cuts the time per invoice from 3.2 hours to 4 minutes, compared with the manual process."
+          },
+          "content": [
+            {
+              "type": "youtube",
+              "id": "GEYrwUBUNQk",
+              "title": {
+                "es": "ERP agéntico",
+                "en": "Agentic ERP"
+              },
+              "duration": "1:57",
+              "poster": "assets/img/cases/arm/arm-erp-poster.webp",
+              "ratio": "28/11"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "mobileColumns": 1,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-erp-facturas.webp",
+                  "alt": {
+                    "es": "3400 facturas por mes, con un promedio de 14 pasos cada una y 1450 horas de trabajo manual",
+                    "en": "3,400 invoices a month, with an average of 14 steps each and 1,450 hours of manual work"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-erp-agentes.webp",
+                  "alt": {
+                    "es": "Los agentes toman el trabajo repetitivo: total 4 minutos por factura",
+                    "en": "The agents take on the repetitive work: 4 minutes in total per invoice"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-erp-48x.webp",
+                  "alt": {
+                    "es": "ERP agéntico: 48 veces más rápido, 8 veces menos errores, 250 veces más capacidad",
+                    "en": "Agentic ERP: 48 times faster, 8 times fewer errors, 250 times more capacity"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/arm/arm-erp-humanos.webp",
+                  "alt": {
+                    "es": "Personas potenciadas, no reemplazadas: roles y capacidad liberada",
+                    "en": "People empowered, not replaced: roles and freed-up capacity"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "Logramos piezas audiovisuales con ritmo y claridad, que le permitieron a Arm destacar sus avances.",
+          "en": "We delivered video pieces with rhythm and clarity, which let Arm showcase its advances."
+        }
+      }
+    },
+    {
+      "id": "ox-beard-care",
+      "featured": true,
+      "order": 7,
+      "client": {
+        "es": "ØX Beard Care",
+        "en": "ØX Beard Care"
+      },
+      "url": "",
+      "title": {
+        "es": "ØX Beard Care",
+        "en": "ØX Beard Care"
+      },
+      "titleLines": [
+        "ØX Beard",
+        "Care"
+      ],
+      "eyebrow": {
+        "es": "Caso",
+        "en": "Case study"
+      },
+      "oneLiner": {
+        "es": "Desarrollo integral de una marca de cuidado de barba",
+        "en": "End-to-end development of a beard care brand"
+      },
+      "role": {
+        "es": "Brand Designer · A cargo de todo el proyecto",
+        "en": "Brand Designer · In charge of the whole project"
+      },
+      "period": {
+        "es": "2021 – 2024",
+        "en": "2021 – 2024"
+      },
+      "tags": [
+        "brand-design",
+        "naming",
+        "packaging",
+        "web-design",
+        "social-media"
+      ],
+      "coverImage": "assets/img/cases/ox-beard-care/portada.webp",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2021 – 2024",
+            "en": "2021 – 2024"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Argentina",
+            "en": "Argentina"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer · A cargo de todo el proyecto",
+            "en": "Brand Designer · In charge of the whole project"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Naming, identidad visual, packaging, papelería, diseño web, redes",
+            "en": "Naming, visual identity, packaging, stationery, web design, social media"
+          }
+        }
+      ],
+      "flow": [
+        {
+          "kind": "block",
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "El proyecto arrancó con peines de sándalo, aceites y accesorios para barba hechos a mano, pero sin nombre ni marca. Además, tenía que hacerse un lugar en un mercado lleno de una estética de leñador que ya no diferenciaba a nadie.",
+              "en": "The project started with handmade sandalwood combs, oils and beard accessories, but no name or brand. It also had to carve out a place in a market full of a lumberjack aesthetic that no longer set anyone apart."
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Fui a buscar el territorio al norte, a la cultura vikinga y su relación con la barba, y de ahí salió el nombre: ØX, hacha en nórdico antiguo. La identidad siguió por el mismo lado, con un estilo minimalista, el negro como color dominante y un isotipo de hachas cruzadas que también funciona como trama.",
+              "en": "I went looking for its territory up north, in Viking culture and its relationship with the beard, and that's where the name came from: ØX, axe in Old Norse. The identity followed the same path, with a minimalist style, black as the dominant color and a mark of crossed axes that also works as a pattern."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Identidad",
+            "en": "Identity"
+          },
+          "content": [
+            {
+              "type": "row",
+              "columns": "7fr 5fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/logo-negro.svg",
+                  "alt": {
+                    "es": "Logo de ØX: la O cruzada por un hacha, la X y la bajada Genuine Beard Care",
+                    "en": "ØX logo: the O crossed by an axe, the X and the Genuine Beard Care tagline"
+                  },
+                  "box": "white",
+                  "boxRatio": "7/5",
+                  "padding": "14%"
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/sello.svg",
+                  "alt": {
+                    "es": "Sello circular marrón con el logo, Genuine Beard Care, dos hachas cruzadas y www.oxbeardcare.com.ar",
+                    "en": "Round brown seal with the logo, Genuine Beard Care, two crossed axes and www.oxbeardcare.com.ar"
+                  },
+                  "box": "white",
+                  "padding": "12%",
+                  "maxWidth": 440
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 4,
+              "mobileColumns": 2,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/logo-blanco-sobre-negro.svg",
+                  "alt": {
+                    "es": "Logo en blanco sobre negro",
+                    "en": "Logo in white on black"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/isotipo-negro-sobre-blanco.svg",
+                  "alt": {
+                    "es": "Isotipo de hachas cruzadas en negro sobre blanco",
+                    "en": "Crossed-axes mark in black on white"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/isotipo-blanco-sobre-negro.svg",
+                  "alt": {
+                    "es": "Isotipo de hachas cruzadas en blanco sobre negro",
+                    "en": "Crossed-axes mark in white on black"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/logo-negro-sobre-blanco.svg",
+                  "alt": {
+                    "es": "Logo en negro sobre blanco",
+                    "en": "Logo in black on white"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "pattern",
+                  "tile": "assets/img/cases/ox-beard-care/trama-tile-blanco-sobre-negro.svg",
+                  "background": "#000000",
+                  "alt": {
+                    "es": "Trama de hachas cruzadas en blanco sobre negro",
+                    "en": "Crossed-axes pattern in white on black"
+                  }
+                },
+                {
+                  "type": "pattern",
+                  "tile": "assets/img/cases/ox-beard-care/trama-tile-negro-sobre-blanco.svg",
+                  "background": "#ffffff",
+                  "alt": {
+                    "es": "Trama de hachas cruzadas en negro sobre blanco",
+                    "en": "Crossed-axes pattern in black on white"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "block",
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "paragraphs": [
+            {
+              "es": "Con ese sistema diseñé las etiquetas y el packaging de cada producto, el contenido de redes, la papelería y la web.",
+              "en": "With that system I designed the labels and packaging for each product, the social media content, the stationery and the website."
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Producto y redes",
+            "en": "Product and social media"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/ox-beard-care/mockup-aceite-cepillo-tarjeta.webp",
+              "alt": {
+                "es": "Frasco de aceite con etiqueta ØX, cepillo de madera y tarjeta con el logo",
+                "en": "Bottle of oil with an ØX label, a wooden brush and a card with the logo"
+              },
+              "maxWidth": 920,
+              "align": "center"
+            },
+            {
+              "type": "row",
+              "columns": "8fr 3fr",
+              "align": "center",
+              "spacingTop": "large",
+              "items": [
+                {
+                  "type": "mosaic",
+                  "columns": 4,
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ox-beard-care/producto-caja.webp",
+                      "alt": {
+                        "es": "Caja de madera con peine, jabón, aceite y bálsamo ØX sobre viruta",
+                        "en": "Wooden box with an ØX comb, soap, oil and balm on wood shavings"
+                      },
+                      "span": 2
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ox-beard-care/producto-balsamo.webp",
+                      "alt": {
+                        "es": "Lata abierta de bálsamo para barba, con el sello en la tapa",
+                        "en": "Open tin of beard balm, with the seal on the lid"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ox-beard-care/producto-peine-bicolor.webp",
+                      "alt": {
+                        "es": "Peine de madera bicolor sobre viruta",
+                        "en": "Two-tone wooden comb on wood shavings"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ox-beard-care/producto-aceite.webp",
+                      "alt": {
+                        "es": "Frasco de aceite para barba con la etiqueta ØX",
+                        "en": "Bottle of beard oil with the ØX label"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/ox-beard-care/producto-peine-madera.webp",
+                      "alt": {
+                        "es": "Peine de sándalo con el isotipo grabado",
+                        "en": "Sandalwood comb with the mark engraved"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/redes-instagram-celular.webp",
+                  "alt": {
+                    "es": "Perfil de Instagram oxbeardcare en un celular, con el feed de fotos de producto",
+                    "en": "oxbeardcare Instagram profile on a phone, with the product photo feed"
+                  },
+                  "transparent": true,
+                  "mobileWidth": "min(70%, 320px)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Papelería",
+            "en": "Stationery"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/ox-beard-care/papeleria.webp",
+              "alt": {
+                "es": "Bolsa de tela, frasco, cuaderno con la trama, tarjetas, lata de bálsamo, cepillo y peine con la marca",
+                "en": "Cloth bag, bottle, notebook with the pattern, cards, balm tin, brush and comb with the brand"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "title": {
+            "es": "Web",
+            "en": "Web"
+          },
+          "content": [
+            {
+              "type": "image",
+              "src": "assets/img/cases/ox-beard-care/web-dispositivos.webp",
+              "alt": {
+                "es": "La web en monitor, notebook y celular, con el título \"La más completa y exclusiva línea para el cuidado de la barba\"",
+                "en": "The website on a monitor, laptop and phone, with the headline \"The most complete and exclusive beard care line\""
+              },
+              "maxWidth": 1100,
+              "align": "center"
+            },
+            {
+              "type": "grid",
+              "columns": 3,
+              "mobileColumns": 1,
+              "spacingTop": "large",
+              "style": "screen",
+              "maxWidth": 1100,
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/web-captura-1.webp",
+                  "alt": {
+                    "es": "Home con el logo sobre la foto principal y el carrusel de productos",
+                    "en": "Home page with the logo over the main photo and the product carousel"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/web-captura-2.webp",
+                  "alt": {
+                    "es": "Combos con sus precios y la sección de barberías que recomiendan la marca",
+                    "en": "Bundles with their prices and the section featuring barbershops that recommend the brand"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/ox-beard-care/web-captura-3.webp",
+                  "alt": {
+                    "es": "Testimonio, fotos de barberos, formulario de contacto y mapa",
+                    "en": "Testimonial, photos of barbers, contact form and map"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inviu",
+      "featured": true,
+      "order": 8,
+      "client": {
+        "es": "Inviu · Grupo Financiero Galicia",
+        "en": "Inviu · Grupo Financiero Galicia"
+      },
+      "url": "https://inviu.lat",
+      "title": {
+        "es": "Inviu",
+        "en": "Inviu"
+      },
+      "oneLiner": {
+        "es": "Comunicación visual de una compañía regional de servicios para asesores financieros",
+        "en": "Visual communication for a regional company providing services to financial advisors"
+      },
+      "role": {
+        "es": "Senior Brand Designer",
+        "en": "Senior Brand Designer"
+      },
+      "period": {
+        "es": "2021 – presente",
+        "en": "2021 – present"
+      },
+      "tags": [
+        "brand-design",
+        "web-design",
+        "social-media",
+        "motion-design"
+      ],
+      "coverImage": "assets/img/cases/inviu/portada.webp",
+      "eyebrow": {
+        "es": "Caso",
+        "en": "Case study"
+      },
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2021 – presente",
+            "en": "2021 – present"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "value": {
+            "es": "Senior Brand Designer",
+            "en": "Senior Brand Designer"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Diseño web, eventos, mailings, presentaciones comerciales, paid media, redes, video, app stores, gráfica",
+            "en": "Web design, events, email campaigns, sales presentations, paid media, social media, video, app stores, print"
+          }
+        },
+        {
+          "label": {
+            "es": "Sitio",
+            "en": "Site"
+          },
+          "wide": true,
+          "links": [
+            "https://inviu.lat"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "label": {
+            "es": "Punto de partida",
+            "en": "Starting point"
+          },
+          "paragraphs": [
+            {
+              "es": "Inviu es la compañía del Grupo Financiero Galicia que brinda servicio a asesores financieros independientes en toda Latinoamérica, con oficinas en Argentina, Uruguay, Perú y Estados Unidos. Su propuesta es que el asesor pueda dedicarles más tiempo a sus clientes y atenderlos mejor.",
+              "en": "Inviu is the Grupo Financiero Galicia company that serves independent financial advisors throughout Latin America, with offices in Argentina, Uruguay, Peru and the United States. Its proposition is to let advisors spend more time with their clients and serve them better."
+            },
+            {
+              "es": "Por eso la marca habla en dos niveles: al asesor, que es su cliente directo, y al inversor, al que muchas veces llega a través de él. Y tiene que mantenerse coherente en cada punto de contacto, también cuando la comunicación sale con la firma de cada asesor.",
+              "en": "That's why the brand speaks on two levels: to the advisor, its direct client, and to the investor, whom it often reaches through that advisor. And it has to stay consistent at every touchpoint, including when the communication goes out under each advisor's own name."
+            }
+          ]
+        },
+        {
+          "label": {
+            "es": "Qué se hizo",
+            "en": "What we did"
+          },
+          "paragraphs": [
+            {
+              "es": "Como responsable de la identidad visual, trabajo desde marketing junto a los equipos de comercial y producto para llevar la marca a todo lo que la compañía comunica, y me ocupo de la dirección de arte y el feedback con los proveedores externos que participan en cada pieza: agencias, productoras, diseñadores, maquetadores, fotógrafos y filmmakers.",
+              "en": "As the person responsible for visual identity, I work from the marketing team alongside the sales and product teams to bring the brand to everything the company communicates, and I handle art direction and feedback with the external partners involved in each piece: agencies, production companies, designers, layout artists, photographers and filmmakers."
+            }
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "title": {
+            "es": "Web institucional",
+            "en": "Corporate website"
+          },
+          "rows": [
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/web-home.webp",
+                  "alt": {
+                    "es": "Home de la web institucional de Inviu en laptop",
+                    "en": "Inviu corporate website home page on a laptop"
+                  },
+                  "transparent": true
+                }
+              ]
+            },
+            {
+              "columns": "1.55fr 1.54fr 1.82fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/web-tecnologia.webp",
+                  "alt": {
+                    "es": "Sección de tecnología con las plataformas para inversores y asesores",
+                    "en": "Technology section with the platforms for investors and advisors"
+                  },
+                  "zoom": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/web-plataforma-asesores.webp",
+                  "alt": {
+                    "es": "Sección de la plataforma para asesores financieros",
+                    "en": "Platform section for financial advisors"
+                  },
+                  "zoom": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/web-presencia-regional.webp",
+                  "alt": {
+                    "es": "Mapa con la presencia regional de Inviu en Latinoamérica",
+                    "en": "Map showing Inviu's regional presence in Latin America"
+                  },
+                  "zoom": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Kickoff anual",
+            "en": "Annual kickoff"
+          },
+          "intro": {
+            "es": "Diseñé las identidades de los eventos de kickoffs y cocktails de fin de año en Argentina y en Perú, y cada año las aplico a las piezas de la nueva edición. También doy soporte a los que organizan los asesores.",
+            "en": "I designed the identities for the kickoff events and year-end cocktail receptions in Argentina and Peru, and each year I apply them to the pieces for the new edition. I also support the events that advisors organize."
+          },
+          "rows": [
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/kickoff-foto.webp",
+                  "alt": {
+                    "es": "Auditorio durante el Kick Off 2026",
+                    "en": "Auditorium during the 2026 Kick Off"
+                  }
+                }
+              ]
+            },
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/kickoff-web.webp",
+                  "alt": {
+                    "es": "Landing de inscripción al Kick Off Buenos Aires en laptop",
+                    "en": "Kick Off Buenos Aires registration landing page on a laptop"
+                  },
+                  "transparent": true
+                }
+              ]
+            },
+            {
+              "columns": ".554fr 1.779fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/kickoff-mailing.webp",
+                  "alt": {
+                    "es": "Mailing de invitación al Kick Off",
+                    "en": "Kick Off invitation email"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/kickoff-kv.webp",
+                  "alt": {
+                    "es": "Key visual del Kick Off Buenos Aires con sponsors",
+                    "en": "Kick Off Buenos Aires key visual with sponsors"
+                  },
+                  "transparent": true
+                }
+              ]
+            },
+            {
+              "columns": ".4fr .4fr .714fr",
+              "items": [
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/kickoff-coming-soon.webp",
+                      "alt": {
+                        "es": "Pieza de anticipo: coming soon",
+                        "en": "Teaser piece: coming soon"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/kickoff-speaker-vinci.webp",
+                      "alt": {
+                        "es": "Pieza de speaker de Vinci Compass",
+                        "en": "Vinci Compass speaker piece"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/kickoff-panel.webp",
+                      "alt": {
+                        "es": "Pieza del panel sobre mercados globales en 2026",
+                        "en": "Piece for the panel on global markets in 2026"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/kickoff-speaker-schroders.webp",
+                      "alt": {
+                        "es": "Pieza de speaker de Schroders",
+                        "en": "Schroders speaker piece"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/kickoff-credencial.webp",
+                  "alt": {
+                    "es": "Credencial del Kick Off Buenos Aires",
+                    "en": "Kick Off Buenos Aires badge"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Mailing a asesores",
+            "en": "Advisor mailing"
+          },
+          "intro": {
+            "es": "Muchas piezas están pensadas para que el asesor las comparta con sus clientes. Para quienes contratan el plan de co-branding ideé una herramienta web en la que cada pieza toma automáticamente el logo y los colores del asesor.",
+            "en": "Many pieces are designed for advisors to share with their clients. For those who sign up for the co-branding plan, I came up with a web tool in which each piece automatically takes on the advisor's logo and colors."
+          },
+          "rows": [
+            {
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/mailing-asesor-cambio-email.webp",
+                      "alt": {
+                        "es": "Mailing a asesores sobre el cambio de email de usuario",
+                        "en": "Email to advisors about the change of login email"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/mailing-asesor-buying-power.webp",
+                      "alt": {
+                        "es": "Mailing a asesores sobre Buying Power",
+                        "en": "Email to advisors about Buying Power"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/mailing-asesor-pershing.webp",
+                      "alt": {
+                        "es": "Mailing a asesores sobre cuentas Pershing",
+                        "en": "Email to advisors about Pershing accounts"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/mailing-asesor-trading-pop.webp",
+                      "alt": {
+                        "es": "Mailing sobre Trading POP",
+                        "en": "Email about Trading POP"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "maxWidth": "82%"
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Mailing a inversores",
+            "en": "Investor mailing"
+          },
+          "rows": [
+            {
+              "columns": "1fr 1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/mailing-inversor-asignacion-asesor.webp",
+                  "alt": {
+                    "es": "Mailing a inversores sobre la asignación de un asesor",
+                    "en": "Email to investors about being assigned an advisor"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/mailing-inversor-fci.webp",
+                  "alt": {
+                    "es": "Mailing a inversores sobre fondos comunes de inversión",
+                    "en": "Email to investors about mutual funds"
+                  }
+                }
+              ],
+              "maxWidth": "82%"
+            },
+            {
+              "columns": "repeat(3, 1fr)",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/mailing-inversor-offshore-promo.webp",
+                  "alt": {
+                    "es": "Mailing a inversores con promoción de cuenta offshore",
+                    "en": "Email to investors with an offshore account promotion"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/mailing-inversor-offshore-1.webp",
+                  "alt": {
+                    "es": "Mailing a inversores sobre cuenta offshore",
+                    "en": "Email to investors about offshore accounts"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/mailing-inversor-offshore-2.webp",
+                  "alt": {
+                    "es": "Mailing a inversores sobre cuenta offshore, variante",
+                    "en": "Email to investors about offshore accounts, variant"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Presentaciones comerciales",
+            "en": "Sales presentations"
+          },
+          "rows": [
+            {
+              "columns": "repeat(2, 1fr)",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/presentacion-mandato-app.webp",
+                  "alt": {
+                    "es": "Lámina de presentación comercial sobre mandato discrecional en la app",
+                    "en": "Sales presentation slide on the discretionary mandate in the app"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/presentacion-mandato-web.webp",
+                  "alt": {
+                    "es": "Lámina de presentación comercial sobre mandato discrecional en la web",
+                    "en": "Sales presentation slide on the discretionary mandate on the web"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/presentacion-trading-bar.webp",
+                  "alt": {
+                    "es": "Lámina de presentación sobre la Trading Bar",
+                    "en": "Presentation slide on the Trading Bar"
+                  },
+                  "transparent": true
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/presentacion-buying-power.webp",
+                  "alt": {
+                    "es": "Lámina de presentación sobre Buying Power",
+                    "en": "Presentation slide on Buying Power"
+                  },
+                  "transparent": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Paid media",
+            "en": "Paid media"
+          },
+          "rows": [
+            {
+              "columns": "repeat(4, 1fr)",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-story-mercado-internacional.webp",
+                  "alt": {
+                    "es": "Story sobre el mercado internacional",
+                    "en": "Story about the international market"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-story-empresas.webp",
+                  "alt": {
+                    "es": "Story para apertura de cuenta empresa",
+                    "en": "Story for opening a business account"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-story-mep.webp",
+                  "alt": {
+                    "es": "Story sobre dólar MEP en un click",
+                    "en": "Story about MEP dollars in one click"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-story-sugerencias.webp",
+                  "alt": {
+                    "es": "Story sobre sugerencias del asesor",
+                    "en": "Story about advisor suggestions"
+                  }
+                }
+              ],
+              "fit": "cover",
+              "ratio": "2/3",
+              "position": "center top"
+            },
+            {
+              "columns": "repeat(4, 1fr)",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-empresas-horizontal.webp",
+                  "alt": {
+                    "es": "Post horizontal para cuenta empresa",
+                    "en": "Landscape post for business accounts"
+                  },
+                  "span": 2
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-todas-tus-inversiones.webp",
+                  "alt": {
+                    "es": "Post sobre tener todas las inversiones en un solo lugar",
+                    "en": "Post about having all your investments in one place"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/paid-diversificar.webp",
+                  "alt": {
+                    "es": "Post sobre diversificar la cartera",
+                    "en": "Post about diversifying your portfolio"
+                  }
+                }
+              ],
+              "fit": "cover",
+              "ratio": "1/1"
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Redes",
+            "en": "Social media"
+          },
+          "rows": [
+            {
+              "columns": ".4fr .4fr .45fr",
+              "items": [
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/redes-factor-humano.webp",
+                      "alt": {
+                        "es": "Post: el factor humano, el diferencial en un mundo digital",
+                        "en": "Post: the human factor, what sets you apart in a digital world"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/redes-40000-instrumentos.webp",
+                      "alt": {
+                        "es": "Post sobre más de 40.000 instrumentos del mercado internacional",
+                        "en": "Post about more than 40,000 international market instruments"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "stack",
+                  "items": [
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/redes-sugerencia-experto.webp",
+                      "alt": {
+                        "es": "Post de sugerencia de experto sobre volatilidad de fin de año",
+                        "en": "Expert tip post on year-end volatility"
+                      }
+                    },
+                    {
+                      "type": "image",
+                      "src": "assets/img/cases/inviu/redes-potenciamos-asesores.webp",
+                      "alt": {
+                        "es": "Post: potenciamos a los asesores financieros",
+                        "en": "Post: we empower financial advisors"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/redes-linkedin-ingresar-dinero.webp",
+                  "alt": {
+                    "es": "Post en LinkedIn sobre cómo ingresar dinero de forma segura",
+                    "en": "LinkedIn post on how to deposit money securely"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Video",
+            "en": "Video"
+          },
+          "rows": [
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "youtube",
+                  "id": "eX-R9D4qCxM",
+                  "title": {
+                    "es": "Fin de año",
+                    "en": "Year-end"
+                  },
+                  "poster": "assets/img/cases/inviu/video-fin-de-ano.webp",
+                  "ratio": "16/9"
+                }
+              ]
+            },
+            {
+              "columns": "1.778fr 1fr",
+              "items": [
+                {
+                  "type": "youtube",
+                  "id": "7ixCzk28l_A",
+                  "title": {
+                    "es": "Plataforma",
+                    "en": "Platform"
+                  },
+                  "poster": "assets/img/cases/inviu/video-plataforma.webp",
+                  "ratio": "16/9"
+                },
+                {
+                  "type": "youtube",
+                  "id": "DsvgMG5kg5E",
+                  "title": {
+                    "es": "Vacaciones ilimitadas",
+                    "en": "Unlimited vacation"
+                  },
+                  "poster": "assets/img/cases/inviu/video-vacaciones.webp",
+                  "ratio": "1/1"
+                }
+              ]
+            },
+            {
+              "columns": "1fr 1.778fr",
+              "items": [
+                {
+                  "type": "youtube",
+                  "id": "xkK_BsMO0-M",
+                  "title": {
+                    "es": "Favoritos",
+                    "en": "Favorites"
+                  },
+                  "poster": "assets/img/cases/inviu/video-favoritos.webp",
+                  "ratio": "1/1"
+                },
+                {
+                  "type": "youtube",
+                  "id": "eBHjjgdDkkc",
+                  "title": {
+                    "es": "Dólar MEP en un click",
+                    "en": "MEP dollars in one click"
+                  },
+                  "poster": "assets/img/cases/inviu/video-mep-one-click.webp",
+                  "ratio": "16/9"
+                }
+              ]
+            },
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "youtube",
+                  "id": "MdQKaUhpEkU",
+                  "title": {
+                    "es": "Presencia regional",
+                    "en": "Regional presence"
+                  },
+                  "poster": "assets/img/cases/inviu/video-presencia-regional.webp",
+                  "ratio": "16/9"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "App stores",
+            "en": "App stores"
+          },
+          "rows": [
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/stores-2023.webp",
+                  "alt": {
+                    "es": "Capturas de Inviu para las tiendas de apps, versión 2023",
+                    "en": "Inviu app store screenshots, 2023 version"
+                  }
+                }
+              ]
+            },
+            {
+              "columns": "1fr",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/stores-v1.webp",
+                  "alt": {
+                    "es": "Capturas de Inviu para las tiendas de apps, primera versión",
+                    "en": "Inviu app store screenshots, first version"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": {
+            "es": "Material impreso",
+            "en": "Print"
+          },
+          "rows": [
+            {
+              "columns": "repeat(2, 1fr)",
+              "items": [
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/diptico-1.webp",
+                  "alt": {
+                    "es": "Díptico institucional de Inviu",
+                    "en": "Inviu corporate bifold brochure"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/diptico-2.webp",
+                  "alt": {
+                    "es": "Díptico institucional de Inviu",
+                    "en": "Inviu corporate bifold brochure"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/diptico-3.webp",
+                  "alt": {
+                    "es": "Díptico institucional de Inviu",
+                    "en": "Inviu corporate bifold brochure"
+                  }
+                },
+                {
+                  "type": "image",
+                  "src": "assets/img/cases/inviu/diptico-4.webp",
+                  "alt": {
+                    "es": "Díptico institucional de Inviu",
+                    "en": "Inviu corporate bifold brochure"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "result": {
+        "label": {
+          "es": "Resultado",
+          "en": "Result"
+        },
+        "text": {
+          "es": "Hoy la marca es la misma en lo que comunica Inviu y en lo que los asesores llevan a sus clientes.",
+          "en": "Today the brand is the same in what Inviu communicates and in what advisors take to their clients."
+        },
+        "stat": {
+          "value": "4",
+          "caption": {
+            "es": "eventos al año, cada uno con identidad propia dentro del mismo sistema.",
+            "en": "events a year, each with its own identity within the same system."
+          }
+        }
+      }
+    }
+  ]
+}
