@@ -1,0 +1,246 @@
+/* ============================================================
+   Fede Kilich — Home
+   ============================================================ */
+
+/* --- Hero ----------------------------------------------------- */
+/* El 100vw de .hero__media desborda unos px por el hueco de la barra de
+   scroll. `clip` lo recorta sin crear contexto de apilamiento — con
+   `hidden` o un `overflow` que scrollee, el mix-blend-mode se rompe. */
+main { overflow-x: clip; }
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+/* El texto no se estira a todo el ancho ahora que no hay segunda columna:
+   queda sobre el negro de la izquierda y le deja la derecha a la masa. */
+.hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: min(100%, 34rem);
+}
+
+/* Capa del video: ocupa todo el ancho de la ventana, no solo el .shell.
+   `mix-blend-mode: screen` hace desaparecer el negro del video contra el
+   --bg de la página. Para que funcione, ningún ancestro hasta <body> puede
+   crear contexto de apilamiento (transform, filter, opacity < 1,
+   isolation, will-change, o z-index en un ancestro posicionado). */
+.hero__media {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: fadeIn 1.4s var(--ease-out) 0.3s forwards;
+}
+
+.hero__video {
+  position: absolute;
+  top: 50%;
+  right: 3vw;                  /* masa corrida a la derecha */
+  height: min(88.4%, 52.7vw);  /* 15% menos que el tamaño original (104% / 62vw) */
+  width: auto;
+  max-width: none;             /* base.css limita video a max-width: 100% */
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  object-fit: contain;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.hero__role {
+  display: block;
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: var(--fs-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.1s forwards;
+}
+
+.hero__title {
+  line-height: 0.9;
+  font-size: clamp(2.75rem, 9vw, 7rem);
+  margin: 0 0 clamp(1.5rem, 3.5vw, 2.25rem);
+}
+
+/* Firma visual: una franja de acento barre y revela cada línea del nombre,
+   como un corte de edición de video. Un solo uso en todo el sitio. */
+.hero__line {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__word {
+  display: block;
+  clip-path: inset(0 -0.1em 0 0);
+  animation: wipeText 1.1s var(--ease-out) forwards;
+}
+.hero__word--accent { color: var(--accent); }
+
+.hero__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  animation: wipeBar 1.1s var(--ease-out) forwards;
+}
+
+.hero__line:nth-child(2) .hero__word,
+.hero__line:nth-child(2) .hero__bar { animation-delay: 0.14s; }
+
+.hero__intro {
+  max-width: 40ch;
+  margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  color: var(--muted);
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 0.9s forwards;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-out) 1.1s forwards;
+  transition: color 0.25s ease;
+}
+.hero__scroll:hover { color: var(--text); }
+
+.hero__cue {
+  width: 44px;
+  height: 1px;
+  background-image: linear-gradient(90deg, var(--accent) 0 40%, transparent 40%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: scrollCue 2.2s linear infinite;
+}
+
+@keyframes wipeBar {
+  0%   { transform: scaleX(0); transform-origin: left; }
+  46%  { transform: scaleX(1); transform-origin: left; }
+  54%  { transform: scaleX(1); transform-origin: right; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+@keyframes wipeText {
+  0%, 46% { clip-path: inset(0 100% 0 0); }
+  100%    { clip-path: inset(0 -0.1em 0 0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes scrollCue {
+  from { background-position: -60% 0; }
+  to   { background-position: 160% 0; }
+}
+
+/* --- Casos destacados ----------------------------------------- */
+.work-section { padding-block: clamp(4rem, 10vw, 9rem); }
+
+.work-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-section__eyebrow { margin-bottom: 0.5rem; }
+
+.work-section__title { font-size: clamp(1.75rem, 4vw, 3rem); }
+
+.work-section__all {
+  font-size: var(--fs-nav);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.work-section__all:hover { color: var(--text); }
+
+/* Home usa cards más anchas que All Works */
+.case-grid--home { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+.work-section__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+/* --- Hero apilado (hasta 1199px) ------------------------------ */
+/* Abajo de 1200px el texto ocupa demasiado del ancho y la masa se le viene
+   encima. En vez de achicarla hasta que no se vea, se apila: la masa arriba
+   y el texto abajo, sobre negro. El alto manda sobre el ancho (min con svh)
+   para que la masa nunca empuje al texto fuera de pantalla. */
+@media (max-width: 1199px) {
+  .hero {
+    /* El texto arranca pasada la mitad de la pantalla: la masa se queda con
+       la mitad de arriba y el nombre entra limpio abajo. Lo que sobra sigue
+       hacia abajo y se scrollea, a proposito.
+       El header mide 72px y ya empuja al hero, asi que se descuenta. */
+    min-height: calc(100svh - 72px);
+    align-items: start;
+    padding-top: calc(50svh - 72px);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero__copy { max-width: min(100%, 40rem); }
+
+  /* En vertical el nombre es lo que tiene que pesar: que ocupe ~70% del
+     ancho util en vez del 30% que daba el minimo del clamp general.
+     El tope de 8rem evita que se dispare en las pantallas mas anchas
+     de este rango, donde ya no es un celular. */
+  .hero__title { font-size: min(27.5vw, 8rem); }
+
+  .hero__video {
+    top: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: auto;
+    height: min(118vw, 54svh);
+    opacity: 0.75;
+  }
+}
+
+/* El barrido y los fundidos son decorativos: se apagan si molestan */
+@media (prefers-reduced-motion: reduce) {
+  .hero__role,
+  .hero__intro,
+  .hero__scroll { opacity: 1; }
+  .hero__media { opacity: 1; animation: none; }
+  .hero__bar { display: none; }
+  .hero__word { clip-path: none; }
+  .hero__cue { background-position: 0 0; }
+}

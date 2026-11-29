@@ -1,0 +1,1654 @@
+/* ============================================================
+   Fede Kilich — página de detalle
+   Comparten estructura work.html (casos) y lab-work.html (experimentos).
+   ============================================================ */
+
+.detail__head { padding-top: clamp(3rem, 8vw, 6rem); }
+
+.detail__client { margin-bottom: 1rem; }
+
+.detail__title {
+  font-size: clamp(2.25rem, 7vw, 5.5rem);
+  margin: 0 0 1.5rem;
+}
+
+.detail__line {
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.detail__cover {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+.detail__cover .media-ph { aspect-ratio: 21 / 9; }
+
+/* --- Ficha (cliente / rol / período / sitio) ------------------ */
+.detail__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+
+.detail__facts dt {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.detail__facts dd {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.detail__facts a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+.detail__facts a:hover { border-color: var(--accent); }
+
+/* --- Narrativa ------------------------------------------------ */
+.detail__narrative { padding-block: clamp(3rem, 7vw, 5.5rem); }
+
+.detail__narrative p {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--text-soft);
+  margin: 0 0 1.4em;
+}
+.detail__narrative p:last-child { margin-bottom: 0; }
+
+/* --- Galería -------------------------------------------------- */
+.detail__gallery {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.detail__gallery .media-ph { aspect-ratio: 16 / 9; }
+
+.detail__media {
+  margin: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.detail__media img,
+.detail__media video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Navegación entre piezas ---------------------------------- */
+.detail__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid var(--line);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.detail__back {
+  font-size: var(--fs-nav);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+.detail__back:hover { color: var(--text); }
+
+.detail__next {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: right;
+  margin-left: auto;
+  text-decoration: none;
+}
+
+.detail__next-label {
+  font-size: var(--fs-eyebrow);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.detail__next-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+  letter-spacing: -0.01em;
+  color: var(--text);
+  transition: color 0.25s ease;
+}
+.detail__next:hover .detail__next-title { color: var(--accent); }
+
+/* ============================================================
+   Formato por secciones (casos con `sections` en cases.json)
+   Apertura con ficha técnica, bloques de texto, secciones de
+   piezas con su propia grilla y resultado. Scroll vertical.
+   ============================================================ */
+
+.detail__body {
+  /* Separación común entre piezas */
+  --gap: clamp(12px, 1.7vw, 24px);
+}
+
+/* --- Ficha técnica de la apertura ----------------------------- */
+.detail__sheet {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(12px, 1.7vw, 24px);
+  row-gap: 2rem;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.detail__sheet > div { grid-column: span 2; }
+.detail__sheet > .is-wide { grid-column: span 4; }
+
+.detail__sheet dt {
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.detail__sheet dd {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  margin: 0;
+}
+.detail__sheet a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+.detail__sheet a:hover { border-color: var(--accent); }
+
+/* Link dentro de un texto —un nombre, una cuenta—: subrayado en el acento */
+.lk,
+.ws .lk,
+.detail__sheet .lk {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.25s ease;
+}
+.lk:hover,
+.ws .lk:hover,
+.detail__sheet .lk:hover { color: var(--accent); }
+
+/* --- Bloque de texto: etiqueta a la izquierda, texto a la derecha */
+.tb {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 1rem;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+.tb:first-child { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.tb__label { grid-column: 1 / span 3; margin: 0; padding-top: 0.35em; }
+.tb__body { grid-column: 5 / -1; }
+.tb__body p {
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--text-soft);
+  margin: 0 0 1.4em;
+}
+.tb__body p:last-child { margin-bottom: 0; }
+
+/* Línea de crédito al equipo: nota al pie del relato, sin etiqueta ni línea
+   divisoria. El margen negativo le come parte del aire que deja el bloque de
+   arriba, para que se lea pegada al texto que acredita y no como un bloque
+   nuevo. */
+.tb--credit {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: calc(-1 * clamp(1.75rem, 4.5vw, 3.5rem));
+}
+.tb__credit {
+  max-width: 62ch;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Sección de piezas ---------------------------------------- */
+/* El marco habla en oscuro y el trabajo se muestra en claro: cada sección va
+   sobre una franja clara de borde a borde, con sus propios tokens de color.
+   La franja se pinta con el box-shadow y se recorta arriba y abajo. */
+.ws {
+  --band: #ebeae6;
+  --text: #141414;
+  --text-soft: #2b2b29;
+  --muted: #5b5b58;
+  --line: #cfcdc7;
+  background: var(--band);
+  color: var(--text);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 9vw, 7rem);
+}
+/* Dos secciones seguidas son un solo tramo claro */
+.ws + .ws { padding-top: 0; }
+.ws a { color: var(--text); }
+
+.ws__head {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: var(--gap);
+  border-bottom: 1px solid var(--line);
+}
+.ws__num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.ws__title { font-size: var(--fs-display); }
+
+.ws__intro {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+}
+.ws__intro p {
+  grid-column: 5 / -1;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--text-soft);
+  margin: 0;
+}
+
+/* --- Filas: cada una trae sus columnas desde los datos (--cols) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--cols, 1fr);
+  gap: var(--gap);
+  /* Columnas de distinta altura se alinean arriba */
+  align-items: start;
+}
+.row--center { align-items: center; }
+.row--end { align-items: end; }
+.row--narrow {
+  width: 100%;
+  max-width: var(--row-max);
+  margin-inline: auto;
+}
+
+/* Piezas: con fondo de superficie, salvo los mocks con transparencia */
+.piece,
+.zoombtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.piece--clear,
+.zoombtn .piece--clear {
+  background: transparent;
+  border: 0;
+}
+
+/* Sobre la franja clara no hay recuadro oscuro: queda la línea fina, que
+   separa de la franja a las piezas de fondo blanco (mailings, láminas) */
+.ws .piece,
+.ws .zoombtn img { background: transparent; }
+
+/* Piezas con fondo propio: sombra suave del sistema en lugar de la línea */
+.is-sh { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08); }
+.piece.is-sh { border: 0; }
+
+/* Separación grande antes de un módulo (`spacingTop: "large"`) */
+.is-mt { margin-top: clamp(3rem, 6vw, 6rem); }
+
+/* Los controles que se apoyan sobre una imagen siguen en oscuro */
+.ws .zoombtn__icon,
+.ws .vid__tag,
+.ws .vid__dur { color: #f0f0f0; }
+.ws .vid { background: #fbfbf9; }
+.ws .vid__ph { background: #e0ded8; }
+
+/* Mosaico parejo: el único recorte es por CSS (Paid media) */
+.mosaic { align-items: stretch; }
+.mosaic .piece {
+  height: 100%;
+  aspect-ratio: var(--ratio, 1 / 1);
+  object-fit: cover;
+  object-position: var(--pos, center);
+}
+.row > .is-span { grid-column: span var(--span); }
+
+/* El ítem que ocupa dos columnas toma el alto de la fila */
+.mosaic .piece.is-span {
+  aspect-ratio: auto;
+  height: 0;
+  min-height: 100%;
+}
+
+/* --- Imagen ampliable ----------------------------------------- */
+.zoombtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.zoombtn__icon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--header-bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.zoombtn:hover .zoombtn__icon,
+.zoombtn:focus-visible .zoombtn__icon { opacity: 1; }
+
+/* Visor a pantalla completa */
+.lb {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 4rem);
+  border: 0;
+  background: rgba(10, 10, 10, 0.94);
+  cursor: zoom-out;
+}
+.lb[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb::backdrop { background: transparent; }
+.lb__img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+.lb__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+.lb__close:hover { border-color: var(--accent); }
+
+/* --- Video (YouTube) ------------------------------------------ */
+.vid {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.vid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease-out);
+}
+.vid iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.vid__ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 14px;
+  background: var(--ph-bg);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.vid__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+.vid__tag,
+.vid__dur {
+  position: absolute;
+  bottom: 12px;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--header-bg);
+  padding: 6px 10px;
+}
+.vid__tag { left: 12px; }
+/* Duración del video, en la esquina de adentro */
+.vid__dur {
+  right: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.vid:hover img { transform: scale(1.03); }
+.vid:hover .vid__play { transform: scale(1.08); }
+
+/* --- Resultado ------------------------------------------------ */
+.res {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 3rem;
+  align-items: end;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+.res__text {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.res__text .eyebrow { margin: 0; }
+.res__lead {
+  max-width: 40ch;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: var(--text-soft);
+  line-height: 1.45;
+  margin: 0;
+}
+.res__num { grid-column: 9 / -1; }
+.res__big {
+  font-size: clamp(6rem, 16vw, 14rem);
+  line-height: 0.9;
+  color: var(--accent);
+}
+.res__cap {
+  max-width: 28ch;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0.75rem 0 0;
+}
+
+/* El "Siguiente caso" ya tiene su línea arriba; sin doble separación */
+.detail__body + .detail__nav { margin-top: 0; }
+
+/* --- Revelado al scrollear (sin soporte, todo queda estático) - */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .detail__body .rv {
+      animation: detail-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+    /* Escalonado: las piezas de una misma fila entran una después de otra */
+    .detail__body .rv--2 { animation-range: entry 8% cover 28%; }
+    .detail__body .rv--3 { animation-range: entry 16% cover 34%; }
+    .detail__body .rv--4 { animation-range: entry 24% cover 40%; }
+
+    /* Web: primero la laptop, después las tarjetas (la derecha más tarde)
+       y al final el celular, que sube y se apoya sobre la grilla */
+    .detail__body .collage__grid img:nth-child(even) {
+      animation-range: entry 12% cover 32%;
+    }
+    .detail__body .collage__phone {
+      animation: detail-phone linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 55%;
+    }
+
+    /* La trama no aparece: se desplaza. El corrimiento es el alto del tile,
+       así la repetición cae donde empezó y el motivo nunca se corta. */
+    .detail__body .ptile {
+      animation: detail-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes detail-reveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes detail-phone {
+  from { opacity: 0; transform: translate(-50%, -30%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes detail-drift {
+  from { background-position: center 0; }
+  to { background-position: center -189px; }
+}
+
+/* ============================================================
+   Módulos de sección (casos con `flow` en cases.json)
+   El marco habla en oscuro; el trabajo se muestra en claro.
+   ============================================================ */
+
+/* Separación entre módulos de una misma sección */
+.ws__content > * + * { margin-top: var(--gap); }
+.ws__content > .anat { margin-top: clamp(3rem, 6vw, 5rem); }
+.ws__content > .prop { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ws__content > .el__caps { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.ws__content > .trama { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ws__content > .sub { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ws__content > .stories { margin-top: 1rem; }
+/* La notebook y los tres mocks de la web no se tocan */
+.ws__content > .wstrip + .pgrid { margin-top: clamp(3rem, 6vw, 6rem); }
+/* `spacingTop` abre más aire que el común antes de un módulo */
+.ws__content > .is-mt { margin-top: clamp(3rem, 6vw, 6rem); }
+.ws__content > .is-mt-md { margin-top: clamp(2.5rem, 5vw, 4rem); }
+/* Lo que viene abajo de un subtítulo se le pega */
+.ws__content > .sub + * { margin-top: 1rem; }
+
+/* --- Imagen con título y texto -------------------------------- */
+.fig {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+}
+.fig__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fig__box img { width: 100%; }
+.fig figcaption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fig figcaption strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+/* --- Pieza dentro de una caja --------------------------------- */
+/* Logos y opciones de propuesta vienen en archivos de tamaños distintos: la
+   caja les da un formato común y la pieza entra entera, sin estirarse. */
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #fff;
+  padding: 12%;
+  overflow: hidden;
+}
+.box img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+/* Sola en una fila la caja es más grande, y necesita menos aire relativo */
+.row > .box,
+.row > .fig > .box { padding: 8%; }
+/* El borde marca la opción elegida, en el color de la marca del caso */
+.box.is-pick {
+  outline: 2px solid var(--pick, var(--accent));
+  outline-offset: -2px;
+}
+
+/* --- Notas ----------------------------------------------------- */
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.notes li {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.notes strong {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --- Diagnóstico: el mismo logo en tres marcos ---------------- */
+.diag {
+  display: grid;
+  grid-template-columns: var(--cols, repeat(3, minmax(0, 1fr)));
+  gap: var(--gap);
+  align-items: stretch;
+}
+.diag__box {
+  position: relative;
+  background: #fbfbf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(140px, 16vw, 230px);
+}
+.diag__box--big img { width: 58%; max-width: 220px; }
+.diag__box--wide {
+  justify-content: flex-start;
+  padding-left: 4%;
+}
+.diag__box--wide img { height: clamp(30px, 3vw, 46px); width: auto; }
+.diag__box--small img { width: clamp(22px, 2.4vw, 34px); }
+.diag__mark {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.diag__mark--ok { background: var(--bg); color: #f0f0f0; }
+.diag__mark--no { background: var(--accent); color: var(--bg); }
+.diag figcaption { margin-top: 0.75rem; }
+
+/* --- Racional: dos grupos que suman una palabra --------------- */
+.rac {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: end;
+  text-align: center;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.rac__word {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  margin: 0;
+}
+.rac__word--b { grid-column: 3; }
+.rac__link {
+  grid-column: 1 / -1;
+  position: relative;
+  height: clamp(36px, 4.5vw, 64px);
+  margin: clamp(1rem, 2vw, 1.75rem) 16.67% 0;
+  border: 1px solid var(--muted);
+  border-top: 0;
+}
+.rac__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: clamp(36px, 4.5vw, 64px);
+  background: var(--muted);
+}
+.rac__sum {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: calc(clamp(36px, 4.5vw, 64px) + clamp(1rem, 2vw, 1.5rem));
+}
+.rac__sum .display {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  color: var(--accent);
+}
+
+/* --- Anatomía del logo ---------------------------------------- */
+.anat {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.anat__mark {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(4rem, 10vw, 9rem);
+}
+.anat__mark img { width: 68%; }
+.anat__part { grid-column: 1 / span 5; }
+.anat__part + .anat__part { grid-column: 8 / span 5; }
+.anat__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.anat__txt {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* --- Versiones del logo sobre su color ------------------------ */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.tiles__cell {
+  aspect-ratio: var(--ratio, 16 / 10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--tile-pad, 10%);
+}
+.tiles__cell img { width: 100%; }
+
+/* --- Paleta y tipografía -------------------------------------- */
+.pal {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--gap);
+}
+.sw {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  min-height: clamp(150px, 15vw, 240px);
+  color: #150129;
+}
+.sw--main {
+  grid-row: span 2;
+  min-height: clamp(320px, 32vw, 500px);
+}
+.sw--light { color: #fcfcfc; }
+.sw--tex {
+  background-color: #1a1a1a;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.sw__name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.sw__hex {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0.2rem 0 0;
+}
+.pal2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.pal2 .sw {
+  min-height: clamp(110px, 10vw, 160px);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.sw--type { justify-content: space-between; }
+.sw--type .sw__hex { color: var(--muted); }
+.sw__family {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+.prop {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+.prop__txt { grid-column: 1 / span 4; }
+.prop__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.prop__txt-body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+.prop__bar {
+  grid-column: 5 / -1;
+  display: flex;
+  height: clamp(56px, 6vw, 88px);
+}
+
+/* --- Elementos gráficos --------------------------------------- */
+.el { padding-top: clamp(1rem, 2vw, 2rem); }
+.el__grid,
+.el__caps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.el__cell {
+  height: clamp(110px, 11vw, 170px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10%;
+}
+.el__cell img { height: 70%; width: auto; }
+.el__cell--band img { width: 100%; height: auto; }
+.el__caps {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.el__cap-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.el__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.el__txt {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Fila de texto dentro de la franja ------------------------ */
+.wsrow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 1rem;
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--line);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.wsrow .eyebrow {
+  grid-column: 1 / span 3;
+  margin: 0;
+  padding-top: 0.35em;
+}
+.wsrow__body {
+  grid-column: 5 / -1;
+  max-width: 62ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  margin: 0;
+}
+
+/* --- Composiciones por capas ---------------------------------- */
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+.duo__box { position: relative; }
+.duo__box--center {
+  display: flex;
+  justify-content: center;
+}
+.duo__layer { position: relative; }
+.duo__layer--abs { position: absolute; }
+
+/* --- Web: laptop y recortes con el celular encima ------------- */
+.webpanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3rem, 6vw, 6rem);
+  padding: clamp(2rem, 5vw, 5rem);
+}
+.webpanel__laptop { width: 86%; }
+.collage {
+  position: relative;
+  width: 100%;
+}
+.collage__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 28px);
+}
+.collage__grid img {
+  width: 100%;
+  border-radius: clamp(8px, 1vw, 14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+.collage__phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 27%;
+  transform: translate(-50%, -50%);
+}
+
+/* --- Aplicaciones: una debajo de la otra ---------------------- */
+.apps {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+/* --- Quotes de la clienta ------------------------------------- */
+.quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.quote p {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin: 0;
+}
+.quote .q { color: var(--accent); }
+.quote footer {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.quote footer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.res--quote { align-items: start; }
+.res--quote .res__text { grid-column: 1 / span 4; }
+.res__quote { grid-column: 6 / -1; }
+
+.closing {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+.closing .quote { grid-column: 2 / span 10; }
+.closing .quote p { font-size: clamp(2.2rem, 5.4vw, 5rem); }
+
+/* --- Logos sobre cajas de color ------------------------------- */
+.lbox {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.lbox__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--lbox-ratio, 16 / 10);
+  padding: var(--lbox-pad, 10%);
+  overflow: hidden;
+}
+/* El logo entra completo en la caja, sin estirarse */
+.lbox__box img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* --- Logo principal sobre el color de la marca ---------------- */
+.idmain {
+  display: flex;
+  justify-content: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+.idmain img { width: clamp(180px, 26vw, 380px); }
+
+/* --- Paleta: solo muestras ------------------------------------ */
+.pal--sw {
+  grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr)));
+  grid-template-rows: auto;
+}
+/* Son los colores de la marca, oscuros: el nombre y el hex van en claro */
+.pal--sw .sw {
+  color: #fcfcfc;
+  min-height: clamp(220px, 24vw, 380px);
+}
+
+/* --- Muestras tipográficas ------------------------------------ */
+.type {
+  display: grid;
+  grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr)));
+  gap: var(--gap);
+}
+.type__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  border: 1px solid var(--line);
+}
+.type__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.type__sample {
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0;
+}
+/* La muestra de títulos va en la columna ancha y con más cuerpo */
+.type__cell--lead .type__sample {
+  font-size: clamp(2.3rem, 4.8vw, 4.6rem);
+  line-height: 1;
+}
+.type__abc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Trama ---------------------------------------------------- */
+.trama {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+}
+.trama__txt { grid-column: 1 / span 4; }
+.trama__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.trama__body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+.trama__imgs {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.trama__box {
+  background: #fff;
+  aspect-ratio: 1 / 1;
+}
+.trama__box img { width: 100%; }
+
+/* La trama de ØX se repite de borde a borde del bloque: el motivo es el fondo,
+   y su repetición es la del original (la fila de abajo, corrida medio tile) */
+.ptile {
+  height: clamp(160px, 20vw, 300px);
+  background-size: clamp(70px, 7vw, 105px) auto;
+  background-position: center;
+}
+
+/* --- Web: la página sigue debajo de la notebook --------------- */
+/* La tira sube por detrás de la base y arranca donde la base termina */
+.wstrip {
+  position: relative;
+  width: 86%;
+  margin-inline: auto;
+}
+.wstrip__laptop {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.wstrip__page {
+  position: relative;
+  z-index: 1;
+  width: 89.3%;
+  margin: -5% auto 0;
+  padding: 5% 0 clamp(10px, 1.5vw, 22px);
+  border-radius: 0 0 clamp(10px, 1.5vw, 22px) clamp(10px, 1.5vw, 22px);
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+}
+.wstrip__page img { width: 100%; }
+
+/* --- Grilla de imágenes --------------------------------------- */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: var(--gap);
+}
+/* La grilla que no llega al ancho de la franja queda centrada */
+.pgrid--narrow {
+  max-width: var(--pgrid-max);
+  margin-inline: auto;
+}
+
+/* --- Mosaico de fotos cuadradas ------------------------------- */
+/* Las fotos vienen de formatos distintos: el recorte las iguala. El ítem con
+   `span` ocupa dos columnas y dos filas, y hace de pieza principal. */
+.pmos {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.pmos > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.pmos > .is-span {
+  grid-column: span var(--span);
+  grid-row: span var(--span);
+}
+
+/* --- Pieza plana sobre un panel de color ---------------------- */
+.flat { padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); }
+
+/* --- Feed ----------------------------------------------------- */
+.feed {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: clamp(4px, 0.5vw, 8px);
+  max-width: var(--feed-max, none);
+  margin-inline: auto;
+}
+
+/* --- Stories -------------------------------------------------- */
+.sub {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.sub__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.stories img { border-radius: clamp(8px, 1vw, 14px); }
+
+/* --- Nota: texto chico, con un título opcional arriba --------- */
+.wsnote {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.ws__content > .wsnote { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.wsnote > .wsnote__txt { grid-column: 1 / span 5; }
+.wsnote__cap {
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+.wsnote__body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- Columna vacía dentro de una fila ------------------------- */
+/* Sostiene la grilla donde el diseño deja aire; en celular no va */
+.row__gap { display: block; }
+
+/* --- Columna de piezas de ancho completo ---------------------- */
+.stack--full > .wsimg { width: 100%; }
+
+/* --- Capturas de la web --------------------------------------- */
+.pgrid--screen { gap: clamp(16px, 2.4vw, 36px); }
+.scr {
+  border-radius: clamp(8px, 1vw, 14px);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+.scr > img { width: 100%; }
+
+/* --- Íconos sobre cuadrados ----------------------------------- */
+.icons {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 9), minmax(0, 1fr));
+  gap: var(--gap);
+}
+.icons__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 18%;
+}
+.icons__cell > img { width: 100%; }
+
+/* --- Banda de color con las piezas encima --------------------- */
+.band {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(2rem, 6vw, 6rem);
+}
+.band__img { margin-inline: auto; }
+.is-rounded { border-radius: clamp(12px, 1.6vw, 24px); }
+
+/* La muestra marcada como `display` manda en su tarjeta */
+.type__cell .type__sample--big {
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1;
+}
+
+/* Imágenes de los módulos: se apoyan en la franja, sin marco */
+.pgrid > img,
+.band__img { width: 100%; }
+
+.wsimg,
+.idmain img,
+.pgrid img,
+.flat img,
+.feed img,
+.stories img,
+.wstrip__page img,
+.trama__box img,
+.lbox__box img {
+  display: block;
+  height: auto;
+}
+
+/* --- Celular -------------------------------------------------- */
+/* ============================================================
+   Caso con franjas declaradas (`band` en cada sección)
+   Todo cierra en los bordes del contenido: ninguna fila se
+   angosta ni se centra. La única excepción es la apertura, que
+   va a todo el ancho de la pantalla. Las piezas no llevan marco:
+   borde redondeado de 12 px y, las planas sobre la franja clara,
+   una sombra suave.
+   ============================================================ */
+
+/* --- Nota aclaratoria y apertura, antes del primer texto ------- */
+.detail__note {
+  margin: 2rem 0 0;
+  max-width: 68ch;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.detail__hero { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.detail__hero img {
+  width: 100%;
+  border-radius: 12px;
+}
+/* A todo el ancho de la pantalla, sin redondeo */
+.detail__hero--bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+.detail__hero--bleed img { border-radius: 0; }
+/* La apertura ya separa: el bloque de texto que sigue no repite la línea */
+.detail__hero + .tb {
+  border-top: 0;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+}
+
+/* --- Franja clara y franja oscura ----------------------------- */
+.ws--light { --band: #f3f3f3; }
+.ws--dark {
+  --band: transparent;
+  --text: #f0f0f0;
+  --text-soft: #cfcfcf;
+  --muted: #8c8c8c;
+  --line: #2b2b2b;
+  background: transparent;
+  box-shadow: none;
+  clip-path: none;
+}
+/* Dos franjas iguales seguidas son un solo tramo; si cambia, cada una abre */
+.ws--dark + .ws,
+.ws + .ws--dark { padding-top: clamp(3rem, 7vw, 6rem); }
+
+/* Encabezado chico: número y título en una línea, sin regla abajo */
+.ws--light > .ws__head,
+.ws--dark > .ws__head {
+  gap: 0.9rem;
+  padding-bottom: 0;
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.5rem);
+  border-bottom: 0;
+}
+.ws--light > .ws__head .ws__title,
+.ws--dark > .ws__head .ws__title {
+  font-size: clamp(1.25rem, 1.8vw, 1.63rem);
+  letter-spacing: 0.02em;
+}
+.ws--light > .ws__head .ws__num,
+.ws--dark > .ws__head .ws__num { font-size: clamp(1rem, 1.25vw, 1.13rem); }
+
+/* Las piezas se apoyan en la franja: sin marco y con el borde redondeado */
+.ws--light .piece,
+.ws--dark .piece,
+.ws--light .wsimg,
+.ws--dark .wsimg {
+  border: 0;
+  border-radius: 12px;
+}
+
+/* --- Fila de igual altura ------------------------------------- */
+/* Cada pieza crece según su proporción (`--r`), así todas cierran al mismo
+   alto y la fila llena el ancho del contenido */
+.row--eq {
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+}
+.row--eq > * {
+  flex: var(--r, 1) 1 0;
+  min-width: 0;
+}
+
+/* --- Dos columnas que cierran a la misma altura ---------------- */
+.pair {
+  display: grid;
+  grid-template-columns: var(--pair-cols, 1fr 1fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+.pair__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  /* La sombra del celular pasa por debajo de las piezas de esta columna */
+  position: relative;
+  z-index: 1;
+}
+.pair__side > img { width: 100%; }
+
+/* El celular trae su sombra transparente alrededor: el cuerpo del teléfono es
+   lo que se alinea con la grilla y la sombra se sale de la caja. Los
+   porcentajes son los del montaje original. */
+.pair__phone {
+  position: relative;
+  --phone-w: 127.131%;
+  --phone-x: -8.712%;
+  --phone-y: -3.628%;
+}
+.pair__phone > img {
+  position: absolute;
+  width: var(--phone-w);
+  max-width: none;
+  left: var(--phone-x);
+  top: var(--phone-y);
+}
+
+/* --- Bloque de íconos con rótulo ------------------------------ */
+.icblock {
+  padding: clamp(24px, 3.4vw, 48px);
+  border-radius: 12px;
+}
+.icblock__cap {
+  margin: 0 0 clamp(1.25rem, 2.5vw, 2.25rem);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.icblock--panel .icblock__cap { color: #141414; }
+
+/* Íconos sin cuadrado: se apoyan directo, con más aire entre ellos */
+.icons--bare { gap: clamp(28px, 3.4vw, 48px) clamp(32px, 5vw, 72px); }
+.icons__img {
+  width: 100%;
+  height: auto;
+}
+
+/* --- Cierre en cifras ----------------------------------------- */
+.nums { padding: clamp(3rem, 7vw, 6.5rem) 0 2rem; }
+.nums .eyebrow { margin: 0; }
+.numgrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.numgrid__cell { padding-top: 1.75rem; }
+.nums__big {
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.9;
+  color: var(--text);
+}
+.nums__lab {
+  margin: 0.6rem 0 0;
+  max-width: 18ch;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text-soft);
+}
+.nums__src {
+  margin: 0.35rem 0 0;
+  font-size: 0.63rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--muted-dim);
+}
+
+@media (max-width: 760px) {
+  .detail__sheet > div { grid-column: span 6; }
+  .detail__sheet > .is-wide { grid-column: 1 / -1; }
+
+  .tb__label,
+  .tb__body,
+  .ws__intro p,
+  .res__text,
+  .res--quote .res__text,
+  .res__num,
+  .res__quote,
+  .closing .quote,
+  .anat__part,
+  .anat__part + .anat__part,
+  .prop__txt,
+  .prop__bar,
+  .wsrow .eyebrow,
+  .wsrow__body { grid-column: 1 / -1; }
+
+  .ws__head { flex-wrap: wrap; gap: 0.5rem 1rem; }
+
+  /* Filas de 4+ columnas pasan a 2; el resto, a una sola, salvo que los
+     datos pidan otras columnas (`mobileColumns` / `keepOnMobile`) */
+  .row { grid-template-columns: var(--cols-m, minmax(0, 1fr)); }
+  .row--many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row--narrow { max-width: none; }
+
+  /* La columna de piezas pasa a una fila propia, en horizontal */
+  .row .stack--mrow {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .row .stack--mrow > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .row--many > .is-span { grid-column: 1 / -1; }
+  /* Apilada, la pieza que lo pide se angosta y queda centrada */
+  .row > .is-mw {
+    width: var(--mw);
+    margin-inline: auto;
+  }
+  .mosaic .piece.is-span {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+  }
+
+  /* Módulos: lo que entra en dos columnas se queda en dos; el resto, en una */
+  .el__grid,
+  .el__caps,
+  .pal2,
+  .rac { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Las piezas horizontales van de una; los isotipos y las opciones, de dos */
+  .tiles,
+  .lbox { grid-template-columns: minmax(0, 1fr); }
+  .tiles--many,
+  .lbox--many,
+  .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid { grid-template-columns: repeat(var(--n-m, 2), minmax(0, 1fr)); }
+  /* Si la grilla queda con una suelta al final, ocupa el ancho entero */
+  .pgrid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .pal.pal--sw,
+  .type { grid-template-columns: minmax(0, 1fr); }
+  .pal.pal--sw.pal--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pal.pal--sw.pal--lead > :first-child { grid-column: 1 / -1; }
+  .type__cell--lead .type__sample { font-size: clamp(2.3rem, 9vw, 3.4rem); }
+  /* El alfabeto es una sola palabra larga: en pantallas angostas se achica
+     para entrar entero y, si una tipografía muy ancha igual no entra, se corta
+     en vez de correr la página de costado */
+  .type__abc {
+    font-size: clamp(0.7rem, 3.9vw, 0.9375rem);
+    overflow-wrap: anywhere;
+  }
+
+  .trama__txt,
+  .trama__imgs { grid-column: 1 / -1; }
+
+  .wstrip { width: 100%; }
+  .pal { grid-template-columns: 1fr 1fr; }
+  .sw--main {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 220px;
+  }
+  .rac__word--b { grid-column: 2; }
+  .rac__link { margin-inline: 25%; }
+  .diag,
+  .duo { grid-template-columns: minmax(0, 1fr); }
+  .collage__grid { grid-template-columns: minmax(0, 1fr); }
+  /* El celular sale de la superposición y queda debajo, centrado */
+  .collage__phone {
+    position: static;
+    transform: none;
+    width: 62%;
+    margin: var(--gap) auto 0;
+    animation-name: detail-reveal !important;
+  }
+  .apps img { width: 100% !important; }
+
+  /* La nota pasa a ocupar todo el ancho, y la columna vacía desaparece */
+  .wsnote > .wsnote__txt { grid-column: 1 / -1; }
+  .row__gap { display: none; }
+
+  .icons { grid-template-columns: repeat(var(--n-m, 3), minmax(0, 1fr)); }
+  .band { grid-template-columns: repeat(var(--n-m, 1), minmax(0, 1fr)); }
+
+  /* Las filas de igual altura y las dos columnas se apilan */
+  .row--eq { flex-direction: column; }
+  .row--eq > * { width: 100%; }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--gap);
+  }
+  .icons--bare { gap: 32px; }
+  .numgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Apilado, el celular se angosta hasta que su sombra entra justo en el
+     ancho del contenido: 100 / 1.27131 de ancho, corrido 8.712% de eso */
+  .pair__phone {
+    width: 78.66%;
+    margin-left: 6.85%;
+  }
+}
