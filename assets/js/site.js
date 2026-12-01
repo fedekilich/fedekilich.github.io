@@ -2,6 +2,7 @@
 // Los textos se marcan en el HTML con data-i18n / data-i18n-aria-label.
 
 import { t, pick } from "../../data/i18n.js";
+import { initAnalytics } from "./analytics.js";
 
 const STORAGE_KEY = "fk-lang";
 const listeners = new Set();
@@ -76,6 +77,9 @@ export function initSite() {
     button.addEventListener("click", () => setLang(lang === "es" ? "en" : "es"));
   });
   applyStrings();
+  // Safari en iPhone solo aplica :active si la página escucha toques
+  document.addEventListener("touchstart", () => {}, { passive: true });
+  initAnalytics();
 }
 
 // Carga un JSON de data/ y devuelve la lista bajo `key`, ordenada por `order`.

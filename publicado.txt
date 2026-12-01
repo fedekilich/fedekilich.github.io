@@ -405,6 +405,7 @@ assets/img/fede-kilich-retrato.jpg
 assets/img/og.jpg
 assets/js/about.js
 assets/js/all-work.js
+assets/js/analytics.js
 assets/js/contact.js
 assets/js/home.js
 assets/js/lab-glitch.js
