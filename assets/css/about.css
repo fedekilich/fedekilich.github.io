@@ -112,6 +112,12 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 38%;
+  /* El JPG original conserva el grano de la foto hasta el borde, y el fondo
+     de la página es liso: abajo, donde termina el grano, se veía el corte.
+     Un fundido corto lo disuelve en el negro (el WebP lo escondía porque
+     alisaba el grano, a costa de la calidad). */
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 
 .about-intro__eyebrow { margin-bottom: 1.25rem; }
