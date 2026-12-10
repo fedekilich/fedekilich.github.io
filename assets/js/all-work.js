@@ -36,6 +36,10 @@ function buildFilters() {
       syncFilters();
       syncUrl();
       renderGrid(true);
+      // Elegido un tag, la lista se vuelve a plegar para dejar ver la grilla;
+      // el elegido queda a la vista en la línea
+      if (abiertos) fijarAbiertos(false);
+      else plegar();
     });
     return { button, tag };
   };
@@ -43,10 +47,93 @@ function buildFilters() {
   // El primero es "Todos" (tag null); después, los del catálogo que se usan
   buttons = [makeButton(null), ...usedTags().map((id) => makeButton(id))];
 
-  filtersEl.replaceChildren(...buttons.map(({ button }) => button));
+  masEl = el("button", "filter filter--mas");
+  masEl.type = "button";
+  masEl.setAttribute("aria-controls", filtersEl.id);
+  masEl.addEventListener("click", () => fijarAbiertos(!abiertos));
+
+  filtersEl.replaceChildren(...buttons.map(({ button }) => button), masEl);
   relabelFilters();
   syncFilters();
+  plegar();
 }
+
+/* --- Filtros en una línea (celular) -------------------------------------
+   En el celular, todos los tags juntos ocupaban casi media pantalla. Se ven
+   los que entran en una línea y al final un "+N" que despliega el resto ahí
+   mismo; desplegados, el mismo botón ("−"), sin moverse de lugar, los vuelve a plegar. "Todos" y el
+   tag elegido están siempre a la vista. En tablet y escritorio van todos. */
+const celular = window.matchMedia("(max-width: 767px)");
+let masEl = null;
+let abiertos = false;
+
+function fijarAbiertos(valor) {
+  // Los que estaban plegados entran con un fundido corto al desplegar
+  const plegados = buttons.filter(({ button }) => button.hidden);
+  abiertos = valor;
+  plegar();
+  buttons.forEach(({ button }) => button.classList.remove("filter--aparece"));
+  if (valor) plegados.forEach(({ button }) => button.classList.add("filter--aparece"));
+}
+
+function plegar() {
+  if (!masEl) return;
+  const lang = getLang();
+  buttons.forEach(({ button }) => { button.hidden = false; });
+
+  if (!celular.matches) {
+    masEl.hidden = true;
+    filtersEl.append(masEl);
+    return;
+  }
+  masEl.hidden = false;
+  masEl.setAttribute("aria-expanded", String(abiertos));
+
+  if (abiertos) {
+    masEl.textContent = "−";
+    masEl.setAttribute("aria-label", t("all.lessFilters", lang));
+    return;
+  }
+
+  // Siempre: "Todos" y el elegido. Después, en orden, los que entren en la
+  // primera línea junto con el "+N"
+  const fijos = (tag) => tag === null || tag === activeTag;
+  const extra = buttons.filter(({ tag }) => !fijos(tag));
+  extra.forEach(({ button }) => { button.hidden = true; });
+
+  /* El botón va justo después del último tag visible: al desplegar se queda
+     donde se lo tocó (para volver a plegar sin buscarlo) y el resto aparece a
+     continuación, que es también el orden en que lo recorre el teclado */
+  const ubicar = () => {
+    const ultimo = buttons.filter(({ button }) => !button.hidden).pop();
+    ultimo.button.after(masEl);
+  };
+  const etiquetar = () => {
+    ubicar();
+    const ocultos = extra.filter(({ button }) => button.hidden).length;
+    masEl.hidden = ocultos === 0;
+    masEl.textContent = `+${ocultos}`;
+    masEl.setAttribute("aria-label", t("all.moreFilters", lang).replace("{n}", ocultos));
+  };
+  const enUnaLinea = () => {
+    const visibles = [...filtersEl.children].filter((nodo) => !nodo.hidden);
+    return visibles.every((nodo) => nodo.offsetTop === visibles[0].offsetTop);
+  };
+
+  etiquetar();
+  for (const { button } of extra) {
+    button.hidden = false;
+    etiquetar();
+    if (!enUnaLinea()) {
+      button.hidden = true;
+      etiquetar();
+      break;
+    }
+  }
+}
+
+celular.addEventListener("change", plegar);
+window.addEventListener("resize", plegar);
 
 /** Los nombres de los filtros salen del catálogo: se repintan al cambiar idioma. */
 function relabelFilters() {
@@ -101,6 +188,7 @@ function relabel() {
   // Con la carga fallida, el aviso se queda aunque cambie el idioma
   if (cargaFallida()) return;
   relabelFilters();
+  plegar();   // los nombres cambian de largo con el idioma
   renderGrid();
 }
 

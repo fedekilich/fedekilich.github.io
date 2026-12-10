@@ -48,6 +48,16 @@ main { min-height: 100svh; }
   .filter:hover { color: var(--text); border-color: var(--muted); }
 }
 
+/* El "+N" del celular (ver all-work.js) es una píldora más, en el gris de
+   los rótulos, para que se lea como control y no como un tag */
+.filter--mas { min-width: 3.25rem; color: var(--text); }
+.filter[hidden] { display: none; }
+
+/* Los que aparecen al desplegar entran con un fundido corto */
+@media (prefers-reduced-motion: no-preference) {
+  .filter--aparece { animation: entra-funde 0.25s ease both; }
+}
+
 .filter[aria-pressed="true"] {
   color: var(--bg);
   background: var(--text);
