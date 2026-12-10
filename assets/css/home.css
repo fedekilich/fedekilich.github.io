@@ -68,7 +68,7 @@ main { overflow-x: clip; }
   font-size: var(--fs-eyebrow);
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: var(--muted);
+  color: var(--text);
   opacity: 0;
   animation: fadeUp 0.9s var(--ease-out) 0.1s forwards;
 }
@@ -90,7 +90,9 @@ main { overflow-x: clip; }
 .hero__word {
   display: block;
   clip-path: inset(0 -0.1em 0 0);
-  animation: wipeText 1.1s var(--ease-out) forwards;
+  /* both: durante la demora de la segunda línea ya arranca oculta. Con
+     forwards se veía "KILICH" 140 ms, se apagaba y recién ahí entraba */
+  animation: wipeText 1.1s var(--ease-out) both;
 }
 .hero__word--accent { color: var(--accent); }
 
@@ -110,10 +112,10 @@ main { overflow-x: clip; }
   max-width: 40ch;
   margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
   font-size: clamp(1rem, 1.4vw, 1.15rem);
-  color: var(--muted);
+  color: var(--text-soft);
   line-height: 1.6;
   opacity: 0;
-  animation: fadeUp 0.9s var(--ease-out) 0.9s forwards;
+  animation: fadeUp 0.7s var(--ease-out) 0.6s forwards;
 }
 
 .hero__scroll {
@@ -126,7 +128,7 @@ main { overflow-x: clip; }
   color: var(--muted);
   text-decoration: none;
   opacity: 0;
-  animation: fadeUp 0.9s var(--ease-out) 1.1s forwards;
+  animation: fadeUp 0.7s var(--ease-out) 0.8s forwards;
   transition: color 0.25s ease;
 }
 .hero__scroll:hover { color: var(--text); }
@@ -165,6 +167,14 @@ main { overflow-x: clip; }
 /* --- Casos destacados ----------------------------------------- */
 .work-section { padding-block: clamp(4rem, 10vw, 9rem); }
 
+/* Con el hero de escritorio (una pantalla, texto centrado en alto) el aire de
+   abajo del hero ya separa: sumarle el margen de la sección dejaba hasta
+   ~440 px de negro antes de "Casos destacados". Apilado (teléfono, tablet
+   vertical) el hero termina justo en el texto y el margen sí hace falta. */
+@media (min-width: 1200px), (min-width: 1024px) and (orientation: landscape) {
+  .hero + .work-section { padding-top: 0; }
+}
+
 .work-section__head {
   display: flex;
   flex-wrap: wrap;
@@ -178,7 +188,7 @@ main { overflow-x: clip; }
 
 .work-section__eyebrow { margin-bottom: 0.5rem; }
 
-.work-section__title { font-size: clamp(1.75rem, 4vw, 3rem); }
+.work-section__title { font-size: var(--fs-section); }
 
 .work-section__all {
   font-size: var(--fs-nav);
@@ -191,7 +201,14 @@ main { overflow-x: clip; }
 .work-section__all:hover { color: var(--text); }
 
 /* Home usa cards más anchas que All Works */
-.case-grid--home { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.case-grid--home { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+@media (min-width: 640px) { .case-grid--home { grid-template-columns: repeat(2, 1fr); } }
+/* En el celular van los cuatro en una columna: con el 21/9 de los dos grandes
+   quedaban más bajos que la pareja y parecían los chicos. Acá todos van en
+   16/10. El !important le gana a la proporción que home.js pone en línea. */
+@media (max-width: 639px) {
+  .case-grid--home .case-card__media { aspect-ratio: 16 / 10 !important; }
+}
 
 .work-section__cta {
   display: flex;
@@ -199,20 +216,28 @@ main { overflow-x: clip; }
   margin-top: clamp(3rem, 7vw, 5rem);
 }
 
-/* --- Hero apilado (hasta 1199px) ------------------------------ */
-/* Abajo de 1200px el texto ocupa demasiado del ancho y la masa se le viene
-   encima. En vez de achicarla hasta que no se vea, se apila: la masa arriba
-   y el texto abajo, sobre negro. El alto manda sobre el ancho (min con svh)
-   para que la masa nunca empuje al texto fuera de pantalla. */
-@media (max-width: 1199px) {
+/* --- Hero apilado (hasta 1023px, y hasta 1199px en vertical) --- */
+/* En pantallas angostas el texto ocupa demasiado del ancho y la masa se le
+   viene encima. En vez de achicarla hasta que no se vea, se apila: la masa
+   arriba y el texto abajo, sobre negro. El alto manda sobre el ancho (min con
+   svh) para que la masa nunca empuje al texto fuera de pantalla.
+   Una tablet apaisada (1024–1199) tiene lugar para el armado de escritorio:
+   apilado, la masa quedaba chica, la mitad derecha vacía y el texto cortado
+   por el borde de la pantalla.
+   Un teléfono apaisado (menos de 500 px de alto) tampoco se apila: con el
+   texto empezando a media pantalla solo se veía "FEDE". */
+@media (max-width: 1023px) and (min-height: 501px),
+       (max-width: 1023px) and (orientation: portrait),
+       (max-width: 1199px) and (orientation: portrait) {
   .hero {
     /* El texto arranca pasada la mitad de la pantalla: la masa se queda con
        la mitad de arriba y el nombre entra limpio abajo. Lo que sobra sigue
        hacia abajo y se scrollea, a proposito.
-       El header mide 72px y ya empuja al hero, asi que se descuenta. */
-    min-height: calc(100svh - 72px);
+       El header (--header-h: 72px, 60px en el celular) ya empuja al hero,
+       asi que se descuenta. */
+    min-height: calc(100svh - var(--header-h));
     align-items: start;
-    padding-top: calc(50svh - 72px);
+    padding-top: calc(50svh - var(--header-h));
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
   }
 

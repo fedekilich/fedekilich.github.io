@@ -25,12 +25,18 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="modulepreload" href="assets/js/site.js">
 <link rel="modulepreload" href="data/i18n.js">
 <link rel="modulepreload" href="data/strings.js">
 <link rel="modulepreload" href="assets/js/ui.js">
+<link rel="modulepreload" href="data/variantes.js">
+<link rel="modulepreload" href="assets/js/analytics.js">
+<!-- Los datos se piden ya, en paralelo con los módulos, y no al final
+     de la cadena de imports -->
+<link rel="preload" href="data/cases.json" as="fetch" crossorigin>
+<link rel="preload" href="data/tags.json" as="fetch" crossorigin>
 
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/all-work.css">
@@ -80,6 +86,7 @@
     <!-- Los filtros salen de los tags que se repiten en más de un caso -->
     <div class="filters" id="filters" role="group" data-i18n-aria-label="all.filterLabel" aria-label="Filtrar por tag"></div>
 
+    <p class="u-visually-hidden" id="all-count" role="status"></p>
     <div class="case-grid" id="all-cases"></div>
     <p class="all-work__empty" id="all-empty" data-i18n="all.empty" hidden>No hay casos con ese tag.</p>
   </section>

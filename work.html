@@ -23,13 +23,18 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Barlow y Barlow Condensed solo las usan las muestras tipográficas de un caso -->
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;800&amp;family=Barlow:wght@400&amp;family=Barlow+Condensed:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="modulepreload" href="assets/js/site.js">
 <link rel="modulepreload" href="data/i18n.js">
 <link rel="modulepreload" href="data/strings.js">
 <link rel="modulepreload" href="assets/js/ui.js">
+<link rel="modulepreload" href="data/variantes.js">
+<link rel="modulepreload" href="assets/js/analytics.js">
+<!-- Los datos se piden ya, en paralelo con los módulos, y no al final
+     de la cadena de imports -->
+<link rel="preload" href="data/cases.json" as="fetch" crossorigin>
+<link rel="preload" href="data/tags.json" as="fetch" crossorigin>
 
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/detail.css">
@@ -133,7 +138,7 @@
 
 <!-- Visor de imágenes ampliadas (ítems con zoom: true) -->
 <dialog class="lb" id="lightbox" data-i18n-aria-label="work.zoomDialog" aria-label="Imagen ampliada">
-  <img class="lb__img" src="" alt="">
+  <img class="lb__img" alt="">
   <button type="button" class="lb__close" data-i18n-aria-label="work.close" aria-label="Cerrar">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg>
   </button>

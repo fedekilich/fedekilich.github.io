@@ -10,23 +10,20 @@
   --line-track: #23233a;
   --text-soft: #cfcfe8;
   --muted: #7c7ca0;
-  --muted-dim: #565676;
-  --accent: #5555ff;
+  --accent: var(--lab);
   --header-bg: rgba(10, 10, 20, 0.82);
+  --header-nav-bg: var(--header-bg);
   --ph-bg: linear-gradient(140deg, #161629 0%, #0c0c18 100%);
 
-  /* Acentos propios del Lab */
-  --lab-eyebrow: #b565ff;
+  /* Acento propio del Lab */
   --lab-caret: #4dff88;
 
-  background-image: radial-gradient(90% 55% at 50% 0%, rgba(85, 85, 255, 0.12) 0%, transparent 70%);
+  background-image: radial-gradient(90% 55% at 50% 0%, color-mix(in srgb, var(--lab) 12%, transparent) 0%, transparent 70%);
   background-repeat: no-repeat;
 }
 
-/* El eyebrow del Lab se separa del acento azul */
-.theme-lab .eyebrow { color: var(--lab-eyebrow); }
-
-.theme-lab .wordmark { font-size: 1.05rem; }
+/* Sobre el azul van letras oscuras: en blanco no alcanzan el contraste */
+.theme-lab ::selection { color: var(--on-accent); }
 
 /* Ya estamos en la sección: el subrayado queda dibujado, no espera al hover */
 .theme-lab .site-nav__link--lab {
@@ -256,8 +253,9 @@
    la superficie es lisa e invisible. El esmerilado es una superficie rugosa,
    y se arma con cuatro capas:
      1. grano quieto, que es lo que hace que se lea una superficie;
-     2. pérdida de transmisión (menos saturación y contraste, velo claro),
-        porque el vidrio no transmite perfecto;
+     2. pérdida de transmisión (menos saturación y contraste), porque el
+        vidrio no transmite perfecto. El velo claro está en 0: aclaraba el
+        fondo y los textos se perdían;
      3. un reflejo especular amplio y suave, la luz del ambiente en la cara;
      4. el desenfoque, que pasa a ser un ingrediente más.
 
@@ -276,9 +274,9 @@
   --frost-blur: 11px; /* solo el respaldo, si se saca el filtro */
   --frost-sat: 0.96;
   --frost-contrast: 0.98;
-  --frost-film: 0.045;
+  --frost-film: 0; /* con velo claro los textos chicos pierden contraste */
   --frost-dim: 0.42;
-  --frost-grain: 0.18;
+  --frost-grain: 0.08;
   --frost-escala: 1.15;
 
   position: fixed;
@@ -360,6 +358,10 @@
   z-index: 1;
 }
 
+/* La intro pasa por encima de la parte clara del video: va en el gris claro
+   del Lab, que con el --muted de las otras páginas se perdía */
+.theme-lab .page-hero__intro { color: var(--text-soft); }
+
 .lab-soon {
   min-height: clamp(260px, 44vh, 440px);
   display: grid;
@@ -383,7 +385,17 @@
      del mismo acento que lo hace leer como encendido */
   text-shadow:
     0 2px 18px rgba(10, 10, 20, 0.85),
-    0 0 42px rgba(85, 85, 255, 0.45);
+    0 0 42px color-mix(in srgb, var(--lab) 45%, transparent);
+}
+
+/* En el celular la palabra casi llena el ancho del contenido. "Próximamente"
+   mide 5,75 em en Big Shoulders 900: con 5,9 queda un respiro a los lados.
+   "Coming soon" es más corta y entra sobrada. */
+@media (max-width: 767px) {
+  .lab-soon__label {
+    padding-inline: 0;
+    font-size: min(calc((100vw - 2 * var(--shell-pad)) / 5.9), 5.5rem);
+  }
 }
 
 /* El Próximamente hace glitch cada tanto, con el mismo vocabulario que el

@@ -7,6 +7,15 @@
 .contact__list {
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
+}
+
+/* Con el texto muy agrandado la fila no entra: el valor baja debajo del label
+   y el label parte línea. Se mide en em, así que solo se activa cuando la
+   letra es grande para el ancho; a tamaño normal no pasa en ningún teléfono. */
+@container (max-width: 16em) {
+  .contact__row,
+  .contact__label { flex-wrap: wrap; }
 }
 
 /* Email, WhatsApp y LinkedIn comparten la misma fila: label a la izquierda, valor a la derecha */
@@ -30,9 +39,12 @@
   font-family: var(--font-body);
   font-size: inherit;
   line-height: inherit;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, scale 160ms var(--ease-out);
 }
-.contact__row:hover { background: var(--surface); }
+.contact__row:active { scale: 0.98; }
+@media (hover: hover) and (pointer: fine) {
+  .contact__row:hover { background: var(--surface); }
+}
 .contact__row--last { border-bottom: 1px solid var(--line); }
 
 button.contact__row { cursor: pointer; }
@@ -48,12 +60,17 @@ button.contact__row { cursor: pointer; }
 }
 
 .contact__value {
+  min-width: 0;
   font-size: clamp(0.9rem, 1.6vw, 1.05rem);
   color: var(--text);
+  /* Con el texto agrandado el mail no entra: se corta en vez de correr
+     la página de costado. A tamaño normal no cambia nada. */
+  overflow-wrap: anywhere;
 }
 
-/* Acción de cada fila (Copiar / Abrir chat / Ver perfil): aparece en hover o foco
-   de teclado. En pantallas táctiles no se muestra: no hay hover. */
+/* Acción de cada fila (Copiar / Abrir chat / Ver perfil): con mouse aparece en
+   hover o foco de teclado; en pantallas táctiles, donde no hay hover, queda
+   siempre a la vista: si no, nada avisa que tocar el mail lo copia. */
 .contact__hint {
   color: var(--accent);
   opacity: 0;
@@ -64,6 +81,9 @@ button.contact__row { cursor: pointer; }
   .contact__row:hover .contact__hint { opacity: 1; }
 }
 .contact__row:focus-visible .contact__hint { opacity: 1; }
+@media (hover: none) {
+  .contact__hint { opacity: 1; }
+}
 /* Mientras se ve "· Copiado", se oculta "· Copiar" para no duplicar */
 .contact__row:has(.contact__status.is-shown) .contact__hint { display: none; }
 
@@ -79,8 +99,8 @@ button.contact__row { cursor: pointer; }
 }
 
 .contact__based {
-  font-size: 0.72rem;
+  font-size: var(--fs-small);
   letter-spacing: 0.05em;
-  color: var(--muted-dim);
+  color: var(--muted);
   margin: 2.25rem 0 0;
 }

@@ -1,7 +1,7 @@
 // Detalle de caso — se resuelve con ?case=<id>; sin parámetro cae al primero.
 
 import { t, pick } from "../../data/i18n.js";
-import { initSite, getLang, onLangChange, loadCases, loadTags, tagLabel, queryParam, setCanonical } from "./site.js";
+import { initSite, getLang, onLangChange, loadCases, loadTags, tagLabel, queryParam, setCanonical, cargaFallida, avisoDeCarga } from "./site.js";
 import { el, mediaPlaceholder, mediaItem, mediaCover, setSource } from "./ui.js";
 
 const notFoundEl = document.getElementById("not-found");
@@ -155,6 +155,11 @@ function textBlock(block, lang) {
   return section;
 }
 
+/* En el celular la imagen ya ocupa todo el ancho y el visor la mostraba casi
+   del mismo tamaño: ahí no se ofrece ampliar, se pellizca como cualquier
+   página. Al cruzar el corte (rotar la tablet) el caso se vuelve a armar. */
+const phone = matchMedia("(max-width: 767px)");
+
 function imageItem(item, lang) {
   const img = document.createElement("img");
   setSource(img, item.src);
@@ -162,7 +167,7 @@ function imageItem(item, lang) {
   img.loading = "lazy";
   img.decoding = "async";
 
-  if (!item.zoom) {
+  if (!item.zoom || phone.matches) {
     img.className = item.transparent ? "piece piece--clear rv" : "piece rv";
     if (item.shadow) img.classList.add("is-sh");
     return img;
@@ -205,6 +210,8 @@ function videoItem(item, lang) {
   if (item.duration) link.append(el("span", "vid__dur", item.duration));
 
   link.addEventListener("click", (event) => {
+    // Con Cmd, Ctrl o Shift se respeta el link: YouTube en otra pestaña o ventana
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     const frame = document.createElement("iframe");
     frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.id)}?autoplay=1&rel=0`;
@@ -253,6 +260,27 @@ function pieceItem(item, lang) {
   return node;
 }
 
+/* Cada imagen de una fila pide el ancho de su columna, no el de la pantalla.
+   Si las columnas no son una lista de `fr` o un repeat(), se deja como está. */
+function sizeRow(node, row) {
+  const count = columnCount(row.columns);
+  const parts = /^repeat\(/.test(row.columns) ? Array(count).fill(1) : ratios(row.columns);
+  if (count < 2 || parts.length !== node.children.length || !parts.every((n) => n > 0)) return;
+  if (!/^repeat\(|^[\d.\sfr]+$/.test(row.columns)) return;
+
+  [...node.children].forEach((child, i) => {
+    sizeImages(child, parts[i] / sum(parts));
+  });
+}
+
+// `share` es la fracción del ancho de pantalla que ocupa la pieza en desktop
+function sizeImages(node, share) {
+  const images = node.tagName === "IMG" ? [node] : node.querySelectorAll("img");
+  images.forEach((img) => {
+    if (img.sizes) img.sizes = `auto, (max-width: 767px) 90vw, ${Math.ceil(share * 100)}vw`;
+  });
+}
+
 function pieceRow(row, lang) {
   const node = el("div", "row");
   node.style.setProperty("--cols", row.columns);
@@ -275,6 +303,7 @@ function pieceRow(row, lang) {
     if (row.position) node.style.setProperty("--pos", row.position);
   }
   row.items.forEach((item) => node.append(pieceItem(item, lang)));
+  sizeRow(node, row);
 
   if (row.equalHeight) {
     ratios(row.columns).forEach((ratio, i) => {
@@ -768,6 +797,7 @@ function mosaicModule(item, lang) {
       img.style.setProperty("--span", entry.span);
     }
     node.append(img);
+    sizeImages(img, (entry.span || 1) / item.columns);
   });
   return node;
 }
@@ -933,6 +963,7 @@ function feedModule(item, lang) {
   node.style.setProperty("--n", item.columns);
   if (item.maxWidth) node.style.setProperty("--feed-max", len(item.maxWidth));
   item.items.forEach((entry, i) => node.append(reveal(plainImage(entry, lang), (i % item.columns) + 1)));
+  sizeImages(node, 1 / item.columns);
   return node;
 }
 
@@ -1141,7 +1172,13 @@ function renderSections(kase, lang) {
       return;
     }
     if (item.kind === "credit") {
-      parts.push(creditLine(item, lang));
+      // El crédito va al margen del bloque que acredita; suelto, como línea propia
+      const previous = parts[parts.length - 1];
+      if (previous?.classList.contains("tb")) {
+        previous.append(el("p", "tb__aside rv", pick(item.text, lang)));
+      } else {
+        parts.push(creditLine(item, lang));
+      }
       return;
     }
     if (item.numbered !== false) number += 1;
@@ -1151,6 +1188,29 @@ function renderSections(kase, lang) {
   if (kase.result) parts.push(resultBlock(kase.result, lang));
   if (kase.closingQuote) parts.push(closingBlock(kase.closingQuote, lang));
   nodes.body.replaceChildren(...parts);
+  prioritize(nodes.body);
+  skipRevealInView();
+}
+
+/* El revelado al scrollear (detail.css) depende de la posición: lo que ya está
+   en la primera pantalla al abrir el caso quedaba a medio fundir. Se marca para
+   que aparezca directo. */
+function skipRevealInView() {
+  requestAnimationFrame(() => {
+    const limit = window.innerHeight;
+    nodes.body.querySelectorAll(".rv, .collage__phone").forEach((node) => {
+      if (node.getBoundingClientRect().top < limit) node.classList.add("rv--ya");
+    });
+  });
+}
+
+/* La primera imagen del caso es lo más grande que se ve al entrar: no se
+   difiere y se pide antes que el resto. */
+function prioritize(container) {
+  const first = container.querySelector("img");
+  if (!first) return;
+  first.loading = "eager";
+  first.fetchPriority = "high";
 }
 
 function setFormat(sectioned) {
@@ -1176,7 +1236,7 @@ function openZoom(button, img) {
 // Se cierra con la cruz, con un clic en cualquier parte o con Escape (nativo).
 lightbox.addEventListener("click", () => lightbox.close());
 lightbox.addEventListener("close", () => {
-  lightboxImg.src = "";
+  lightboxImg.removeAttribute("src");
   document.documentElement.style.overflow = "";
   if (zoomOrigin && zoomOrigin.isConnected) zoomOrigin.focus();
   zoomOrigin = null;
@@ -1187,7 +1247,8 @@ function render() {
   // Antes de que lleguen los datos no hay nada que decidir
   if (!loaded) return;
 
-  const wanted = queryParam("case") || cases[0]?.id;
+  // work/<id>/ trae el caso en <body data-case>; work.html?case=<id> sigue andando
+  const wanted = document.body.dataset.case || queryParam("case") || cases[0]?.id;
   const index = cases.findIndex((kase) => kase.id === wanted);
 
   if (index === -1) {
@@ -1205,7 +1266,7 @@ function render() {
   const title = pick(kase.title, lang);
 
   document.title = `${title} - Fede Kilich`;
-  setCanonical(`work.html?case=${encodeURIComponent(kase.id)}`);
+  setCanonical(`work/${encodeURIComponent(kase.id)}/`);
 
   const client = pick(kase.client, lang);
   nodes.client.textContent = client;
@@ -1224,7 +1285,7 @@ function render() {
     nodes.title.textContent = title;
   }
 
-  nodes.next.href = `work.html?case=${encodeURIComponent(next.id)}`;
+  nodes.next.href = `work/${encodeURIComponent(next.id)}/`;
   nodes.nextTitle.textContent = pick(next.title, lang);
 
   const sectioned = Array.isArray(kase.flow) || Array.isArray(kase.sections);
@@ -1244,6 +1305,7 @@ function render() {
       ? mediaCover({ src: kase.coverImage, alt: title, focus: kase.coverFocus })
       : mediaPlaceholder({ name: title, label: t("media.imagePending", lang) })
   );
+  prioritize(nodes.cover);
 
   nodes.factClient.textContent = client || "—";
   nodes.factRole.textContent = pick(kase.role, lang) || "—";
@@ -1263,8 +1325,23 @@ function render() {
 
 initSite();
 onLangChange(render);
+phone.addEventListener("change", render);
+
+/* El navegador baja una tipografía recién cuando algo la usa, y el título
+   del caso aparece con los datos. Sin esto se dibujaba con la letra de
+   respaldo y al llegar Big Shoulders cambiaba de alto y corría todo lo de
+   abajo. Se pide ahora, en paralelo con cases.json. */
+if (document.fonts) document.fonts.load('900 1em "Big Shoulders Display"').catch(() => {});
 
 Promise.all([loadCases(), loadTags()]).then(([all]) => {
+  // Sin datos no es que el caso no exista: va el aviso para reintentar en el
+  // lugar de "No encontramos ese caso"
+  if (cargaFallida()) {
+    notFoundEl.hidden = true;
+    articleEl.hidden = true;
+    notFoundEl.before(avisoDeCarga());
+    return;
+  }
   cases = all;
   loaded = true;
   render();

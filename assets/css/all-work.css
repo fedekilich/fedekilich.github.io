@@ -2,6 +2,11 @@
    Fede Kilich — All Works
    ============================================================ */
 
+/* Las tarjetas llegan de cases.json después del primer pintado. Sin esto el
+   pie arranca dentro de la pantalla y salta cuando aparecen: con el main de
+   una pantalla de alto, el pie empieza fuera de vista y nada se mueve. */
+main { min-height: 100svh; }
+
 .all-work { padding-block: clamp(4rem, 10vw, 9rem); }
 
 .filters {
@@ -12,6 +17,7 @@
 }
 
 .filter {
+  position: relative;
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
   letter-spacing: 0.14em;
@@ -22,9 +28,25 @@
   border-radius: 999px;
   padding: 0.45rem 0.9rem;
   cursor: pointer;
-  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease,
+    scale 160ms var(--ease-out);
 }
-.filter:hover { color: var(--text); border-color: var(--muted); }
+.filter:active { scale: 0.97; }
+/* Área de toque de 44px sin agrandar la píldora */
+.filter::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+/* Con el dedo la píldora mide menos: se agranda el área y se separan las filas
+   para que no se pisen */
+@media (pointer: coarse) {
+  .filters { row-gap: 1rem; }
+  .filter::before { inset: -9px 0; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .filter:hover { color: var(--text); border-color: var(--muted); }
+}
 
 .filter[aria-pressed="true"] {
   color: var(--bg);
@@ -34,6 +56,6 @@
 
 .all-work__empty {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
 }
 .all-work__empty[hidden] { display: none; }

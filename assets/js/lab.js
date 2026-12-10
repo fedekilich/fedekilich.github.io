@@ -39,14 +39,24 @@ function render() {
   grid.replaceChildren(...items.map((item) => labCard(item, lang)));
 }
 
-/* El video del "Próximamente" es decorativo: si el sistema pide menos
-   movimiento se queda en el poster. */
-function calmarVideo() {
+/* El video del "Próximamente" es decorativo y va detrás de un filtro que se
+   recalcula cuadro a cuadro: solo se reproduce en pantallas grandes y si el
+   sistema no pide menos movimiento. Si no, queda el poster, que no se baja
+   nada más (en el HTML va con preload="none" y sin autoplay). */
+function manejarVideo() {
   const video = document.querySelector(".lab-bg__video");
   if (!video) return;
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  video.removeAttribute("autoplay");
-  video.pause();
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const chica = window.matchMedia("(max-width: 767px)");
+
+  const decidir = () => {
+    if (quieto.matches || chica.matches) video.pause();
+    else video.play().catch(() => {});
+  };
+
+  quieto.addEventListener("change", decidir);
+  chica.addEventListener("change", decidir);
+  decidir();
 }
 
 /* Las copias del glitch salen de data-text, así que tiene que seguir al
@@ -60,14 +70,17 @@ function sincronizarGlitch() {
 
 initSite();
 initLabGlitch();
-calmarVideo();
+manejarVideo();
 sincronizarGlitch();
 onLangChange(() => {
   render();
   sincronizarGlitch();
 });
 
-loadLabItems().then((all) => {
-  items = all;
-  render();
-});
+// Con la grilla comentada en lab.html no hay nada que pedir
+if (grid) {
+  loadLabItems().then((all) => {
+    items = all;
+    render();
+  });
+}

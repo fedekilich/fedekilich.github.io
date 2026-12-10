@@ -12,12 +12,16 @@
   --text: #f0f0f0;
   --text-soft: #cfcfcf;
   --muted: #8c8c8c;
-  --muted-dim: #666;
   --accent: #fa4659;
   /* Acento de la sección Lab (mutación intencional) */
-  --lab: #5555ff;
+  /* Único lugar donde se define ese azul: todo lo azul del sitio sale de acá */
+  --lab: #6e6eff;
+  /* Texto apoyado sobre un fondo de acento */
+  --on-accent: #0e0e0e;
 
   --header-bg: rgba(14, 14, 14, 0.82);
+  /* El menú va casi opaco: sobre las franjas claras de un caso se lavaba */
+  --header-nav-bg: rgba(14, 14, 14, 0.96);
 
   /* Fondo de los bloques de media todavía sin material real */
   --ph-bg:
@@ -25,19 +29,30 @@
     linear-gradient(140deg, #1a1a1a 0%, #0f0f0f 100%);
 
   --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Grilla del sitio */
   --shell-max: 1440px;
   --shell-pad: clamp(1.25rem, 5vw, 5rem);
 
-  /* Escalas tipográficas recurrentes */
+  /* Escalas tipográficas recurrentes. Un tamaño por función: si algo nuevo
+     no entra en ninguna, se suma acá con nombre, no como número suelto.
+     --fs-section es el de todo título de sección (Home, About, casos); los
+     títulos chicos de las franjas de color de Gobierno de la Ciudad son la
+     única variante, a propósito (detail.css, "Encabezado chico"). */
   --fs-display: clamp(1.9rem, 4.4vw, 3.5rem);
-  --fs-section: clamp(1.4rem, 3vw, 1.9rem);
-  --fs-nav: 0.75rem;
-  --fs-eyebrow: 0.7rem;
+  --fs-section: clamp(1.75rem, 4vw, 3rem);
+  --fs-small: 0.875rem;   /* texto secundario: bajadas, epígrafes, datos */
+  --fs-nav: 0.75rem;      /* navegación, botones, idioma */
+  --fs-eyebrow: 0.7rem;   /* rótulos en mayúsculas (tracking 0.22em; 0.14em en epígrafes de piezas) */
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Alto del header: en el celular, con el menú plegado, es una sola fila */
+  --header-h: 72px;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 60px; }
 }
 
 *,
@@ -50,6 +65,10 @@ html {
      que scrollea a una que no —o el momento en que llegan los datos y la página
      crece— cambia el ancho útil 15px y corre todo el contenido de costado. */
   scrollbar-gutter: stable;
+  /* El header queda fijo arriba: al tabular o saltar a un ancla, lo que
+     recibe el foco se ubica debajo de él y no tapado. --header-alto lo mide
+     site.js (en el teléfono el header ocupa dos filas). */
+  scroll-padding-top: calc(var(--header-alto, 72px) + 1rem);
 }
 
 body {
@@ -72,9 +91,14 @@ body {
 
 main { flex: 1 0 auto; }
 
-::selection { background: var(--accent); color: #fff; }
+/* Letras oscuras sobre el rojo, como "Saltar al contenido": blanco daba 3:1 */
+::selection { background: var(--accent); color: var(--on-accent); }
 
 img, video { max-width: 100%; display: block; }
+
+/* Proporción conocida de antemano (ui.js): la página no salta mientras carga.
+   Especificidad cero, así cualquier aspect-ratio de un módulo le gana. */
+:where(img[data-ar]) { aspect-ratio: auto var(--img-ar); }
 
 /* Una clase con display propio le gana a [hidden] si no forzamos */
 [hidden] { display: none !important; }
@@ -103,7 +127,7 @@ img, video { max-width: 100%; display: block; }
   z-index: 200;
   padding: 0.75rem 1.25rem;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-size: var(--fs-nav);
   text-transform: uppercase;
   letter-spacing: 0.16em;
@@ -142,14 +166,18 @@ img, video { max-width: 100%; display: block; }
   position: sticky;
   top: 0;
   z-index: 100;
-  min-height: 72px;
+  min-height: var(--header-h);
   display: flex;
   align-items: center;
-  background: var(--header-bg);
+  background: var(--header-nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
+
+/* Con el texto muy agrandado el header queda alto: site.js le pone esta clase
+   y deja de quedar fijo, para no tapar la pantalla */
+.site-header--suelto { position: relative; }
 
 .site-header__inner {
   display: flex;
@@ -211,13 +239,21 @@ img, video { max-width: 100%; display: block; }
   transition: transform 0.35s var(--ease-out);
 }
 
-.site-nav__link:hover { color: var(--text); }
 .site-nav__link[aria-current="page"] { color: var(--text); }
 
-.site-nav__link:not(.site-nav__link--lab):hover::after,
 .site-nav__link:not(.site-nav__link--lab)[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+/* Los hover van solo con mouse: en táctil quedan pegados después del toque */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__link:hover { color: var(--text); }
+
+  .site-nav__link:not(.site-nav__link--lab):hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 /* ─── Item "Lab" del nav ──────────────────────────────────────────────────
    El subrayado se dibuja con background en vez de ::after, para dejar los dos
@@ -231,10 +267,12 @@ img, video { max-width: 100%; display: block; }
   background-size: 0 1px;
   transition: background-size 0.35s var(--ease-out), color 0.25s ease;
 }
-.site-nav__link--lab:hover {
-  color: var(--lab);
-  background-position: 0 100%;
-  background-size: 100% 1px;
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__link--lab:hover {
+    color: var(--lab);
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
 }
 
 /* Glitch corto al entrar el hover — una sola pasada, 180ms.
@@ -296,11 +334,12 @@ img, video { max-width: 100%; display: block; }
 }
 
 .lang-toggle {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: var(--fs-nav);
   letter-spacing: 0.1em;
   background: none;
   border: 1px solid var(--line);
@@ -308,11 +347,174 @@ img, video { max-width: 100%; display: block; }
   padding: 0.3rem 0.75rem;
   color: var(--muted);
   cursor: pointer;
-  transition: border-color 0.25s ease;
+  transition: border-color 0.25s ease, scale 160ms var(--ease-out);
 }
-.lang-toggle:hover { border-color: var(--muted); }
+.lang-toggle:active { scale: 0.97; }
+/* Área de toque de 44px sin agrandar la píldora */
+.lang-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -11px -4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lang-toggle:hover { border-color: var(--muted); }
+}
 .lang-toggle__opt { color: var(--muted); transition: color 0.25s ease; }
 .lang-toggle__opt.is-active { color: var(--text); }
+
+/* --- Menú del celular ----------------------------------------- */
+/* Debajo de 768 px la navegación se pliega detrás de un botón y se abre a
+   pantalla completa. site.js arma el botón y le pone .has-menu al header:
+   sin JavaScript queda la navegación de siempre, en dos filas.
+   La misma <nav> es el panel: links, idioma, página actual y Lab son los de
+   escritorio, solo cambian de tamaño y de lugar. */
+.menu-toggle { display: none; }
+
+@media (max-width: 767px) {
+  .has-menu .wordmark { position: relative; z-index: 1; }
+
+  /* Tres líneas de puntas redondeadas, sin caja. El botón mide 44 px para el
+     toque; el margen negativo alinea las líneas con el borde del contenido.
+     Al abrir, la del medio se apaga y las otras dos se cruzan en una X. */
+  .has-menu .menu-toggle {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--text);
+    cursor: pointer;
+    transition: scale 160ms var(--ease-out);
+  }
+  .menu-toggle:active { scale: 0.94; }
+  .menu-toggle__bars,
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  /* La X se arma en dos tiempos: las líneas de arriba y abajo se juntan en la
+     del medio y recién ahí giran. Al cerrar, al revés: primero se enderezan y
+     después se separan. translate y rotate van por separado para darle a
+     cada tiempo su propia demora. La línea del medio se apaga justo cuando
+     las otras llegan a taparla, y vuelve cuando se separan. */
+  .menu-toggle__bars {
+    position: relative;
+    transition: background-color 0s linear 0.16s;
+  }
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    --curva-x: cubic-bezier(0.65, 0, 0.35, 1);
+    transition:
+      rotate 0.16s var(--curva-x),
+      translate 0.16s var(--curva-x) 0.16s;
+  }
+  .menu-toggle__bars::before { top: -7px; }
+  .menu-toggle__bars::after { top: 7px; }
+  .is-menu-open .menu-toggle__bars { background-color: transparent; }
+  .is-menu-open .menu-toggle__bars::before,
+  .is-menu-open .menu-toggle__bars::after {
+    transition:
+      translate 0.16s var(--curva-x),
+      rotate 0.2s var(--curva-x) 0.16s;
+  }
+  .is-menu-open .menu-toggle__bars::before { translate: 0 7px; rotate: 45deg; }
+  .is-menu-open .menu-toggle__bars::after { translate: 0 -7px; rotate: -45deg; }
+
+  /* Abierto, el header queda fijo arriba aunque en la página no lo sea (Lab,
+     texto agrandado), y sin el desenfoque: con backdrop-filter el panel fijo
+     quedaría encerrado en el alto del header */
+  .site-header.has-menu.is-menu-open {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .has-menu .site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: calc(var(--header-h) + 2.5rem) var(--shell-pad) max(2rem, env(safe-area-inset-bottom));
+    /* La línea del borde del header, que el panel taparía */
+    background:
+      linear-gradient(var(--line), var(--line)) 0 calc(var(--header-h) - 1px) / 100% 1px no-repeat,
+      var(--bg);
+    overflow-y: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .has-menu.is-menu-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+
+  /* Los links con el tamaño de los títulos de página */
+  .has-menu .site-nav__link {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(2.25rem, 7vw, 5.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    padding-block: 0.05em;
+  }
+  .has-menu .site-nav__link:not(.site-nav__link--lab)::after { height: 2px; }
+  .theme-lab .has-menu .site-nav__link--lab { background-size: 100% 2px; }
+
+  .has-menu .lang-toggle { margin-top: 2rem; }
+
+  /* Entrada escalonada al abrir; al cerrar salen todos juntos y rápido */
+  .has-menu .site-nav > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .has-menu.is-menu-open .site-nav > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.45s var(--ease-out) calc(60ms + var(--i, 0) * 45ms),
+      transform 0.45s var(--ease-out) calc(60ms + var(--i, 0) * 45ms);
+  }
+
+  /* Con el menú abierto la página de atrás no scrollea */
+  html.menu-abierto { overflow: hidden; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .has-menu .site-nav,
+  .has-menu .site-nav > *,
+  .has-menu.is-menu-open .site-nav > *,
+  .menu-toggle__bars,
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after,
+  .is-menu-open .menu-toggle__bars,
+  .is-menu-open .menu-toggle__bars::before,
+  .is-menu-open .menu-toggle__bars::after { transition: none; }
+  .has-menu .site-nav > * { transform: none; }
+}
 
 /* --- Footer --------------------------------------------------- */
 .site-footer {
@@ -348,7 +550,7 @@ img, video { max-width: 100%; display: block; }
 
 .site-footer__meta {
   font-size: var(--fs-eyebrow);
-  color: var(--muted-dim);
+  color: var(--muted);
 }
 
 /* --- Botón / link de acción ----------------------------------- */
@@ -357,7 +559,7 @@ img, video { max-width: 100%; display: block; }
   align-items: center;
   gap: 0.7rem;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: var(--fs-nav);
   text-transform: uppercase;
   letter-spacing: 0.16em;
   padding: 0.95rem 1.6rem;
@@ -366,21 +568,29 @@ img, video { max-width: 100%; display: block; }
   text-decoration: none;
   background: none;
   cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, scale 160ms var(--ease-out);
 }
-.btn-ghost:hover {
-  border-color: var(--accent);
-  background: var(--surface);
+.btn-ghost:active { scale: 0.97; }
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
 }
 
 /* --- Preferencia de movimiento reducido ----------------------- */
+/* Menos movimiento, no cero respuesta: nada se desplaza ni se repite, pero los
+   cambios de color y de opacidad siguen con un fundido corto. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-property: color, background-color, border-color, outline-color, fill, opacity !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
 }
@@ -422,8 +632,8 @@ img, video { max-width: 100%; display: block; }
   z-index: 1;
   text-align: center;
   padding: 1.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -460,21 +670,23 @@ img, video { max-width: 100%; display: block; }
   color: inherit;
 }
 .case-card__media { aspect-ratio: 4 / 3; }
-.case-card:hover .media-ph { border-color: var(--accent); }
-.case-card:hover .case-card__title { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .case-card:hover .media-ph { border-color: var(--accent); }
+  .case-card:hover .case-card__title { color: var(--accent); }
+}
+/* Con el mouse encima, la imagen se acerca apenas: la tarjeta responde con
+   algo más que el color. Recortada por el overflow de .media-ph. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-card .media-ph__img { transition: transform 0.6s var(--ease-out); }
+  .case-card:hover .media-ph__img { transform: scale(1.03); }
+}
 
 .case-card__meta {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   margin-top: 1.25rem;
-}
-.case-card__client {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 .case-card__title {
   font-family: var(--font-display);
@@ -482,18 +694,27 @@ img, video { max-width: 100%; display: block; }
   text-transform: uppercase;
   letter-spacing: -0.01em;
   font-size: clamp(1.4rem, 2.6vw, 2.25rem);
-  margin: 0.35rem 0 0;
+  /* Es un h3 y no un .display: sin esto hereda el 1.7 del texto corrido y, si el
+     título ocupa dos líneas, se abre un hueco enorme entre ellas */
+  line-height: 1.1;
+  margin: 0;
+  /* Reparte los renglones parejos: sin esto "GOBIERNO DE LA CIUDAD ·" quedaba
+     con el punto colgado al final y "COVID-19" solo abajo */
+  text-wrap: balance;
   transition: color 0.25s ease;
 }
+/* Evita que la última línea de un párrafo quede con una sola palabra */
+p, li { text-wrap: pretty; }
+
 .case-card__line {
-  font-size: 0.85rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   margin: 0.5rem 0 0;
   max-width: 46ch;
 }
 .case-card__index {
   font-size: var(--fs-eyebrow);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -507,7 +728,7 @@ img, video { max-width: 100%; display: block; }
   padding: 0;
 }
 .tag {
-  font-size: 0.66rem;
+  font-size: var(--fs-eyebrow);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -522,10 +743,17 @@ img, video { max-width: 100%; display: block; }
   text-align: center;
 }
 .not-found__title {
-  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-size: var(--fs-section);
   margin: 0;
 }
 .not-found .btn-ghost { margin-top: 2rem; }
+
+/* Aviso de carga fallida (site.js): el mismo armado, en el lugar del
+   contenido que no llegó. Dentro de una grilla ocupa todas las columnas. */
+.load-error {
+  grid-column: 1 / -1;
+  padding-block: 3rem;
+}
 
 /* Variante angosta del contenedor (Contact) */
 .shell--narrow { max-width: 40rem; }

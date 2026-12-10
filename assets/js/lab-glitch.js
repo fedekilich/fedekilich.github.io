@@ -35,9 +35,15 @@ function glitch() {
       el.setAttribute("tabindex", "-1");
       el.setAttribute("aria-hidden", "true");
     });
-    // Son 6 copias de la pantalla: si cada una arranca el video, el glitch
-    // compite con media docena de reproducciones. Se quedan en el poster.
-    clon.querySelectorAll("video").forEach((el) => el.removeAttribute("autoplay"));
+    // Son 6 copias de la pantalla: media docena de videos es mucho para 320ms.
+    // En las copias va el poster, con la misma clase para que se vea igual.
+    clon.querySelectorAll("video").forEach((el) => {
+      const quieto = document.createElement("img");
+      quieto.className = el.className;
+      quieto.src = el.poster;
+      quieto.alt = "";
+      el.replaceWith(quieto);
+    });
     clon.classList.remove("is-glitching");
     clon.style.transform = `translateY(${desplazamiento}px)`;
     return clon;
@@ -82,8 +88,18 @@ function glitch() {
   }, GLITCH_MS);
 }
 
-/** Encadena el glitch al corte de color. No hace nada si se pidió menos movimiento. */
+/** Encadena el glitch al corte de color. No hace nada si se pidió menos
+    movimiento, ni si el Lab ya se vio en esta visita (lab.html ya sacó el
+    corte, con la misma marca). */
 export function initLabGlitch() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  setTimeout(glitch, CUT_MS);
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (quieto.matches) return;
+  if (document.documentElement.hasAttribute("data-lab-visto")) return;
+  try {
+    sessionStorage.setItem("fk-lab-visto", "1");
+  } catch (e) {
+    /* modo privado estricto: el corte vuelve a pasar en cada carga */
+  }
+  // Se vuelve a preguntar al disparar, por si la preferencia cambió recién
+  setTimeout(() => { if (!quieto.matches) glitch(); }, CUT_MS);
 }

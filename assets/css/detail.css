@@ -3,7 +3,13 @@
    Comparten estructura work.html (casos) y lab-work.html (experimentos).
    ============================================================ */
 
-.detail__head { padding-top: clamp(3rem, 8vw, 6rem); }
+/* El caso se arma con JS después del primer pintado. Sin esto el pie arranca
+   dentro de la pantalla y salta cuando llega el contenido: con el main de una
+   pantalla de alto, el pie empieza fuera de vista y nada se mueve. */
+main { min-height: 100svh; }
+
+/* Mismo arranque que All Work, Contact y Lab: 112 px bajo el header en escritorio */
+.detail__head { padding-top: clamp(3rem, 9vw, 7rem); }
 
 .detail__client { margin-bottom: 1rem; }
 
@@ -37,14 +43,14 @@
 
 .detail__facts dt {
   font-size: var(--fs-eyebrow);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.6rem;
 }
 
 .detail__facts dd {
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   color: var(--text-soft);
   line-height: 1.6;
   margin: 0;
@@ -147,6 +153,14 @@
 .detail__body {
   /* Separación común entre piezas */
   --gap: clamp(12px, 1.7vw, 24px);
+  /* Todo el texto del caso arranca en la columna 1, como el título, la ficha,
+     los títulos de sección y las imágenes. El relato ocupa 8 columnas y la
+     10–12 queda de margen para lo secundario: créditos, cifras. */
+  --main: 1 / span 8;
+  --aside: 10 / -1;
+  /* Los párrafos del caso son cortos: se leen como relato, no como texto de
+     soporte. 19 px en celular, 25 a 1280, 28 en pantallas grandes */
+  --relato: clamp(1.1875rem, 0.75rem + 1vw, 1.75rem);
 }
 
 /* --- Ficha técnica de la apertura ----------------------------- */
@@ -164,13 +178,13 @@
 
 .detail__sheet dt {
   font-size: var(--fs-eyebrow);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 0.6rem;
 }
 .detail__sheet dd {
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   color: var(--text-soft);
   line-height: 1.6;
   margin: 0;
@@ -196,25 +210,41 @@
 .ws .lk:hover,
 .detail__sheet .lk:hover { color: var(--accent); }
 
-/* --- Bloque de texto: etiqueta a la izquierda, texto a la derecha */
+/* --- Bloque de texto: rótulo arriba, relato debajo ------------ */
 .tb {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  row-gap: 1rem;
+  row-gap: clamp(1.25rem, 2.2vw, 2rem);
   padding-block: clamp(3rem, 7vw, 5.5rem);
   border-top: 1px solid var(--line);
 }
 .tb:first-child { margin-top: clamp(2.5rem, 6vw, 4rem); }
-.tb__label { grid-column: 1 / span 3; margin: 0; padding-top: 0.35em; }
-.tb__body { grid-column: 5 / -1; }
+.tb__label { grid-column: 1 / -1; margin: 0; }
+.tb__body { grid-column: var(--main); }
 .tb__body p {
-  max-width: 62ch;
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  color: var(--text-soft);
-  margin: 0 0 1.4em;
+  max-width: 30em;              /* ~60 caracteres por línea */
+  font-size: var(--relato);
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  color: var(--text);
+  margin: 0 0 1em;
 }
 .tb__body p:last-child { margin-bottom: 0; }
+
+/* Nota al margen: el crédito al equipo, al lado del texto que acredita */
+.tb__aside {
+  grid-column: var(--aside);
+  grid-row: 2;
+  align-self: start;
+  max-width: 30ch;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
 
 /* Línea de crédito al equipo: nota al pie del relato, sin etiqueta ni línea
    divisoria. El margen negativo le come parte del aire que deja el bloque de
@@ -227,7 +257,7 @@
 }
 .tb__credit {
   max-width: 62ch;
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--muted);
   margin: 0;
@@ -238,7 +268,9 @@
    sobre una franja clara de borde a borde, con sus propios tokens de color.
    La franja se pinta con el box-shadow y se recorta arriba y abajo. */
 .ws {
-  --band: #ebeae6;
+  /* El único fondo claro de los casos. Va así de claro para que el rojo de
+     marca llegue a 3:1 como texto grande sin tocar el color */
+  --band: #f6f5f2;
   --text: #141414;
   --text-soft: #2b2b29;
   --muted: #5b5b58;
@@ -251,6 +283,10 @@
 }
 /* Dos secciones seguidas son un solo tramo claro */
 .ws + .ws { padding-top: 0; }
+/* Entre dos franjas claras el redondeo de subpíxeles dejaba una línea oscura
+   de lado a lado, y el título siguiente quedaba colgado de ella. La segunda
+   franja se estira 1 px hacia arriba y tapa la costura. */
+.ws:not(.ws--dark) + .ws:not(.ws--dark) { clip-path: inset(-1px -100vmax 0); }
 .ws a { color: var(--text); }
 
 .ws__head {
@@ -264,11 +300,11 @@
 .ws__num {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.19rem, 1.8vw, 1.5rem);
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.ws__title { font-size: var(--fs-display); }
+.ws__title { font-size: var(--fs-section); min-width: 0; }
 
 .ws__intro {
   display: grid;
@@ -277,8 +313,8 @@
   margin: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
 }
 .ws__intro p {
-  grid-column: 5 / -1;
-  max-width: 62ch;
+  grid-column: var(--main);
+  max-width: 52ch;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   color: var(--text-soft);
   margin: 0;
@@ -384,6 +420,13 @@
 }
 .zoombtn:hover .zoombtn__icon,
 .zoombtn:focus-visible .zoombtn__icon { opacity: 1; }
+/* Sin hover no hay forma de descubrir que se amplía: queda a la vista */
+@media (hover: none) {
+  .zoombtn__icon { opacity: 0.8; }
+}
+.zoombtn { transition: scale 160ms var(--ease-out); }
+/* Va con `scale` y no con transform, que lo usa el revelado al scrollear */
+.zoombtn:active { scale: 0.99; }
 
 /* Visor a pantalla completa */
 .lb {
@@ -427,7 +470,9 @@
   cursor: pointer;
   transition: border-color 0.25s ease;
 }
-.lb__close:hover { border-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .lb__close:hover { border-color: var(--accent); }
+}
 
 /* --- Video (YouTube) ------------------------------------------ */
 .vid {
@@ -459,8 +504,8 @@
   justify-content: flex-end;
   padding: 14px;
   background: var(--ph-bg);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -496,34 +541,39 @@
   right: 12px;
   font-variant-numeric: tabular-nums;
 }
-.vid:hover img { transform: scale(1.03); }
-.vid:hover .vid__play { transform: scale(1.08); }
+@media (hover: hover) and (pointer: fine) {
+  .vid:hover img { transform: scale(1.03); }
+  .vid:hover .vid__play { transform: scale(1.08); }
+}
 
 /* --- Resultado ------------------------------------------------ */
 .res {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  row-gap: 3rem;
-  align-items: end;
+  row-gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
   padding-block: clamp(3rem, 7vw, 5.5rem);
   border-top: 1px solid var(--line);
 }
+/* Mismo armado que los bloques de texto: rótulo arriba, relato en la
+   columna principal y la cifra, si hay, en el margen */
 .res__text {
-  grid-column: 1 / span 7;
+  grid-column: var(--main);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
 }
 .res__text .eyebrow { margin: 0; }
 .res__lead {
-  max-width: 40ch;
-  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
-  color: var(--text-soft);
-  line-height: 1.45;
+  max-width: 30em;
+  font-size: var(--relato);
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  color: var(--text);
   margin: 0;
 }
-.res__num { grid-column: 9 / -1; }
+.res__num { grid-column: var(--aside); }
 .res__big {
   font-size: clamp(6rem, 16vw, 14rem);
   line-height: 0.9;
@@ -531,7 +581,7 @@
 }
 .res__cap {
   max-width: 28ch;
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   color: var(--muted);
   margin: 0.75rem 0 0;
 }
@@ -545,22 +595,28 @@
     .detail__body .rv {
       animation: detail-reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      /* Termina de aparecer cuando el bloque ya entró entero. Con `cover` un
+         texto largo seguía a medio fundir aun estando todo en pantalla */
+      animation-range: entry 0% entry 100%;
     }
     /* Escalonado: las piezas de una misma fila entran una después de otra */
-    .detail__body .rv--2 { animation-range: entry 8% cover 28%; }
-    .detail__body .rv--3 { animation-range: entry 16% cover 34%; }
-    .detail__body .rv--4 { animation-range: entry 24% cover 40%; }
+    .detail__body .rv--2 { animation-range: entry 8% entry 100%; }
+    .detail__body .rv--3 { animation-range: entry 16% entry 100%; }
+    .detail__body .rv--4 { animation-range: entry 24% entry 100%; }
+    /* Lo que ya estaba en la primera pantalla al abrir el caso no se anima
+       (work.js lo marca): sin esto arrancaba apagado */
+    .detail__body .rv.rv--ya,
+    .detail__body .collage__phone.rv--ya { animation: none; }
 
     /* Web: primero la laptop, después las tarjetas (la derecha más tarde)
        y al final el celular, que sube y se apoya sobre la grilla */
     .detail__body .collage__grid img:nth-child(even) {
-      animation-range: entry 12% cover 32%;
+      animation-range: entry 12% entry 100%;
     }
     .detail__body .collage__phone {
       animation: detail-phone linear both;
       animation-timeline: view();
-      animation-range: entry 30% cover 55%;
+      animation-range: entry 30% entry 100%;
     }
 
     /* La trama no aparece: se desplaza. El corrimiento es el alto del tile,
@@ -581,7 +637,8 @@
 }
 @keyframes detail-drift {
   from { background-position: center 0; }
-  to { background-position: center -189px; }
+  /* Un alto de tile: el SVG mide 104.875 × 189 */
+  to { background-position: center calc(var(--tile-w) * -1.80215); }
 }
 
 /* ============================================================
@@ -619,7 +676,7 @@
 }
 .fig__box img { width: 100%; }
 .fig figcaption {
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -667,7 +724,7 @@
   gap: 1.25rem;
 }
 .notes li {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
   padding-top: 1rem;
@@ -881,7 +938,7 @@
   margin: 0 0 0.5rem;
 }
 .prop__txt-body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
   margin: 0;
@@ -927,7 +984,7 @@
   margin: 0;
 }
 .el__txt {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
   margin: 0;
@@ -944,12 +1001,26 @@
   margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 .wsrow .eyebrow {
-  grid-column: 1 / span 3;
+  grid-column: 1 / -1;
   margin: 0;
-  padding-top: 0.35em;
+}
+/* Texto oscuro y el acento del caso como barrita: el rojo de Mammina daba 3.2:1
+   como texto chico sobre la franja clara. El color de marca no se toca */
+.ws .wsrow .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  color: var(--text);
+}
+.ws .wsrow .eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1.4em;
+  height: 2px;
+  background: var(--accent);
 }
 .wsrow__body {
-  grid-column: 5 / -1;
+  grid-column: var(--main);
   max-width: 62ch;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   margin: 0;
@@ -1023,10 +1094,13 @@
   line-height: 1.02;
   text-transform: uppercase;
   margin: 0;
+  /* Comilla colgada: queda por fuera del margen y las letras se alinean con
+     el texto de arriba */
+  text-indent: -0.3em;
 }
 .quote .q { color: var(--accent); }
 .quote footer {
-  font-size: 0.875rem;
+  font-size: var(--fs-small);
   color: var(--muted);
 }
 .quote footer strong {
@@ -1034,9 +1108,9 @@
   font-weight: 600;
 }
 
-.res--quote { align-items: start; }
-.res--quote .res__text { grid-column: 1 / span 4; }
-.res__quote { grid-column: 6 / -1; }
+/* Las citas arrancan en la columna 1, debajo del relato: en AMA las dos de
+   Alexander quedan una abajo de la otra */
+.res__quote { grid-column: 1 / span 10; }
 
 .closing {
   display: grid;
@@ -1045,7 +1119,7 @@
   padding-block: clamp(3rem, 7vw, 5.5rem);
   border-top: 1px solid var(--line);
 }
-.closing .quote { grid-column: 2 / span 10; }
+.closing .quote { grid-column: 1 / span 10; }
 .closing .quote p { font-size: clamp(2.2rem, 5.4vw, 5rem); }
 
 /* --- Logos sobre cajas de color ------------------------------- */
@@ -1145,7 +1219,7 @@
   margin: 0 0 0.5rem;
 }
 .trama__body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
   margin: 0;
@@ -1165,8 +1239,9 @@
 /* La trama de ØX se repite de borde a borde del bloque: el motivo es el fondo,
    y su repetición es la del original (la fila de abajo, corrida medio tile) */
 .ptile {
+  --tile-w: clamp(70px, 7vw, 105px);
   height: clamp(160px, 20vw, 300px);
-  background-size: clamp(70px, 7vw, 105px) auto;
+  background-size: var(--tile-w) auto;
   background-position: center;
 }
 
@@ -1279,7 +1354,7 @@
   margin: 0 0 0.5rem;
 }
 .wsnote__body {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.5;
   color: var(--muted);
   margin: 0;
@@ -1364,7 +1439,7 @@
 .detail__note {
   margin: 2rem 0 0;
   max-width: 68ch;
-  font-size: 0.82rem;
+  font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -1376,7 +1451,10 @@
 /* A todo el ancho de la pantalla, sin redondeo */
 .detail__hero--bleed {
   width: 100vw;
-  margin-left: calc(50% - 50vw);
+  /* Centrada sobre la columna: con barra de scroll visible, 100vw sobra lo
+     mismo de cada lado en vez de correrse hacia la izquierda */
+  margin-left: 50%;
+  translate: -50% 0;
 }
 .detail__hero--bleed img { border-radius: 0; }
 /* La apertura ya separa: el bloque de texto que sigue no repite la línea */
@@ -1386,7 +1464,6 @@
 }
 
 /* --- Franja clara y franja oscura ----------------------------- */
-.ws--light { --band: #f3f3f3; }
 .ws--dark {
   --band: transparent;
   --text: #f0f0f0;
@@ -1415,7 +1492,7 @@
   letter-spacing: 0.02em;
 }
 .ws--light > .ws__head .ws__num,
-.ws--dark > .ws__head .ws__num { font-size: clamp(1rem, 1.25vw, 1.13rem); }
+.ws--dark > .ws__head .ws__num { font-size: 1.19rem; }
 
 /* Las piezas se apoyan en la franja: sin marco y con el borde redondeado */
 .ws--light .piece,
@@ -1481,7 +1558,7 @@
 .icblock__cap {
   margin: 0 0 clamp(1.25rem, 2.5vw, 2.25rem);
   font-size: var(--fs-eyebrow);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -1513,27 +1590,38 @@
 .nums__lab {
   margin: 0.6rem 0 0;
   max-width: 18ch;
-  font-size: 0.92rem;
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--text-soft);
 }
 .nums__src {
   margin: 0.35rem 0 0;
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   letter-spacing: 0.04em;
-  color: var(--muted-dim);
+  color: var(--muted);
 }
 
-@media (max-width: 760px) {
+/* Con el texto muy agrandado, una palabra larga a tamaño de muestra
+   ("Zahnarztpraxis", "+500", "Merchandising") parte línea dentro de su módulo
+   en vez de correr la página de costado. A tamaño normal entran y no cambia nada. */
+.ws__title,
+.type__sample,
+.nums__big,
+.rac__word,
+.sw__name,
+.el__cap,
+.el__txt { overflow-wrap: break-word; }
+
+@media (max-width: 767px) {
   .detail__sheet > div { grid-column: span 6; }
   .detail__sheet > .is-wide { grid-column: 1 / -1; }
 
   .tb__label,
   .tb__body,
+  .tb__aside,
   .ws__intro p,
   .res__text,
-  .res--quote .res__text,
   .res__num,
   .res__quote,
   .closing .quote,
@@ -1543,6 +1631,8 @@
   .prop__bar,
   .wsrow .eyebrow,
   .wsrow__body { grid-column: 1 / -1; }
+  /* Apilado, la nota al margen va debajo del relato */
+  .tb__aside { grid-row: auto; }
 
   .ws__head { flex-wrap: wrap; gap: 0.5rem 1rem; }
 
@@ -1607,7 +1697,9 @@
   .trama__imgs { grid-column: 1 / -1; }
 
   .wstrip { width: 100%; }
-  .pal { grid-template-columns: 1fr 1fr; }
+  /* minmax(0, …): con el texto agrandado los nombres de color parten línea
+     dentro de su muestra en vez de ensanchar la grilla */
+  .pal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sw--main {
     grid-column: 1 / -1;
     grid-row: auto;

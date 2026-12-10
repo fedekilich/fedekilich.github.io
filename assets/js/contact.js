@@ -6,6 +6,7 @@ import { initSite, getLang } from "./site.js";
 const button = document.getElementById("copy-email");
 const status = document.getElementById("copy-status");
 const value = document.getElementById("email-value");
+const announce = document.getElementById("copy-announce");
 
 let hideTimer;
 
@@ -40,11 +41,22 @@ async function handleCopy() {
   const copied = await copyToClipboard(email);
 
   // El diseño confirma siempre; acá distinguimos para no mentirle al usuario
-  status.textContent = t(copied ? "contact.copied" : "contact.copyFail", getLang());
+  const message = t(copied ? "contact.copied" : "contact.copyFail", getLang());
+  status.textContent = message;
   status.classList.add("is-shown");
 
+  // Vaciar y volver a escribir: así una segunda copia también se anuncia.
+  // El aviso va sin el "·" que separa visualmente.
+  if (announce) {
+    announce.textContent = "";
+    setTimeout(() => {
+      announce.textContent = message.replace(/^·\s*/, "");
+    }, 50);
+  }
+
   clearTimeout(hideTimer);
-  hideTimer = setTimeout(() => status.classList.remove("is-shown"), 1300);
+  // Se queda 2,2 s y se desvanece en otro 1,1 s: con 1,3 s alcanzaba a no leerse
+  hideTimer = setTimeout(() => status.classList.remove("is-shown"), 2200);
 }
 
 initSite();

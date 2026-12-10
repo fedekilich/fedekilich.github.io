@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="modulepreload" href="assets/js/site.js">
 <link rel="modulepreload" href="data/i18n.js">
@@ -39,6 +39,17 @@
 <body class="theme-lab">
 
 <div class="lab-cut" aria-hidden="true"></div>
+<script>
+  /* El corte azul y el glitch de entrada van solo la primera vez por visita.
+     Corre acá, antes de que se pinte la página, para que el corte no llegue
+     a destellar; lab-glitch.js lee la misma marca y anota la primera vez. */
+  try {
+    if (sessionStorage.getItem("fk-lab-visto")) {
+      document.documentElement.setAttribute("data-lab-visto", "");
+      document.currentScript.previousElementSibling.remove();
+    }
+  } catch (e) { /* sin sessionStorage: el corte va siempre, como antes */ }
+</script>
 
 <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
 
@@ -46,9 +57,8 @@
 <div class="lab-stage">
 
   <!-- Fondo de toda la página: el mismo video del hero detrás de un vidrio
-       esmerilado, con la misma lista de fuentes que index.html — 720 en
-       teléfono, 1080 de ahí para arriba. Acá el cuadrado se recorta a lo
-       ancho de la ventana, así que el de 1080 llega mucho menos estirado. -->
+       esmerilado. Va siempre la versión de 720 (1,1 MB contra 2,5 de la de
+       1080): el esmerilado desenfoca tanto que la resolución no se nota. -->
   <!-- El esmerilado de verdad: un ruido alimenta un feDisplacementMap que
        desplaza la imagen de forma irregular ANTES de desenfocarla. Es lo que
        hace una superficie rugosa: no esparce parejo, ondula. Un blur solo
@@ -79,13 +89,12 @@
   </svg>
 
   <div class="lab-bg" aria-hidden="true">
-    <video class="lab-bg__video" autoplay muted loop playsinline preload="auto"
+    <!-- Sin autoplay ni precarga: lab.js decide si vale la pena bajarlo -->
+    <video class="lab-bg__video" muted loop playsinline preload="none"
            disablepictureinpicture tabindex="-1"
            poster="assets/video/hero_masa_poster.webp">
-      <source src="assets/video/hero_masa_720.webm"  type="video/webm" media="(max-width: 767px)">
-      <source src="assets/video/hero_masa_720.mp4"   type="video/mp4"  media="(max-width: 767px)">
-      <source src="assets/video/hero_masa_1080.webm" type="video/webm">
-      <source src="assets/video/hero_masa_1080.mp4"  type="video/mp4">
+      <source src="assets/video/hero_masa_720.webm" type="video/webm">
+      <source src="assets/video/hero_masa_720.mp4"  type="video/mp4">
     </video>
     <span class="lab-bg__glass"></span>
     <!-- Grano quieto: es lo que hace leer la superficie. Que no se mueva
@@ -126,10 +135,14 @@
 
 <main id="main">
 
+  <!-- Mientras esté el "Próximamente" va solo el titular. La volanta y la
+       bajada quedan guardadas para la página del Lab con experimentos: se
+       reponen las dos líneas de abajo (los textos siguen en textos.toml).
+         <span class="eyebrow page-hero__eyebrow lab-flicker" data-i18n="lab.eyebrow">Experimentando</span>
+         <p class="page-hero__intro lab-flicker lab-flicker--late" data-i18n="lab.intro">Ganas de crear, probar, experimentar. De ahí salen los proyectos propios en los que exploro herramientas y técnicas que después llevo al trabajo.</p>
+  -->
   <section class="shell page-hero">
-    <span class="eyebrow page-hero__eyebrow lab-flicker" data-i18n="lab.eyebrow">Experimentando</span>
     <h1 class="display page-hero__title lab-flicker"><span data-i18n="lab.title">Lab</span><span class="lab-caret" aria-hidden="true">_</span></h1>
-    <p class="page-hero__intro lab-flicker lab-flicker--late" data-i18n="lab.intro">Ganas de crear, probar, experimentar. De ahí salen los proyectos propios en los que exploro herramientas y técnicas que después llevo al trabajo.</p>
   </section>
 
   <!-- Mientras no haya experimentos cargados, en lugar de la grilla va el

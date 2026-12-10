@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="modulepreload" href="assets/js/site.js">
 <link rel="modulepreload" href="data/i18n.js">
@@ -82,10 +82,13 @@
         <span class="contact__label">
           <span data-i18n="contact.emailLabel">Email</span>
           <span class="contact__hint" data-i18n="contact.hintCopy">· Copiar</span>
-          <span class="contact__status" id="copy-status" role="status" aria-live="polite"></span>
+          <span class="contact__status" id="copy-status" aria-hidden="true"></span>
         </span>
         <span class="contact__value" id="email-value">fedekilich@gmail.com</span>
       </button>
+
+      <!-- Lo que anuncia el lector de pantalla: va fuera del botón -->
+      <span class="u-visually-hidden" id="copy-announce" role="status"></span>
 
       <a class="contact__row" href="https://wa.me/5491150571992" target="_blank" rel="noopener">
         <span class="contact__label">

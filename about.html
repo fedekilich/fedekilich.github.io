@@ -25,7 +25,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Inter:wght@400;500;600;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&amp;family=Hanken+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
 <link rel="modulepreload" href="assets/js/site.js">
 <link rel="modulepreload" href="data/i18n.js">
@@ -70,33 +70,36 @@
 
 <main id="main">
 
-  <!-- Intro: foto + titular -->
+  <!-- Intro: retrato fijo a la izquierda; titular, firma y relato a la derecha -->
   <section class="shell about-intro">
     <div class="about-photo">
+      <!-- WebP en dos tamaños (antes un JPG de 513 KB): 31 KB y 132 KB. Los
+           bordes siguen en #0e0e0e, así se funde igual con el fondo. -->
       <img class="about-photo__img"
-           src="assets/img/fede-kilich-retrato.jpg"
+           src="assets/img/fede-kilich-retrato.webp"
+           srcset="assets/img/fede-kilich-retrato-640.webp 640w, assets/img/fede-kilich-retrato.webp 1240w"
+           sizes="(min-width: 900px) min(40vw, 640px), 90vw"
            width="1240" height="1550"
            decoding="async"
            data-i18n-alt="about.photoAlt"
            alt="Fede Kilich sentado, mirando a cámara.">
     </div>
-    <div>
+    <div class="about-intro__text">
       <span class="eyebrow about-intro__eyebrow" data-i18n="about.eyebrow">About</span>
       <h1 class="display about-intro__title" data-i18n="about.title">Más de 15 años haciendo lucir la identidad de las marcas.</h1>
       <div class="about-intro__meta">
         <span class="about-intro__name" data-i18n="about.name">Fede Kilich</span>
         <span class="about-intro__role" data-i18n="about.role">Design Lead · Brand, Motion &amp; IA</span>
       </div>
-    </div>
-  </section>
 
-  <!-- Narrativa -->
-  <section class="shell about-story">
-    <div class="about-story__lead">
-      <p data-i18n="about.p1">Mi trayectoria en el diseño y la comunicación visual me llevó por distintos entornos, industrias y disciplinas, y cada etapa fue ampliando mi forma de entender el diseño y lo que puede hacer por una marca.</p>
-      <p data-i18n="about.p2">Las productoras me dieron profundidad técnica y el lenguaje audiovisual; las agencias, ritmo y capacidad de resolver bajo presión; la comunicación de gobierno, escala y gestión de equipos y proyectos, incluso en contextos críticos como la pandemia; y el sector financiero, claridad y consistencia para comunicar temas complejos.</p>
-      <p data-i18n="about.p3">Hoy, todo eso se traduce en versatilidad y en una visión integral de la comunicación visual, lo que me permite entender qué necesita cada proyecto, definir el criterio y coordinar el trabajo de equipos internos y externos, sin dejar de participar directamente en el diseño. En ese mismo camino incorporé la inteligencia artificial, que uso para automatizar procesos y ampliar la producción a partir de universos de marca bien definidos, sin perder el control creativo.</p>
-      <p data-i18n="about.p4">Esa mezcla de oficio, gestión y criterio es lo que aporto en cada caso, ya sea liderando un equipo o en un trabajo puntual. Mi objetivo es ordenar y fortalecer la comunicación visual de cada marca, y lograr que refleje su esencia, lo que realmente es.</p>
+      <!-- Narrativa: el primer párrafo va destacado. En los demás, lo que va entre
+           **dobles asteriscos** en textos.toml sale en <strong> (data-i18n-marks) -->
+      <div class="about-story">
+        <p data-i18n="about.p1">Mi trayectoria en el diseño y la comunicación visual me llevó por distintos entornos, industrias y disciplinas, y cada etapa fue ampliando mi forma de entender el diseño y lo que puede hacer por una marca.</p>
+        <p data-i18n="about.p2" data-i18n-marks>Las productoras me dieron <strong>profundidad técnica y el lenguaje audiovisual</strong>; las agencias, <strong>ritmo y capacidad de resolver bajo presión</strong>; la comunicación de gobierno, <strong>escala y gestión de equipos y proyectos</strong>, incluso en contextos críticos como la pandemia; y el sector financiero, <strong>claridad y consistencia para comunicar temas complejos</strong>.</p>
+        <p data-i18n="about.p3" data-i18n-marks>Hoy, todo eso <strong>se traduce en versatilidad y en una visión integral de la comunicación visual</strong>, lo que me permite entender qué necesita cada proyecto, definir el criterio y coordinar el trabajo de equipos internos y externos, sin dejar de participar directamente en el diseño. En ese mismo camino incorporé la inteligencia artificial, que uso para automatizar procesos y ampliar la producción a partir de universos de marca bien definidos, sin perder el control creativo.</p>
+        <p data-i18n="about.p4" data-i18n-marks>Esa mezcla de <strong>oficio, gestión y criterio</strong> es lo que aporto en cada caso, ya sea liderando un equipo o en un trabajo puntual. Mi objetivo es ordenar y fortalecer la comunicación visual de cada marca, y lograr que refleje su esencia, lo que realmente es.</p>
+      </div>
     </div>
   </section>
 

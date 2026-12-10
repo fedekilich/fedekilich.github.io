@@ -787,6 +787,15 @@
         "web-design"
       ],
       "coverImage": "assets/img/cases/mammina/portada.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/mammina/portada.webp",
+        "alt": {
+          "es": "Mammina Fit",
+          "en": "Mammina Fit"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -1609,7 +1618,7 @@
     },
     {
       "id": "driving-team",
-      "featured": true,
+      "featured": false,
       "order": 3,
       "client": {
         "es": "Driving Team Schobloch",
@@ -1643,6 +1652,15 @@
         "generative-ai"
       ],
       "coverImage": "assets/img/cases/driving-team/flota-auto-frente.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/driving-team/flota-auto-frente.webp",
+        "alt": {
+          "es": "Golf negro con el isotipo DS en el capó y Driving Team Schobloch en el frente",
+          "en": "Black Golf with the DS mark on the hood and Driving Team Schobloch on the front"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -2002,6 +2020,7 @@
             {
               "type": "typeSpecimen",
               "columns": "3fr 2fr",
+              "googleFont": "Barlow+Condensed:wght@700&family=Barlow:wght@400",
               "items": [
                 {
                   "label": {
@@ -2163,10 +2182,10 @@
           "content": [
             {
               "type": "image",
-              "src": "assets/img/cases/driving-team/flota-auto-frente.webp",
+              "src": "assets/img/cases/driving-team/flota-camion.webp",
               "alt": {
-                "es": "Golf negro con el isotipo DS en el capó y Driving Team Schobloch en el frente",
-                "en": "Black Golf with the DS mark on the hood and Driving Team Schobloch on the front"
+                "es": "Camión con acoplado negro con el logo Driving Team Schobloch",
+                "en": "Black truck and trailer with the Driving Team Schobloch logo"
               }
             },
             {
@@ -2183,14 +2202,6 @@
                   "maxWidth": "640px"
                 }
               ]
-            },
-            {
-              "type": "image",
-              "src": "assets/img/cases/driving-team/flota-camion.webp",
-              "alt": {
-                "es": "Camión con acoplado negro con el logo Driving Team Schobloch",
-                "en": "Black truck and trailer with the Driving Team Schobloch logo"
-              }
             },
             {
               "type": "row",
@@ -2546,6 +2557,15 @@
         "social-media"
       ],
       "coverImage": "assets/img/cases/ama-studio/portada.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/ama-studio/portada.webp",
+        "alt": {
+          "es": "AMA Studio",
+          "en": "AMA Studio"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -2992,25 +3012,17 @@
         },
         "quote": {
           "text": {
-            "es": "Ustedes lo que han hecho es magia.",
-            "en": "What you've done is magic."
+            "es": "Ustedes lo que han hecho es magia. Es más de lo que esperaba.",
+            "en": "What you've done is magic. It's more than I expected."
           },
           "author": "Alexander Martinez",
           "source": "AMA Studio"
         }
-      },
-      "closingQuote": {
-        "text": {
-          "es": "Es más de lo que esperaba.",
-          "en": "It's more than I expected."
-        },
-        "author": "Alexander Martinez",
-        "source": "AMA Studio"
       }
     },
     {
       "id": "carol-wilson",
-      "featured": true,
+      "featured": false,
       "order": 5,
       "client": {
         "es": "Dr. Caroline Wilson",
@@ -3048,6 +3060,15 @@
         "generative-ai"
       ],
       "coverImage": "assets/img/cases/carol-wilson/portada.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/carol-wilson/portada.webp",
+        "alt": {
+          "es": "Dr. Caroline Wilson",
+          "en": "Dr. Caroline Wilson"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -3838,7 +3859,7 @@
     },
     {
       "id": "arm",
-      "featured": true,
+      "featured": false,
       "order": 6,
       "client": {
         "es": "Arm",
@@ -3869,6 +3890,15 @@
         "motion-design"
       ],
       "coverImage": "assets/img/cases/arm/arm-mockup-auditorio.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/arm/arm-mockup-auditorio.webp",
+        "alt": {
+          "es": "Auditorio con la comparativa x86 contra Arm AGI en la pantalla del escenario",
+          "en": "Auditorium with the x86 vs. Arm AGI comparison on the stage screen"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -3939,21 +3969,6 @@
             {
               "es": "Arm diseña la arquitectura de procesadores que usa buena parte de la industria. Necesitaba piezas audiovisuales que mostraran qué cambia con su tecnología en dos casos concretos con IA, la codificación de video y la gestión de una empresa. Los datos eran técnicos y densos, y tenían que entenderse de un vistazo.",
               "en": "Arm designs the processor architecture used by much of the industry. It needed video pieces showing what changes with its technology in two specific AI use cases, video encoding and business management. The data was technical and dense, and had to be understood at a glance."
-            }
-          ]
-        },
-        {
-          "kind": "section",
-          "numbered": false,
-          "title": null,
-          "content": [
-            {
-              "type": "image",
-              "src": "assets/img/cases/arm/arm-mockup-auditorio.webp",
-              "alt": {
-                "es": "Auditorio con la comparativa x86 contra Arm AGI en la pantalla del escenario",
-                "en": "Auditorium with the x86 vs. Arm AGI comparison on the stage screen"
-              }
             }
           ]
         },
@@ -4119,7 +4134,7 @@
     },
     {
       "id": "ox-beard-care",
-      "featured": true,
+      "featured": false,
       "order": 7,
       "client": {
         "es": "ØX Beard Care",
@@ -4158,6 +4173,15 @@
         "social-media"
       ],
       "coverImage": "assets/img/cases/ox-beard-care/portada.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/ox-beard-care/portada.webp",
+        "alt": {
+          "es": "ØX Beard Care",
+          "en": "ØX Beard Care"
+        },
+        "bleed": true
+      },
       "facts": [
         {
           "label": {
@@ -4530,6 +4554,15 @@
         "motion-design"
       ],
       "coverImage": "assets/img/cases/inviu/portada.webp",
+      "heroImage": {
+        "type": "image",
+        "src": "assets/img/cases/inviu/portada.webp",
+        "alt": {
+          "es": "Inviu",
+          "en": "Inviu"
+        },
+        "bleed": true
+      },
       "eyebrow": {
         "es": "Caso",
         "en": "Case study"

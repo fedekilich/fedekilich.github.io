@@ -11,12 +11,13 @@
 //      del navegador y para un lector de pantalla.
 
 import { pick } from "../../data/i18n.js";
-import { initSite, getLang, onLangChange, loadMilestones } from "./site.js";
+import { initSite, getLang, onLangChange, loadMilestones, cargaFallida, avisoDeCarga } from "./site.js";
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const timelineEl = document.getElementById("timeline");
 const rowsEl = document.getElementById("timeline-rows");
+const fillEl = timelineEl ? timelineEl.querySelector(".timeline__fill") : null;
 const yearEl = document.getElementById("timeline-year");
 const yearNumEl = yearEl ? yearEl.querySelector(".timeline__year-num") : null;
 
@@ -151,7 +152,7 @@ function updateProgress() {
   const progressed = window.innerHeight * 0.75 - rect.top;
   const fillPx = Math.max(0, Math.min(total, progressed));
 
-  timelineEl.style.setProperty("--fill", `${(fillPx / total) * 100}%`);
+  if (fillEl) fillEl.style.scale = `1 ${fillPx / total}`;
 
   // Posición de cada punto respecto del arranque del timeline
   const offsets = rows.map(({ dot }) => {
@@ -307,7 +308,14 @@ function init() {
 
   onLangChange(paint);
 
-  loadMilestones().then(buildTimeline);
+  loadMilestones().then((hitos) => {
+    // Sin datos, la línea de tiempo quedaba vacía y muda
+    if (cargaFallida()) {
+      timelineEl.replaceChildren(avisoDeCarga());
+      return;
+    }
+    buildTimeline(hitos);
+  });
 }
 
 init();
