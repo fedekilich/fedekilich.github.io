@@ -578,6 +578,49 @@ img, video { max-width: 100%; display: block; }
   }
 }
 
+/* --- Entrada de página ----------------------------------------- */
+/* El mismo lenguaje que el hero de la Home: los textos suben 16 px con el
+   --ease-out en 0,9 s (rótulo y título) o 0,7 s (lo que sigue), y las
+   imágenes se funden en 1,4 s. Escalonado entre 0,1 y 0,8 s: todo está a la
+   vista antes del segundo. El barrido rojo del nombre sigue siendo solo de la
+   Home. Se anima cada bloque y no lo que va adentro, así cambiar de idioma
+   (que reescribe textos y tags) no repite la entrada.
+   Se usa `translate` y no `transform`, para no pisar los que ya tienen. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero__eyebrow,
+  .detail__client { animation: entra-sube 0.9s var(--ease-out) 0.1s both; }
+
+  .page-hero__title,
+  .detail__title,
+  .not-found__title { animation: entra-sube 0.9s var(--ease-out) 0.2s both; }
+
+  .detail__line,
+  .not-found .btn-ghost,
+  .filters { animation: entra-sube 0.7s var(--ease-out) 0.45s both; }
+
+  .detail__head .tag-list,
+  .detail__sheet { animation: entra-sube 0.7s var(--ease-out) 0.6s both; }
+
+  /* La portada, o en los casos por secciones la primera banda, que ocupa
+     el mismo lugar: sin esto aparecía de golpe antes que el título */
+  .detail__cover,
+  .detail__body { animation: entra-funde 1.4s var(--ease-out) 0.3s both; }
+
+  /* Las tarjetas de All Work entran escalonadas solo en la primera carga
+     (all-work.js pone y saca la clase): al filtrar aparecen directo */
+  .case-grid.is-entrando .case-card {
+    animation: entra-sube 0.7s var(--ease-out) both;
+    animation-delay: calc(0.55s + var(--i, 0) * 60ms);
+  }
+}
+
+@keyframes entra-sube {
+  from { opacity: 0; translate: 0 16px; }
+}
+@keyframes entra-funde {
+  from { opacity: 0; }
+}
+
 /* --- Preferencia de movimiento reducido ----------------------- */
 /* Menos movimiento, no cero respuesta: nada se desplaza ni se repite, pero los
    cambios de color y de opacidad siguen con un fundido corto. */

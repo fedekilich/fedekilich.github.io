@@ -104,3 +104,15 @@ button.contact__row { cursor: pointer; }
   color: var(--muted);
   margin: 2.25rem 0 0;
 }
+
+/* Entrada: las tres filas suben escalonadas después del título (ver
+   "Entrada de página" en base.css) */
+@media (prefers-reduced-motion: no-preference) {
+  .contact__row { animation: entra-sube 0.7s var(--ease-out) both; }
+  /* Mail (botón), WhatsApp y LinkedIn (links): entre ellos hay un aviso
+     invisible, por eso no sirve contar hijos */
+  button.contact__row { animation-delay: 0.45s; }
+  a.contact__row:nth-of-type(1) { animation-delay: 0.53s; }
+  a.contact__row:nth-of-type(2) { animation-delay: 0.61s; }
+  .contact__based { animation: entra-sube 0.7s var(--ease-out) 0.75s both; }
+}

@@ -118,5 +118,9 @@ Promise.all([loadCases(), loadTags()]).then(([todos, catalogo]) => {
   cases = todos;
   catalog = catalogo;
   buildFilters();
+  // Entrada escalonada solo la primera vez (ver "Entrada de página" en base.css)
+  gridEl.classList.add("is-entrando");
   renderGrid();
+  [...gridEl.children].forEach((card, i) => card.style.setProperty("--i", Math.min(i, 8)));
+  setTimeout(() => gridEl.classList.remove("is-entrando"), 2000);
 });

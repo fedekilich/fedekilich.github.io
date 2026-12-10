@@ -79,6 +79,32 @@
   }
 }
 
+/* El rojo de la intro vive en el filete de la firma. Es un trazo aparte (y no
+   un borde) para poder dibujarlo en la entrada. */
+.about-intro__meta::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+/* Entrada (mismo lenguaje que el hero de la Home, ver base.css): el retrato
+   se funde, suben el rótulo y la frase, el filete se dibuja de izquierda a
+   derecha y al final aparece la firma. El relato está debajo del pliegue. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-photo { animation: entra-funde 1.4s var(--ease-out) 0.3s both; }
+  .about-intro__eyebrow { animation: entra-sube 0.9s var(--ease-out) 0.1s both; }
+  .about-intro__title { animation: entra-sube 0.9s var(--ease-out) 0.2s both; }
+  .about-intro__meta::before { animation: entra-filete 0.9s var(--ease-out) 0.45s both; }
+  .about-intro__name,
+  .about-intro__role { animation: entra-sube 0.7s var(--ease-out) 0.7s both; }
+}
+@keyframes entra-filete {
+  from { scale: 0 1; }
+}
+
 /* La foto ya viene recortada en 4:5, igual que el recuadro: object-fit la deja
    entrar sin deformarse si algún día se cambia una de las dos proporciones. */
 .about-photo__img {
@@ -102,8 +128,8 @@
   flex-wrap: wrap;
   gap: 0.4rem 1.5rem;
   margin-top: clamp(1.75rem, 4vw, 2.5rem);
-  border-top: 2px solid var(--accent);   /* el rojo de la intro vive acá */
   padding-top: 1.25rem;
+  position: relative;
 }
 
 /* El rol creció a «Design Lead · Brand, Motion & IA» y en el teléfono empujaba
