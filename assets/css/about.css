@@ -121,6 +121,15 @@
   max-width: 16ch;
 }
 
+/* Celular y tablet (apilado): el titular va al tamaño de los demás títulos
+   de página (All Work, Contact, casos), que en una columna sola se leía
+   más chico que el resto. El primer párrafo, al de la bajada de los casos
+   (.detail__line). En escritorio, al lado del retrato, quedan como están. */
+@media (max-width: 899px) {
+  .about-intro__title { font-size: clamp(2.25rem, 7vw, 5.5rem); }
+  .about-story p:first-child { font-size: clamp(1.1rem, 2.2vw, 1.6rem); line-height: 1.6; }
+}
+
 .about-intro__meta {
   display: flex;
   justify-content: space-between;
