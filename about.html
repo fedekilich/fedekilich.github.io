@@ -73,11 +73,12 @@
   <!-- Intro: retrato fijo a la izquierda; titular, firma y relato a la derecha -->
   <section class="shell about-intro">
     <div class="about-photo">
-      <!-- WebP en dos tamaños (antes un JPG de 513 KB): 31 KB y 132 KB. Los
-           bordes siguen en #0e0e0e, así se funde igual con el fondo. -->
+      <!-- JPG y no WebP: el WebP perdía el rojo de los ojos y la textura de la
+           piel (submuestrea el color). La grande es la original, sin recomprimir;
+           la de 640 es para pantallas chicas de densidad 1. -->
       <img class="about-photo__img"
-           src="assets/img/fede-kilich-retrato.webp"
-           srcset="assets/img/fede-kilich-retrato-640.webp 640w, assets/img/fede-kilich-retrato.webp 1240w"
+           src="assets/img/fede-kilich-retrato.jpg"
+           srcset="assets/img/fede-kilich-retrato-640.jpg 640w, assets/img/fede-kilich-retrato.jpg 1240w"
            sizes="(min-width: 900px) min(40vw, 640px), 90vw"
            width="1240" height="1550"
            decoding="async"
@@ -85,11 +86,15 @@
            alt="Fede Kilich sentado, mirando a cámara.">
     </div>
     <div class="about-intro__text">
+      <!-- Titular y firma: en escritorio ocupan solos la primera pantalla, al
+           lado del retrato; el relato aparece recién al scrollear -->
+      <div class="about-intro__head">
       <span class="eyebrow about-intro__eyebrow" data-i18n="about.eyebrow">About</span>
       <h1 class="display about-intro__title" data-i18n="about.title">Más de 15 años haciendo lucir la identidad de las marcas.</h1>
       <div class="about-intro__meta">
         <span class="about-intro__name" data-i18n="about.name">Fede Kilich</span>
         <span class="about-intro__role" data-i18n="about.role">Design Lead · Brand, Motion &amp; IA</span>
+      </div>
       </div>
 
       <!-- Narrativa: el primer párrafo va destacado. En los demás, lo que va entre

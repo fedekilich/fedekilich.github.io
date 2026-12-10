@@ -623,8 +623,8 @@ assets/img/cases/ox-beard-care/web-dispositivos-600.webp
 assets/img/cases/ox-beard-care/web-dispositivos.webp
 assets/img/favicon-32.png
 assets/img/favicon.svg
-assets/img/fede-kilich-retrato-640.webp
-assets/img/fede-kilich-retrato.webp
+assets/img/fede-kilich-retrato-640.jpg
+assets/img/fede-kilich-retrato.jpg
 assets/img/og.jpg
 assets/img/og/ama-studio.jpg
 assets/img/og/arm.jpg

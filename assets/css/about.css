@@ -8,7 +8,8 @@
    de los casos: el retrato ocupa el alto de la pantalla a la izquierda y
    queda fijo mientras a la derecha corren el titular y el relato entero. */
 .about-intro {
-  padding-top: clamp(1.8rem, 5.4vw, 4.2rem);   /* 40% menos que el 3/9/7 original */
+  --intro-pad: clamp(1.8rem, 5.4vw, 4.2rem);   /* 40% menos que el 3/9/7 original */
+  padding-top: var(--intro-pad);
   padding-bottom: clamp(3rem, 6vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -31,8 +32,11 @@
 
 @media (min-width: 900px) {
   .about-intro {
+    --gap: clamp(1rem, 2.2vw, 2rem);
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2.2vw, 2rem);
+    column-gap: var(--gap);
+    /* Para que la columna de texto pueda calcular el alto del retrato */
+    container-type: inline-size;
   }
 
   /* La foto se muestra entera, siempre en 4:5: sus bordes ya son el negro del
@@ -40,15 +44,38 @@
      se achica para entrar completa en el alto disponible. */
   .about-photo {
     grid-column: 1 / span 5;
-    width: min(100%, max(18rem, calc((100svh - 72px - 3rem) * 0.8)));
+    width: min(100%, max(18rem, calc((100svh - var(--header-h) - var(--intro-pad) - 1.5rem) * 0.8)));
     max-width: none;
+    /* Se fija justo donde arranca: así no sube unos píxeles y frena de golpe
+       en el primer scroll, queda quieta desde el principio */
     position: sticky;
-    top: calc(72px + 1.5rem);
+    top: calc(var(--header-h) + var(--intro-pad));
   }
 
   .about-intro__text {
     grid-column: 7 / -1;
-    padding-top: clamp(2rem, 6vh, 4rem);
+    /* El alto del retrato, con la misma cuenta que su ancho: cinco columnas
+       de la grilla o lo que entre a lo alto, en 4:5 */
+    --foto-h: calc(1.25 * min(
+      (100cqw - 11 * var(--gap)) * 5 / 12 + 4 * var(--gap),
+      max(18rem, (100svh - var(--header-h) - var(--intro-pad) - 1.5rem) * 0.8)
+    ));
+  }
+
+  /* Primera pantalla: retrato y frase solos, como antes de sumar el relato.
+     El titular y la firma ocupan el alto del retrato y quedan centrados con
+     él; el relato arranca recién debajo del pliegue. */
+  .about-intro__head {
+    min-height: var(--foto-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .about-intro__text .about-story {
+    margin-top: max(
+      clamp(2.5rem, 5vw, 3.5rem),
+      calc(100svh - var(--header-h) - var(--intro-pad) - var(--foto-h) + 2rem)
+    );
   }
 }
 
@@ -103,20 +130,21 @@
 /* --- Narrativa ------------------------------------------------ */
 /* El relato vive en la columna del titular, debajo de la firma. El primer
    párrafo va destacado, más grande y en blanco; el resto, a medida de lectura. */
+/* Ocupa el ancho entero de la columna: termina donde termina el filete de la
+   firma, así el bloque queda en caja con el titular. Los párrafos van al
+   tamaño del relato de los casos (.detail__narrative); el primero se destaca
+   por color y peso, no por tamaño. */
 .about-story {
   margin-top: clamp(2.5rem, 5vw, 3.5rem);
-  max-width: 62ch;
 }
 .about-story p {
   margin: 0 0 1.35em;
   color: var(--text-soft);
-  font-size: 1.0625rem;
-  line-height: 1.72;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.7;
 }
 .about-story p:last-child { margin-bottom: 0; }
 .about-story p:first-child {
-  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
-  line-height: 1.45;
   font-weight: 500;
   color: var(--text);
 }
@@ -151,12 +179,6 @@
 
   .about-intro__title {
     font-size: clamp(3.5rem, calc(3.5rem + (100vw - 1440px) * 0.03), 4.4rem);
-  }
-  .about-story p {
-    font-size: clamp(1.0625rem, calc(1.0625rem + (100vw - 1440px) * 0.006), 1.25rem);
-  }
-  .about-story p:first-child {
-    font-size: clamp(1.45rem, calc(1.45rem + (100vw - 1440px) * 0.0125), 1.8rem);
   }
 }
 
@@ -361,22 +383,16 @@
     #000 calc(var(--revelado) - 28%),
     transparent var(--revelado)
   );
-  /* Salida: rápida y pareja (0,4 s). Si tardaba lo mismo que la entrada,
-     al scrollear quedaban dos textos a medio fundir. La máscara se rearma
-     recién cuando el texto ya no se ve. */
-  transition:
-    opacity 0.4s var(--ease-out),
-    transform 0.4s var(--ease-out),
-    filter 0.4s var(--ease-out),
-    --revelado 0s linear 0.4s;
-}
-.tl-row.is-active .tl-row__panel {
-  /* Entrada: lenta, enfocando y barriendo de arriba hacia abajo */
+  /* Entrada y salida con el mismo tiempo: al irse, el texto se desenfoca y la
+     máscara se recoge de abajo hacia arriba. Una salida corta (0,4 s) se
+     probó y se veía como un corte: Fede prefirió esta. */
   transition:
     opacity 1.2s var(--ease-texto),
     transform 1.4s var(--ease-texto),
     filter 1.2s var(--ease-texto),
     --revelado 1.7s var(--ease-texto);
+}
+.tl-row.is-active .tl-row__panel {
   opacity: 1;
   transform: none;
   filter: blur(0);
