@@ -46,6 +46,7 @@ main { overflow-x: clip; }
 }
 
 .hero__video {
+  --masa-intensidad: 1;        /* home.js la lee para mezclar en el canvas */
   position: absolute;
   top: 50%;
   right: 3vw;                  /* masa corrida a la derecha */
@@ -56,6 +57,13 @@ main { overflow-x: clip; }
   transform: translateY(-50%);
   object-fit: contain;
 }
+
+/* Cuando home.js dibuja la masa en un canvas, ya mezclada con el fondo, el
+   video sigue andando debajo (es la fuente de los cuadros) pero no se ve, y
+   el CSS no mezcla ni atenúa nada: el canvas ya trae todo resuelto */
+.hero__video.hero__video--fuente { opacity: 0; }
+.hero__video.hero__video--lienzo { opacity: 1; }
+.hero__media.hero__media--lienzo { mix-blend-mode: normal; }
 
 @keyframes fadeIn {
   from { opacity: 0; }
@@ -255,7 +263,8 @@ main { overflow-x: clip; }
     transform: translateX(50%);
     width: auto;
     height: min(118vw, 54svh);
-    opacity: 0.75;
+    --masa-intensidad: 0.75;
+    opacity: var(--masa-intensidad);
   }
 }
 

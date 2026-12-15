@@ -80,12 +80,18 @@
     <div class="hero__media" aria-hidden="true">
       <!-- Sin autoplay ni precarga: home.js lo arranca si el sistema no pide
            menos movimiento. Si no, queda el póster y el video no se baja. -->
+      <!-- Salen de HERO_masa.mov (ProRes) con tools/exportar-video.sh: negros
+           llevados a negro exacto antes de comprimir, así el fondo desaparece
+           en la mezcla sin bloques. HEVC en 10 bits (sin escalones en el
+           brillo); H.264 para lo que no lea HEVC. Sin AV1: en computadoras sin
+           decodificador por hardware el de 2048 se trababa en el primer cuadro.
+           El navegador toma el primero que puede reproducir. -->
       <video class="hero__video" muted loop playsinline preload="none"
-             disablepictureinpicture poster="assets/video/hero_masa_poster.webp">
-        <source src="assets/video/hero_masa_720.webm"  type="video/webm" media="(max-width: 767px)">
-        <source src="assets/video/hero_masa_720.mp4"   type="video/mp4"  media="(max-width: 767px)">
-        <source src="assets/video/hero_masa_1080.webm" type="video/webm">
-        <source src="assets/video/hero_masa_1080.mp4"  type="video/mp4">
+             disablepictureinpicture poster="assets/video/hero_masa_poster.jpg">
+        <source src="assets/video/hero_masa_1280_hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L120.B0"'  media="(max-width: 767px)">
+        <source src="assets/video/hero_masa_1280_h264.mp4" type="video/mp4"                             media="(max-width: 767px)">
+        <source src="assets/video/hero_masa_2048_hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L150.B0"'>
+        <source src="assets/video/hero_masa_2048_h264.mp4" type="video/mp4">
       </video>
     </div>
 

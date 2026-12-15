@@ -645,11 +645,11 @@ assets/js/lab.js
 assets/js/site.js
 assets/js/ui.js
 assets/js/work.js
-assets/video/hero_masa_1080.mp4
-assets/video/hero_masa_1080.webm
-assets/video/hero_masa_720.mp4
-assets/video/hero_masa_720.webm
-assets/video/hero_masa_poster.webp
+assets/video/hero_masa_1280_h264.mp4
+assets/video/hero_masa_1280_hevc.mp4
+assets/video/hero_masa_2048_h264.mp4
+assets/video/hero_masa_2048_hevc.mp4
+assets/video/hero_masa_poster.jpg
 contact.html
 data/cases.json
 data/i18n.js

@@ -92,9 +92,10 @@
     <!-- Sin autoplay ni precarga: lab.js decide si vale la pena bajarlo -->
     <video class="lab-bg__video" muted loop playsinline preload="none"
            disablepictureinpicture tabindex="-1"
-           poster="assets/video/hero_masa_poster.webp">
-      <source src="assets/video/hero_masa_720.webm" type="video/webm">
-      <source src="assets/video/hero_masa_720.mp4"  type="video/mp4">
+           poster="assets/video/hero_masa_poster.jpg">
+      <!-- El mismo video del inicio, en su versión de 1280: acá va desenfocado -->
+      <source src="assets/video/hero_masa_1280_hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L120.B0"'>
+      <source src="assets/video/hero_masa_1280_h264.mp4" type="video/mp4">
     </video>
     <span class="lab-bg__glass"></span>
     <!-- Grano quieto: es lo que hace leer la superficie. Que no se mueva

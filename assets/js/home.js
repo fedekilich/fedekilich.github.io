@@ -69,4 +69,65 @@ if (heroVideo) {
     decidir();
   }
   reduce.addEventListener("change", decidir);
+
+  // La masa se ve a través de un canvas, ya mezclada con el fondo.
+  // Cuando lo decodifica la placa de video, algunos sistemas (macOS 26.7.3,
+  // en Chrome y Safari) dibujan el video aparte: sin la mezcla `screen` y con
+  // el negro corrido a gris, y queda un recuadro alrededor de la masa. Y aun
+  // en un canvas, la mezcla `screen` del CSS se calcula ahí de una forma que
+  // agranda los tonos casi negros: el borde tenue del resplandor sale verdoso
+  // y manchado. Por eso la mezcla la hace el canvas, con cuentas exactas: pinta
+  // el color de fondo de la página y encima la masa en modo `screen`. Al
+  // navegador le llega la imagen terminada y no tiene nada que fundir.
+  // Sin requestVideoFrameCallback queda el video tal cual, con la mezcla CSS.
+  if ("requestVideoFrameCallback" in HTMLVideoElement.prototype) {
+    const media = heroVideo.closest(".hero__media");
+    const fondo = getComputedStyle(document.body).backgroundColor;
+    let lienzo = null;
+    let ctx = null;
+    let intensidad = 1;
+    const medir = () => {
+      // En el celular la masa va más tenue (--masa-intensidad en home.css)
+      intensidad = parseFloat(getComputedStyle(heroVideo).getPropertyValue("--masa-intensidad")) || 1;
+    };
+
+    const pintar = (fuente, ancho, alto) => {
+      if (!lienzo) {
+        medir();
+        window.addEventListener("resize", medir, { passive: true });
+        lienzo = document.createElement("canvas");
+        lienzo.className = "hero__video hero__video--lienzo";
+        lienzo.setAttribute("aria-hidden", "true");
+        ctx = lienzo.getContext("2d", { alpha: false });
+        heroVideo.after(lienzo);
+        heroVideo.classList.add("hero__video--fuente");
+        media.classList.add("hero__media--lienzo");
+      }
+      if (lienzo.width !== ancho) {
+        lienzo.width = ancho;
+        lienzo.height = alto;
+      }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = fondo;
+      ctx.fillRect(0, 0, ancho, alto);
+      ctx.globalCompositeOperation = "screen";
+      ctx.globalAlpha = intensidad;
+      ctx.drawImage(fuente, 0, 0, ancho, alto);
+    };
+
+    // Primero el póster (el mismo primer cuadro): es lo que queda con
+    // "reducir movimiento" y lo que se ve mientras carga el video.
+    const poster = new Image();
+    poster.onload = () => {
+      if (heroVideo.readyState < 2) pintar(poster, poster.naturalWidth, poster.naturalHeight);
+    };
+    poster.src = heroVideo.poster;
+
+    const cuadro = () => {
+      pintar(heroVideo, heroVideo.videoWidth, heroVideo.videoHeight);
+      heroVideo.requestVideoFrameCallback(cuadro);
+    };
+    heroVideo.requestVideoFrameCallback(cuadro);
+  }
 }
