@@ -73,14 +73,16 @@
   <!-- Intro: retrato fijo a la izquierda; titular, firma y relato a la derecha -->
   <section class="shell about-intro">
     <div class="about-photo">
-      <!-- JPG y no WebP: el WebP perdía el rojo de los ojos y la textura de la
-           piel (submuestrea el color). La grande es la original, sin recomprimir;
-           la de 640 es para pantallas chicas de densidad 1. -->
+      <!-- JPG con el color completo (4:4:4): el WebP y el exportador de macOS
+           guardan el color a mitad de resolución y se pierden el rojo de los ojos
+           y la luz magenta. Sale de "Foto about edited_PS-2.jpg" con
+           tools/exportar-retrato.py, que además lleva sus negros al gris del sitio
+           para que el fondo de la foto y el de la página sean el mismo. -->
       <img class="about-photo__img"
            src="assets/img/fede-kilich-retrato.jpg"
-           srcset="assets/img/fede-kilich-retrato-640.jpg 640w, assets/img/fede-kilich-retrato.jpg 1240w"
+           srcset="assets/img/fede-kilich-retrato-960.jpg 960w, assets/img/fede-kilich-retrato.jpg 1856w"
            sizes="(min-width: 900px) min(40vw, 640px), 90vw"
-           width="1240" height="1550"
+           width="1856" height="2304"
            decoding="async"
            data-i18n-alt="about.photoAlt"
            alt="Fede Kilich sentado, mirando a cámara.">

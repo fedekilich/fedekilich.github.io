@@ -1,7 +1,7 @@
 // Detalle de caso — se resuelve con ?case=<id>; sin parámetro cae al primero.
 
 import { t, pick } from "../../data/i18n.js";
-import { initSite, getLang, onLangChange, loadCases, loadTags, tagLabel, queryParam, setCanonical, cargaFallida, avisoDeCarga } from "./site.js";
+import { initSite, getLang, onLangChange, loadCases, loadTags, tagLabel, setCanonical, cargaFallida, avisoDeCarga } from "./site.js";
 import { el, mediaPlaceholder, mediaItem, mediaCover, setSource } from "./ui.js";
 
 const notFoundEl = document.getElementById("not-found");
@@ -1247,8 +1247,9 @@ function render() {
   // Antes de que lleguen los datos no hay nada que decidir
   if (!loaded) return;
 
-  // work/<id>/ trae el caso en <body data-case>; work.html?case=<id> sigue andando
-  const wanted = document.body.dataset.case || queryParam("case") || cases[0]?.id;
+  // work/<id>/ trae el caso en <body data-case>; las direcciones viejas,
+  // work.html?case=<id>, redirigen ahí
+  const wanted = document.body.dataset.case;
   const index = cases.findIndex((kase) => kase.id === wanted);
 
   if (index === -1) {
