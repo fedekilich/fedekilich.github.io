@@ -277,7 +277,7 @@ function sizeRow(node, row) {
 function sizeImages(node, share) {
   const images = node.tagName === "IMG" ? [node] : node.querySelectorAll("img");
   images.forEach((img) => {
-    if (img.sizes) img.sizes = `auto, (max-width: 767px) 90vw, ${Math.ceil(share * 100)}vw`;
+    if (img.sizes) img.sizes = `(max-width: 767px) 90vw, ${Math.ceil(share * 100)}vw`;
   });
 }
 

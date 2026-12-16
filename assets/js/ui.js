@@ -33,14 +33,14 @@ export function mediaPlaceholder({ className = "", name = "", label, icon = "" }
   return box;
 }
 
-// "auto" primero: Chrome mide el lugar real de cada imagen diferida (una
-// miniatura en una grilla de tres pide la copia de 600). Los navegadores que
-// no lo entienden lo saltean y usan lo que sigue.
+// Sin "auto": con sizes="auto", Chrome dibuja a 300 × 150 px toda imagen
+// diferida que no tenga un ancho fijo en el CSS, y las piezas de los casos
+// quedaban en miniatura.
 // En el teléfono las piezas van con margen: sin ese 90 % los más grandes
 // (430 px a triple densidad) pedirían la original
-export const SIZES_FULL = "auto, (max-width: 767px) 90vw, 100vw";
+export const SIZES_FULL = "(max-width: 767px) 90vw, 100vw";
 // Cards en grilla: una columna en el teléfono, dos en medianas, tres en grandes
-export const SIZES_CARD = "auto, (max-width: 767px) 90vw, (max-width: 1150px) 50vw, 33vw";
+export const SIZES_CARD = "(max-width: 767px) 90vw, (max-width: 1150px) 50vw, 33vw";
 
 /**
  * Pone la fuente de una imagen. Si tiene copias livianas

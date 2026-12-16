@@ -2235,15 +2235,11 @@
           },
           "content": [
             {
-              "type": "panel",
-              "background": "#dcdad4",
-              "image": {
-                "type": "image",
-                "src": "assets/img/cases/driving-team/local-marquesina-diseno.webp",
-                "alt": {
-                  "es": "Diseño de la marquesina: Fahrschule a la izquierda, el logo al centro y el teléfono a la derecha, sobre negro con trama roja",
-                  "en": "Storefront sign design: Fahrschule on the left, the logo in the center and the phone number on the right, on black with a red pattern"
-                }
+              "type": "image",
+              "src": "assets/img/cases/driving-team/local-marquesina-diseno.webp",
+              "alt": {
+                "es": "Diseño de la marquesina: Fahrschule a la izquierda, el logo al centro y el teléfono a la derecha, sobre negro con trama roja",
+                "en": "Storefront sign design: Fahrschule on the left, the logo in the center and the phone number on the right, on black with a red pattern"
               }
             },
             {
