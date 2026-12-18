@@ -753,7 +753,8 @@ p, li { text-wrap: pretty; }
   font-size: var(--fs-small);
   color: var(--muted);
   margin: 0.5rem 0 0;
-  max-width: 46ch;
+  /* Usa el ancho de la card; si igual no entra, no deja una palabra sola abajo */
+  text-wrap: pretty;
 }
 .case-card__index {
   font-size: var(--fs-eyebrow);

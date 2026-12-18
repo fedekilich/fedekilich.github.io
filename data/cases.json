@@ -1,9 +1,101 @@
 {
   "cases": [
     {
-      "id": "gcba",
+      "id": "italica-90",
       "featured": true,
       "order": 1,
+      "client": {
+        "es": "Italica ’90",
+        "en": "Italica ’90"
+      },
+      "url": "",
+      "title": {
+        "es": "Italica ’90",
+        "en": "Italica ’90"
+      },
+      "titleLines": {
+        "es": [
+          "Italica ’90"
+        ],
+        "en": [
+          "Italica ’90"
+        ]
+      },
+      "eyebrow": {
+        "es": "Caso",
+        "en": "Case study"
+      },
+      "oneLiner": {
+        "es": "Desarrollo integral de marca para un bodegón italo-argentino en Mar del Plata",
+        "en": "End-to-end brand development for an Italian-Argentine bodegón in Mar del Plata"
+      },
+      "role": {
+        "es": "Brand Designer · A cargo de todo el proyecto",
+        "en": "Brand Designer · In charge of the whole project"
+      },
+      "period": {
+        "es": "2026",
+        "en": "2026"
+      },
+      "tags": [
+        "brand-design",
+        "visual-system",
+        "packaging",
+        "generative-ai"
+      ],
+      "coverImage": "assets/img/cases/italica-90/portada.webp",
+      "coverFocus": "75% 50%",
+      "facts": [
+        {
+          "label": {
+            "es": "Período",
+            "en": "Period"
+          },
+          "value": {
+            "es": "2026",
+            "en": "2026"
+          }
+        },
+        {
+          "label": {
+            "es": "Lugar",
+            "en": "Location"
+          },
+          "value": {
+            "es": "Mar del Plata, Argentina",
+            "en": "Mar del Plata, Argentina"
+          }
+        },
+        {
+          "label": {
+            "es": "Rol",
+            "en": "Role"
+          },
+          "wide": true,
+          "value": {
+            "es": "Brand Designer · A cargo de todo el proyecto",
+            "en": "Brand Designer · In charge of the whole project"
+          }
+        },
+        {
+          "label": {
+            "es": "Aplicaciones",
+            "en": "Applications"
+          },
+          "wide": true,
+          "value": {
+            "es": "Estrategia, identidad verbal, identidad visual, fachada y salón, carta y piezas de mesa, afiches, packaging, uniformes, brand book y brand guidelines",
+            "en": "Strategy, verbal identity, visual identity, storefront and dining room, menu and tableware, posters, packaging, uniforms, brand book and brand guidelines"
+          }
+        }
+      ],
+      "plantilla": "escenas",
+      "googleFont": "Jost:wght@300;400;500&family=League+Gothic"
+    },
+    {
+      "id": "gcba",
+      "featured": true,
+      "order": 2,
       "client": {
         "es": "Gobierno de la Ciudad de Buenos Aires",
         "en": "Buenos Aires City Government"
@@ -756,7 +848,7 @@
     {
       "id": "mammina-fit",
       "featured": true,
-      "order": 2,
+      "order": 3,
       "client": {
         "es": "Mammina Fit",
         "en": "Mammina Fit"
@@ -1619,7 +1711,7 @@
     {
       "id": "driving-team",
       "featured": false,
-      "order": 3,
+      "order": 4,
       "client": {
         "es": "Driving Team Schobloch",
         "en": "Driving Team Schobloch"
@@ -2520,8 +2612,8 @@
     },
     {
       "id": "ama-studio",
-      "featured": true,
-      "order": 4,
+      "featured": false,
+      "order": 5,
       "client": {
         "es": "AMA Studio",
         "en": "AMA Studio"
@@ -3019,7 +3111,7 @@
     {
       "id": "carol-wilson",
       "featured": false,
-      "order": 5,
+      "order": 6,
       "client": {
         "es": "Dr. Caroline Wilson",
         "en": "Dr. Caroline Wilson"
@@ -3856,7 +3948,7 @@
     {
       "id": "arm",
       "featured": false,
-      "order": 6,
+      "order": 7,
       "client": {
         "es": "Arm",
         "en": "Arm"
@@ -4131,7 +4223,7 @@
     {
       "id": "ox-beard-care",
       "featured": false,
-      "order": 7,
+      "order": 8,
       "client": {
         "es": "ØX Beard Care",
         "en": "ØX Beard Care"
@@ -4521,7 +4613,7 @@
     {
       "id": "inviu",
       "featured": true,
-      "order": 8,
+      "order": 9,
       "client": {
         "es": "Inviu · Grupo Financiero Galicia",
         "en": "Inviu · Grupo Financiero Galicia"
