@@ -10,7 +10,7 @@ const $=(r,s)=>r.querySelector(s), $$=(r,s)=>[...r.querySelectorAll(s)];
 const fade=(el,v)=>{el.style.opacity=v;el.style.transform=`translateY(${(1-v)*16}px)`};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), mix=(a,b,t)=>{a=hex(a);b=hex(b);return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')})`};
 const lerp=(a,b,t)=>a+(b-a)*t;
-const pile=(ims,p,a,st,rot)=>{const c=(ims.length-1)/2;ims.forEach((m,i)=>{const q=sg(p,a+i*st,a+i*st+.14);m.style.opacity=q;m.style.transform=`translate(${(i-c)*12+(1-q)*60}px,${(i-c)*-9-(1-q)*120}px) rotate(${rot[i]*(1-q*.5)}deg)`})};
+const pile=(ims,p,a,st,rot)=>{const c=(ims.length-1)/2,dx=mob.matches?6:12,dy=mob.matches?7:9;ims.forEach((m,i)=>{const q=sg(p,a+i*st,a+i*st+.14);m.style.opacity=q;m.style.transform=`translate(${(i-c)*dx+(1-q)*60}px,${(i-c)*-dy-(1-q)*120}px) rotate(${rot[i]*(1-q*.5)}deg)`})};
 const wipe=(el,p)=>{const w=$(el,'.wipe');if(!w)return;const q=sg(p,0,.14)*170;w.style.clipPath=`polygon(${q-30}% 0,200% 0,200% 100%,${q-63}% 100%)`};
 // grilla del logo (29 módulos)
 {const g=document.querySelector('.logo .grid');const x0=51.98,s=896.32/29;let h='';for(let i=0;i<=29;i++){const v=(x0+i*s).toFixed(2),w=(50.44+i*s).toFixed(2);h+=`<line x1="${v}" y1="50.44" x2="${v}" y2="948.31"/><line x1="51.98" y1="${w}" x2="948.3" y2="${w}"/>`}g.innerHTML=h}
@@ -23,7 +23,9 @@ open(el,p){$$(el,'.pc').forEach((e,i)=>{const v=e.dataset.v.split(',').map(Numbe
 part(el,p){$(el,'.b1').style.clipPath=`inset(0 ${100-sg(p,.05,.32)*100}% 0 0)`;$(el,'.b2').style.clipPath=`inset(0 0 0 ${100-sg(p,.38,.65)*100}%)`;fade($(el,'.rest'),sg(p,.7,.88))},
 mood(el,p){if(mob.matches){$$(el,'.tl').forEach(t=>{t.style.opacity='';t.style.transform=''});return}wipe(el,p);$$(el,'.tl').forEach(t=>{const k=+t.dataset.o;fade(t,sg(p,.14+k*.032,.2+k*.032))})},
 cla(el,p){const st=el.querySelector('.stage').getBoundingClientRect(),sv=$(el,'.r90'),r=sv.getBoundingClientRect(),s=r.width/1066.31,W=st.width,H=st.height,m=mob.matches;
- const R=m?Math.min(W*.34,H*.16):Math.min(W*.19,H*.27),cy=m?H*.4:H*.44;
+ // En celular los círculos usan el lugar que queda entre la cabecera y el texto
+ const y1=document.querySelector('.site-header').offsetHeight+16,y2=m?$(el,'.tx').offsetTop-22:0;
+ const R=m?Math.min(W*.34,(y2-y1)/4):Math.min(W*.19,H*.27),cy=m?(y1+y2)/2:H*.44;
  const fin=m?[[W/2,cy-R],[W/2,cy+R]]:[[W/2-R,cy],[W/2+R,cy]];const t=sg(p,.16,.5);
  $$(el,'.ci').forEach((c,i)=>{const d=c.dataset.c.split(',').map(Number),x0=r.left-st.left+(d[0]+33.02)*s,y0=r.top-st.top+(d[1]+33.02)*s,r0=d[2]*s;
   const x=lerp(x0,fin[i][0],t),y=lerp(y0,fin[i][1],t),rr=lerp(r0,R,t);c.style.left=x-rr+'px';c.style.top=y-rr+'px';c.style.width=c.style.height=2*rr+'px';c.style.fontSize=rr*.34+'px';
