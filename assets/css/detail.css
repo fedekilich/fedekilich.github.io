@@ -1744,3 +1744,10 @@ main { min-height: 100svh; }
     margin-left: 6.85%;
   }
 }
+
+/* El texto del caso que va en el HTML para buscadores: solo se ve sin
+   JavaScript (ver tools/generar-casos.py) */
+.caso-html { padding-block: 8rem 4rem; }
+.caso-html > *, .caso-html section > * { margin-block: 0 1rem; }
+.caso-html img { display: block; max-width: 100%; height: auto; }
+.caso-html a { color: inherit; }

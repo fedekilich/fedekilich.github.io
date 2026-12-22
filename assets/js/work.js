@@ -1335,6 +1335,10 @@ phone.addEventListener("change", render);
 if (document.fonts) document.fonts.load('900 1em "Big Shoulders Display"').catch(() => {});
 
 Promise.all([loadCases(), loadTags()]).then(([all]) => {
+  // El texto del caso que viene en el HTML (tools/generar-casos.py) es para
+  // buscadores: se saca, porque acá se arma el caso completo o va el aviso
+  document.getElementById("case-html")?.remove();
+
   // Sin datos no es que el caso no exista: va el aviso para reintentar en el
   // lugar de "No encontramos ese caso"
   if (cargaFallida()) {

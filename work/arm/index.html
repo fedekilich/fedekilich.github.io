@@ -42,6 +42,10 @@
 
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/detail.css">
+<!-- Lo marcado con .solo-html es para buscadores y para quien no tenga
+     JavaScript: con JavaScript queda oculto y la página se arma como siempre -->
+<script>document.documentElement.classList.add("con-js")</script>
+<style>.con-js .solo-html { display: none; }</style>
 </head>
 <body data-case="arm">
 
@@ -49,7 +53,7 @@
 
 <header class="site-header">
   <div class="shell site-header__inner">
-    <a class="wordmark" href="index.html" aria-label="Fede Kilich">
+    <a class="wordmark" href="./" aria-label="Fede Kilich">
       <svg class="wordmark__logo" viewBox="0 0 1420.87 277.71" aria-hidden="true" focusable="false">
         <path class="wordmark__ink" d="M0,274.32V3.39h123.28v44.7H50.8v66.04h69.09v44.71H50.8v115.48H0Z"/>
         <path class="wordmark__ink" d="M146.64,274.32V3.39h123.28v44.7h-72.47v66.04h69.08v44.71h-69.08v70.78h72.47v44.7H146.64Z"/>
@@ -78,10 +82,56 @@
 </header>
 
 <main id="main">
+<article class="shell caso-html solo-html" id="case-html">
+<p>Caso</p>
+<h1>Arm</h1>
+<p>Motion graphics para videos de producto sobre servidores</p>
+<dl>
+<div><dt>Período</dt><dd>2026</dd></div>
+<div><dt>Lugar</dt><dd>Londres, Reino Unido</dd></div>
+<div><dt>Rol</dt><dd>Motion Designer · Equipo freelance</dd></div>
+<div><dt>Animación</dt><dd>Junto a <a href="https://www.instagram.com/martin___motta/">Martín Motta</a></dd></div>
+<div><dt>Aplicaciones</dt><dd>Motion graphics</dd></div>
+</dl>
+<noscript><img src="assets/img/cases/arm/arm-mockup-auditorio.webp" alt="Auditorio con la comparativa x86 contra Arm AGI en la pantalla del escenario" width="2688" height="1536" loading="lazy"></noscript>
+<section>
+<h2>Punto de partida</h2>
+<p>Arm diseña la arquitectura de procesadores que usa buena parte de la industria. Necesitaba piezas audiovisuales que mostraran qué cambia con su tecnología en dos casos concretos con IA, la codificación de video y la gestión de una empresa. Los datos eran técnicos y densos, y tenían que entenderse de un vistazo.</p>
+</section>
+<section>
+<h2>Qué se hizo</h2>
+<p>Partimos de escenas ya diseñadas y las llevamos al movimiento: diagramas, flujos de datos y comparativas, con un ritmo pensado para que cada dato se lea a tiempo. El trabajo pasó por varias rondas con el cliente, que tenía criterios muy precisos sobre cómo debía comportarse cada animación.</p>
+</section>
+<section>
+<p>El sistema visual y la base de las escenas son de otro diseñador del equipo.</p>
+</section>
+<section>
+<h2>Video encoding</h2>
+<p>La misma carga de codificación de video con inferencia de IA, corriendo en servidores x86 y en Arm AGI.</p>
+<p><a href="https://www.youtube.com/watch?v=UPR7_BNeMjg">Video encoding</a></p>
+<noscript><img src="assets/img/cases/arm/arm-enc-global.webp" alt="El video ocupa el 80 % del ancho de banda global de internet" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-enc-pipeline.webp" alt="Pipeline de codificación con detección de objetos, etiquetado y traducción" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-enc-servidores.webp" alt="Rack Arm AGI: 30 servidores 1U y 8160 núcleos" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-enc-racks.webp" alt="Pared de racks de servidores" width="2464" height="968" loading="lazy"></noscript>
+</section>
+<section>
+<h2>ERP agéntico</h2>
+<p>Un ERP con agentes de IA que baja cada factura de 3,2 horas a 4 minutos, frente al circuito manual.</p>
+<p><a href="https://www.youtube.com/watch?v=GEYrwUBUNQk">ERP agéntico</a></p>
+<noscript><img src="assets/img/cases/arm/arm-erp-facturas.webp" alt="3400 facturas por mes, con un promedio de 14 pasos cada una y 1450 horas de trabajo manual" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-erp-agentes.webp" alt="Los agentes toman el trabajo repetitivo: total 4 minutos por factura" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-erp-48x.webp" alt="ERP agéntico: 48 veces más rápido, 8 veces menos errores, 250 veces más capacidad" width="2464" height="968" loading="lazy"></noscript>
+<noscript><img src="assets/img/cases/arm/arm-erp-humanos.webp" alt="Personas potenciadas, no reemplazadas: roles y capacidad liberada" width="2464" height="968" loading="lazy"></noscript>
+</section>
+<section>
+<h2>Resultado</h2>
+<p>Logramos piezas audiovisuales con ritmo y claridad, que le permitieron a Arm destacar sus avances.</p>
+</section>
+</article>
 
   <!-- El caso se resuelve desde ?case=<id> en assets/js/work.js -->
   <div class="shell not-found" id="not-found" hidden>
-    <h1 class="display not-found__title" data-i18n="work.notFound">No encontramos ese caso.</h1>
+    <h1 class="display not-found__title" data-i18n="work.notFound"></h1>
     <a class="btn-ghost" href="all-work.html">
       <span data-i18n="work.notFoundCta">Ver todo el trabajo</span><span aria-hidden="true">→</span>
     </a>
@@ -131,9 +181,9 @@
 
     <nav class="shell detail__nav" data-i18n-aria-label="nav.work" aria-label="Work">
       <a class="detail__back" href="all-work.html">← <span data-i18n="work.back">Volver al trabajo</span></a>
-      <a class="detail__next" id="case-next" href="#">
+      <a class="detail__next" id="case-next" href="work/ox-beard-care/">
         <span class="detail__next-label" data-i18n="work.next">Siguiente caso</span>
-        <strong class="detail__next-title" id="case-next-title"></strong>
+        <strong class="detail__next-title" id="case-next-title">ØX Beard Care</strong>
       </a>
     </nav>
   </article>
@@ -167,6 +217,6 @@
   </div>
 </footer>
 
-<script type="module" src="assets/js/work.js"></script>
+<script type="module" src="assets/js/work.js" onerror="document.documentElement.classList.remove('con-js')"></script>
 </body>
 </html>

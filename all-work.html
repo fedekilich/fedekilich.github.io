@@ -40,6 +40,10 @@
 
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/all-work.css">
+<!-- Lo marcado con .solo-html es para buscadores y para quien no tenga
+     JavaScript: con JavaScript queda oculto y la página se arma como siempre -->
+<script>document.documentElement.classList.add("con-js")</script>
+<style>.con-js .solo-html { display: none; }</style>
 </head>
 <body>
 
@@ -47,7 +51,7 @@
 
 <header class="site-header">
   <div class="shell site-header__inner">
-    <a class="wordmark" href="index.html" aria-label="Fede Kilich">
+    <a class="wordmark" href="./" aria-label="Fede Kilich">
       <svg class="wordmark__logo" viewBox="0 0 1420.87 277.71" aria-hidden="true" focusable="false">
         <path class="wordmark__ink" d="M0,274.32V3.39h123.28v44.7H50.8v66.04h69.09v44.71H50.8v115.48H0Z"/>
         <path class="wordmark__ink" d="M146.64,274.32V3.39h123.28v44.7h-72.47v66.04h69.08v44.71h-69.08v70.78h72.47v44.7H146.64Z"/>
@@ -87,7 +91,17 @@
     <div class="filters" id="filters" role="group" data-i18n-aria-label="all.filterLabel" aria-label="Filtrar por tag"></div>
 
     <p class="u-visually-hidden" id="all-count" role="status"></p>
-    <div class="case-grid" id="all-cases"></div>
+    <div class="case-grid" id="all-cases"><!-- casos:inicio (los escribe tools/generar-casos.py) -->
+      <a class="case-card solo-html" href="work/italica-90/"><h2 class="case-card__title">Italica ’90</h2><p class="case-card__line">Desarrollo integral de marca para un bodegón italo-argentino en Mar del Plata</p></a>
+      <a class="case-card solo-html" href="work/gcba/"><h2 class="case-card__title">Gobierno de la Ciudad · COVID-19</h2><p class="case-card__line">Comunicación de crisis, de la prevención a la vacunación</p></a>
+      <a class="case-card solo-html" href="work/mammina-fit/"><h2 class="case-card__title">Mammina Fit</h2><p class="case-card__line">Rebranding y web de un proyecto de fitness para mamás en Merano</p></a>
+      <a class="case-card solo-html" href="work/driving-team/"><h2 class="case-card__title">Driving Team Schobloch</h2><p class="case-card__line">Rebranding, web y aplicaciones de una escuela de manejo en Weingarten</p></a>
+      <a class="case-card solo-html" href="work/ama-studio/"><h2 class="case-card__title">AMA Studio</h2><p class="case-card__line">Identidad, web y redes de un estudio de entrenamiento funcional en Zúrich</p></a>
+      <a class="case-card solo-html" href="work/carol-wilson/"><h2 class="case-card__title">Dr. Caroline Wilson</h2><p class="case-card__line">Rebranding, web y redes de un consultorio odontológico en Ravensburg</p></a>
+      <a class="case-card solo-html" href="work/arm/"><h2 class="case-card__title">Arm</h2><p class="case-card__line">Motion graphics para videos de producto sobre servidores</p></a>
+      <a class="case-card solo-html" href="work/ox-beard-care/"><h2 class="case-card__title">ØX Beard Care</h2><p class="case-card__line">Desarrollo integral de una marca de cuidado de barba</p></a>
+      <a class="case-card solo-html" href="work/inviu/"><h2 class="case-card__title">Inviu</h2><p class="case-card__line">Comunicación visual de una compañía regional de servicios para asesores financieros</p></a>
+      <!-- casos:fin --></div>
     <p class="all-work__empty" id="all-empty" data-i18n="all.empty" hidden>No hay casos con ese tag.</p>
   </section>
 
@@ -112,6 +126,6 @@
   </div>
 </footer>
 
-<script type="module" src="assets/js/all-work.js"></script>
+<script type="module" src="assets/js/all-work.js" onerror="document.documentElement.classList.remove('con-js')"></script>
 </body>
 </html>
